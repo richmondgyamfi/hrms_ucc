@@ -1,252 +1,12 @@
-<!DOCTYPE html>
-<html class="light" lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Academica Promos | Promotion Management System</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface": "#f8f9fb",
-                        "primary": "#000666",
-                        "tertiary-container": "#c9a800",
-                        "on-background": "#191c1e",
-                        "inverse-primary": "#bdc2ff",
-                        "surface-bright": "#f8f9fb",
-                        "secondary": "#b6171e",
-                        "primary-fixed": "#e0e0ff",
-                        "on-primary-fixed": "#000767",
-                        "on-tertiary": "#ffffff",
-                        "on-surface": "#191c1e",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "on-secondary": "#ffffff",
-                        "surface-dim": "#d8dadc",
-                        "outline": "#767683",
-                        "tertiary": "#705d00",
-                        "surface-container": "#eceef0",
-                        "on-surface-variant": "#454652",
-                        "on-primary": "#ffffff",
-                        "inverse-on-surface": "#eff1f3",
-                        "secondary-fixed": "#ffdad6",
-                        "primary-container": "#1a237e",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "on-secondary-fixed": "#410003",
-                        "on-tertiary-container": "#4c3e00",
-                        "on-error-container": "#93000a",
-                        "surface-container-low": "#f2f4f6",
-                        "on-primary-container": "#8690ee",
-                        "tertiary-fixed": "#ffe170",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "outline-variant": "#c6c5d4",
-                        "surface-variant": "#e0e3e5",
-                        "background": "#f8f9fb",
-                        "on-primary-fixed-variant": "#343d96",
-                        "inverse-surface": "#2d3133",
-                        "secondary-container": "#da3433",
-                        "on-error": "#ffffff",
-                        "surface-tint": "#4c56af",
-                        "on-tertiary-fixed": "#221b00",
-                        "on-secondary-container": "#fffbff",
-                        "surface-container-lowest": "#ffffff",
-                        "on-secondary-fixed-variant": "#930010",
-                        "surface-container-highest": "#e0e3e5",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "surface-container-high": "#e6e8ea"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-desktop": "32px",
-                        "margin-mobile": "16px",
-                        "base": "8px",
-                        "max-width": "1440px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "body-md": ["Inter"],
-                        "label-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "headline-lg-mobile": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "headline-lg": ["Inter"]
-                    },
-                    "fontSize": {
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-lg-mobile": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "700"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }]
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fb;
-        }
+@section('title', 'Dashboard')
 
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-
-        .card-shadow {
-            box-shadow: 0 4px 12px rgba(0, 6, 102, 0.1);
-        }
-
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
-        }
-    </style>
-</head>
-
-<body class="text-on-background">
-    <!-- SideNavBar (Shared Component) -->
-    <aside
-        class="h-screen w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant shadow-sm flex flex-col py-base z-[60]">
-        <div class="px-6 mb-8 flex items-center gap-3">
-            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center overflow-hidden">
-                <img alt="University Crest" class="w-full h-full object-cover"
-                    data-alt="A professional university crest emblem in deep academic navy blue with gold accents, set against a clean white background. The style is classic and heraldic, conveying a sense of authority, tradition, and established institutional excellence in higher education."
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8Ge8QXpUdUc74FG8Kzm5buGKxUaYLoVXTUEQ3SQSC0gvY1p5UO0PAo3u5BGaS2k8my4cGBOznGxJiNTcsuPTnYb4Vv5KklINZpvA5_TIkZI2LmriPL3xi0JUQKZrqAdwkf60Bj8LlffYOnSpW1-n8FTUffE8wSz007VXp9QAinGiUd1wLcSkyD7ZsbXi8O1cFH7h0X4m8Q7CJLTYYSVy57L6-SsY-RktpbcfcEZp562QzdPXg6eSAkyRyFBqiLwUtzUHYGnDZCM8">
-            </div>
-            <div>
-                <h1 class="font-headline-md text-headline-md font-bold text-primary">Academica Promos</h1>
-                <p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Academic Affairs
-                </p>
-            </div>
-        </div>
-        <nav class="flex-1 px-4 space-y-1">
-            <!-- Dashboard Tab (Active) -->
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-primary-fixed transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-                <span class="font-body-md text-body-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="description">description</span>
-                <span class="font-body-md text-body-md">Applications</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
-                <span class="font-body-md text-body-md">Review Queue</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
-                <span class="font-body-md text-body-md">HR Settings</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="assessment">assessment</span>
-                <span class="font-body-md text-body-md">Reports</span>
-            </a>
-        </nav>
-        <div class="px-6 py-4">
-            <button
-                class="w-full py-3 bg-primary text-white rounded-xl font-bold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
-                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
-                New Application
-            </button>
-        </div>
-        <div class="px-4 mt-auto border-t border-outline-variant pt-4 space-y-1">
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="help">help</span>
-                <span class="font-body-md text-body-md">Support</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:opacity-80 transition-colors duration-200"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="logout">logout</span>
-                <span class="font-body-md text-body-md">Sign Out</span>
-            </a>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Area -->
-    <main class="ml-64 min-h-screen">
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 min-h-screen"> --}}
         <!-- TopAppBar (Shared Component) -->
-        <header
-            class="sticky top-0 z-50 h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-margin-desktop shadow-sm">
-            <div class="flex items-center">
-                <span class="font-headline-sm text-headline-sm font-bold text-primary">Promotion Management
-                    System</span>
-            </div>
-            <div class="flex items-center gap-6">
-                <div class="relative hidden lg:block">
-                    <span
-                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                    <input
-                        class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary w-64 text-label-md"
-                        placeholder="Search applications..." type="text">
-                </div>
-                <div class="flex items-center gap-4 text-on-surface-variant">
-                    <button class="hover:text-primary transition-colors"><span class="material-symbols-outlined"
-                            data-icon="notifications">notifications</span></button>
-                    <button class="hover:text-primary transition-colors"><span class="material-symbols-outlined"
-                            data-icon="account_circle">account_circle</span></button>
-                    <img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3Qc-9hxxzEM7TyRHroLFUVyOG1-0StvJ9D7LzNkeABWMO5kA8oWNIQIseJ-ycQtfAwvgHawRqEpKHAT0Cevd2Vpn2yVeDlpS8sz4tkBh41X77eL-xkfhntepgGMWenMYH_8-xTB7lyrN--oyBeL-DndkB9jaF-WXe90HcFoND-TNKSGgdhHkvV3g-jxH3jXIyqOy7OQNfzg6BetksYnHWvJrpD37kM7WV2DYINF6M5AszBmkMsny1R08bdBi2cdcWXiRyXODn0yM">
-                </div>
-            </div>
-        </header>
         <div class="p-margin-desktop max-w-[1440px] mx-auto space-y-gutter">
             <!-- Header Section -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -271,8 +31,7 @@
             <div class="grid grid-cols-12 gap-gutter">
                 <!-- Promotion Cycle Setup (Col 1-4) -->
                 <section class="col-span-12 lg:col-span-4 space-y-gutter">
-                    <div
-                        class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/30">
+                    <div class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/30">
                         <div class="flex items-center justify-between mb-6">
                             <h3 class="font-headline-sm text-headline-sm text-primary">Cycle Setup</h3>
                             <span class="material-symbols-outlined text-primary">calendar_month</span>
@@ -312,8 +71,7 @@
                         </div>
                     </div>
                     <!-- Eligibility Configuration -->
-                    <div
-                        class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/30">
+                    <div class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/30">
                         <div class="flex items-center justify-between mb-6">
                             <h3 class="font-headline-sm text-headline-sm text-primary">Eligibility Config</h3>
                             <span class="material-symbols-outlined text-primary">rule</span>
@@ -357,8 +115,7 @@
                 </section>
                 <!-- Promotion Statistics (Col 5-12) -->
                 <section class="col-span-12 lg:col-span-8 space-y-gutter">
-                    <div
-                        class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/30">
+                    <div class="bg-surface-container-lowest rounded-xl p-6 card-shadow border border-outline-variant/30">
                         <div class="flex items-center justify-between mb-8">
                             <h3 class="font-headline-sm text-headline-sm text-primary">Application Volume &amp;
                                 Approval Rates</h3>
@@ -640,32 +397,5 @@
             </div>
         </div>
     </main>
-    <!-- FAB (Suppressed on Dashboard as per logic, but here to show it exists if needed elsewhere) -->
-    <!-- <button class="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform active:scale-95 z-[100]">
-        <span class="material-symbols-outlined">edit_square</span>
-    </button> -->
-    <script>
-        // Micro-interactions for charts
-        document.querySelectorAll('.group').forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                item.style.transform = 'translateY(-4px)';
-                item.style.transition = 'transform 0.2s ease-out';
-            });
-            item.addEventListener('mouseleave', () => {
-                item.style.transform = 'translateY(0)';
-            });
-        });
-
-        // Simple table row interaction
-        document.querySelectorAll('tbody tr').forEach(row => {
-            row.addEventListener('click', (e) => {
-                if (e.target.tagName !== 'BUTTON') {
-                    // Logic for opening application details could go here
-                    console.log('Opening application...');
-                }
-            });
-        });
-    </script>
-</body>
-
-</html>
+    @include('components.modal')
+@endsection

@@ -1,235 +1,11 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html class="light" lang="en">
+@section('title', 'Dashboard')
 
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-
-        /* Custom Scrollbar for better institutional look */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #c6c5d4;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #767683;
-        }
-    </style>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-bright": "#f8f9fb",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "on-primary-fixed": "#000767",
-                        "tertiary-fixed": "#ffe170",
-                        "on-surface": "#191c1e",
-                        "on-secondary-fixed-variant": "#930010",
-                        "tertiary-container": "#c9a800",
-                        "surface-tint": "#4c56af",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "inverse-on-surface": "#eff1f3",
-                        "secondary-container": "#da3433",
-                        "on-error-container": "#93000a",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "outline": "#767683",
-                        "surface-container-high": "#e6e8ea",
-                        "on-tertiary-fixed": "#221b00",
-                        "inverse-surface": "#2d3133",
-                        "inverse-primary": "#bdc2ff",
-                        "on-primary-container": "#8690ee",
-                        "on-tertiary-container": "#4c3e00",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-secondary-container": "#fffbff",
-                        "surface-dim": "#d8dadc",
-                        "primary-fixed": "#e0e0ff",
-                        "background": "#f8f9fb",
-                        "surface": "#f8f9fb",
-                        "primary-container": "#1a237e",
-                        "on-primary-fixed-variant": "#343d96",
-                        "on-primary": "#ffffff",
-                        "primary": "#000666",
-                        "secondary-fixed": "#ffdad6",
-                        "surface-container": "#eceef0",
-                        "on-background": "#191c1e",
-                        "on-surface-variant": "#454652",
-                        "secondary": "#b6171e",
-                        "on-error": "#ffffff",
-                        "error": "#ba1a1a",
-                        "tertiary": "#705d00",
-                        "on-secondary": "#ffffff",
-                        "error-container": "#ffdad6",
-                        "surface-container-low": "#f2f4f6",
-                        "outline-variant": "#c6c5d4",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "on-secondary-fixed": "#410003",
-                        "on-tertiary": "#ffffff",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-variant": "#e0e3e5"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "max-width": "1440px",
-                        "margin-mobile": "16px",
-                        "margin-desktop": "32px",
-                        "base": "8px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "headline-sm": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "body-md": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "headline-lg-mobile": ["Inter"],
-                        "headline-md": ["Inter"]
-                    },
-                    "fontSize": {
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-lg-mobile": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "700"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-</head>
-
-<body class="bg-surface-bright text-on-surface">
-    <!-- TopNavBar -->
-    <header
-        class="bg-surface-bright dark:bg-surface-dim border-b border-outline-variant dark:border-outline fixed top-0 left-0 w-full h-20 z-50">
-        <div class="flex justify-between items-center w-full px-margin-desktop h-20">
-            <div class="flex items-center gap-4">
-                <img alt="University Crest" class="h-10 w-auto object-contain"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTybynKP_Un06Kczrxnh1RqzRGUWQozbuefJnq1SLdACit0ak3juN8sBX8FCMC87YNUs2nO-Sp3ThsbZ4zcj-dAs_OUgMVtYZzfJS6GNXhJhBVoEnwJRytdBiRN7iYHbDCgQGp5OHYOjZgozWn_d6N2KuXog6k3SxEEOMtflGDM3_nulBO1dYElNbic9wzZLUiwRdXTBqH1fzQCeGlZITZ8gEQdHVrR5S9yj8J9Dyij88rbu7AFEp23bDBr0yu7SAhYoqtkuY17N0" />
-                <span class="font-headline-md text-headline-md text-primary dark:text-inverse-primary">Admin
-                    Portal</span>
-            </div>
-            <div class="hidden md:flex flex-1 max-w-md mx-8">
-                <div class="relative w-full">
-                    <span
-                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-                    <input
-                        class="w-full bg-surface-container border-none rounded-xl py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary text-body-md"
-                        placeholder="Search records or circulars..." type="text" />
-                </div>
-            </div>
-            <div class="flex items-center gap-6">
-                <nav class="hidden lg:flex items-center gap-8">
-                    <a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors duration-200 ease-in-out px-2 py-1 rounded"
-                        href="#">Dashboard</a>
-                    <a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary transition-colors duration-200 ease-in-out px-2 py-1"
-                        href="#">Circulars</a>
-                    <a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface transition-colors duration-200 ease-in-out px-2 py-1 rounded"
-                        href="#">Staff Records</a>
-                </nav>
-                <div class="flex items-center gap-3 ml-4">
-                    <button
-                        class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors duration-200">notifications</button>
-                    <button
-                        class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors duration-200">account_circle</button>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- SideNavBar (Suppressed on detail view as per rules for sub-page/back action focus, but keeping structure for layout context) -->
-    <aside
-        class="hidden xl:flex flex-col fixed left-0 top-20 h-[calc(100vh-80px)] p-base w-64 border-r border-outline-variant bg-surface-container-low dark:bg-surface-container-highest">
-        <div class="flex flex-col gap-2 mt-4">
-            <a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all"
-                href="#">
-                <span class="material-symbols-outlined">dashboard</span>
-                <span class="font-label-md text-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all"
-                href="#">
-                <span class="material-symbols-outlined">badge</span>
-                <span class="font-label-md text-label-md">Staff Records</span>
-            </a>
-            <a class="flex items-center gap-3 bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-xl px-4 py-3 shadow-sm transition-all"
-                href="#">
-                <span class="material-symbols-outlined">campaign</span>
-                <span class="font-label-md text-label-md">Circulars</span>
-            </a>
-            <a class="flex items-center gap-3 text-on-surface-variant dark:text-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all"
-                href="#">
-                <span class="material-symbols-outlined">settings</span>
-                <span class="font-label-md text-label-md">Settings</span>
-            </a>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Canvas -->
-    <main class="pt-24 pb-12 px-margin-mobile md:px-margin-desktop xl:ml-64 max-w-max-width">
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="pt-24 pb-12 px-margin-mobile md:px-margin-desktop xl:ml-64 max-w-max-width"> --}}
         <div class="max-w-5xl mx-auto">
             <!-- Breadcrumbs & Actions -->
             <div class="flex justify-between items-center mb-8">
@@ -320,8 +96,8 @@
                                     <li><span class="font-semibold">Collaborative Bonus:</span> Projects involving more
                                         than three departments are eligible for a 20% "Strategic Synergy" bonus.</li>
                                     <li><span class="font-semibold">Submission Portal:</span> All applications must now
-                                        be submitted via the <span
-                                            class="text-primary underline cursor-pointer">Research Management
+                                        be submitted via the <span class="text-primary underline cursor-pointer">Research
+                                            Management
                                             Portal</span>.</li>
                                     <li><span class="font-semibold">Compliance:</span> New reporting requirements
                                         include bi-annual ethics review certifications.</li>
@@ -361,8 +137,7 @@
                                         <span
                                             class="material-symbols-outlined text-secondary text-3xl">picture_as_pdf</span>
                                         <div>
-                                            <p
-                                                class="font-bold text-body-sm group-hover:text-primary transition-colors">
+                                            <p class="font-bold text-body-sm group-hover:text-primary transition-colors">
                                                 Grant_Guidelines_v2.pdf</p>
                                             <p class="text-label-sm text-on-surface-variant">2.4 MB • PDF Document</p>
                                         </div>
@@ -373,11 +148,9 @@
                                 <div
                                     class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/50 hover:border-primary transition-all cursor-pointer group">
                                     <div class="flex items-center gap-3">
-                                        <span
-                                            class="material-symbols-outlined text-blue-600 text-3xl">description</span>
+                                        <span class="material-symbols-outlined text-blue-600 text-3xl">description</span>
                                         <div>
-                                            <p
-                                                class="font-bold text-body-sm group-hover:text-primary transition-colors">
+                                            <p class="font-bold text-body-sm group-hover:text-primary transition-colors">
                                                 Allocation_Formula_Matrix.xlsx</p>
                                             <p class="text-label-sm text-on-surface-variant">1.1 MB • Spreadsheet</p>
                                         </div>
@@ -478,32 +251,4 @@
             </div>
         </div>
     </main>
-    <script>
-        // Micro-interaction for the read confirmation banner
-        document.addEventListener('DOMContentLoaded', () => {
-            const banner = document.getElementById('readBanner');
-            // Simple entry animation
-            banner.style.opacity = '0';
-            banner.style.transform = 'translateY(-10px)';
-            banner.style.transition = 'all 0.6s ease-out';
-
-            setTimeout(() => {
-                banner.style.opacity = '1';
-                banner.style.transform = 'translateY(0)';
-            }, 300);
-        });
-
-        // Hover effect for attachments
-        const attachments = document.querySelectorAll('.attachment-item');
-        attachments.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                item.style.transform = 'translateY(-2px)';
-            });
-            item.addEventListener('mouseleave', () => {
-                item.style.transform = 'translateY(0)';
-            });
-        });
-    </script>
-</body>
-
-</html>
+@endsection

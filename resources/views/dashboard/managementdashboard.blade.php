@@ -1,262 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>University Admin Portal - Management Dashboard</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-primary-container": "#8690ee",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "tertiary-fixed": "#ffe170",
-                        "tertiary": "#705d00",
-                        "background": "#f8f9fb",
-                        "surface-tint": "#4c56af",
-                        "inverse-primary": "#bdc2ff",
-                        "secondary": "#b6171e",
-                        "secondary-container": "#da3433",
-                        "primary-container": "#1a237e",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "surface-bright": "#f8f9fb",
-                        "on-background": "#191c1e",
-                        "error-container": "#ffdad6",
-                        "tertiary-container": "#c9a800",
-                        "surface-container": "#eceef0",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-secondary-container": "#fffbff",
-                        "on-primary-fixed": "#000767",
-                        "on-error-container": "#93000a",
-                        "on-tertiary": "#ffffff",
-                        "surface-variant": "#e0e3e5",
-                        "surface": "#f8f9fb",
-                        "on-secondary": "#ffffff",
-                        "error": "#ba1a1a",
-                        "primary-fixed": "#e0e0ff",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "on-secondary-fixed": "#410003",
-                        "surface-dim": "#d8dadc",
-                        "outline-variant": "#c6c5d4",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "surface-container-low": "#f2f4f6",
-                        "surface-container-high": "#e6e8ea",
-                        "inverse-surface": "#2d3133",
-                        "on-primary-fixed-variant": "#343d96",
-                        "secondary-fixed": "#ffdad6",
-                        "on-surface-variant": "#454652",
-                        "primary": "#000666",
-                        "on-secondary-fixed-variant": "#930010",
-                        "on-surface": "#191c1e",
-                        "on-tertiary-fixed": "#221b00",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary": "#ffffff",
-                        "on-tertiary-container": "#4c3e00",
-                        "on-error": "#ffffff",
-                        "outline": "#767683",
-                        "inverse-on-surface": "#eff1f3"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "gutter": "24px",
-                        "max-width": "1440px",
-                        "base": "8px",
-                        "margin-desktop": "32px",
-                        "margin-mobile": "16px"
-                    },
-                    "fontFamily": {
-                        "label-sm": ["Inter"],
-                        "body-md": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "headline-lg-mobile": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-lg": ["Inter"]
-                    },
-                    "fontSize": {
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg-mobile": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "700"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        body {
-            background-color: #f8f9fb;
-            font-family: 'Inter', sans-serif;
-        }
+@section('title', 'Dashboard')
 
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .card-shadow {
-            box-shadow: 0 4px 12px rgba(0, 6, 102, 0.08);
-        }
-
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 24px;
-        }
-    </style>
-</head>
-
-<body class="text-on-background">
-    <!-- SideNavBar Anchor -->
-    <aside
-        class="w-64 h-screen fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col h-full py-base px-4 overflow-y-auto z-50">
-        <div class="mb-8 px-2 flex items-center gap-3">
-            <img alt="University Crest" class="w-10 h-10 object-contain rounded-lg"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4HxTisouVS63TUd-gXKShjnVcvzuO8Yn9Xjn-dvOA2LGbiQ0VA2z4BXuYzQBb7xrucJ6VqCVMBhI_5I9_YPgGOS79WHI4xhBL8IMxnJWwvI51vb7GJdrmXa8mdsHbS3Jk2Ljs-grsa6n9amTwaqeRoPIrtsEkQvBLlgNJMFJn29q7OjqoA1CDCDhNynwLSSnksWcc2WfttlHQPeXKHRj508ogJ7GMG0WJJPIdvISV71dvACYCzFPfroBLWEGChIyb1BlJ1Jrxtok">
-            <div>
-                <h1 class="font-headline-sm text-headline-sm text-primary leading-tight">Admin System</h1>
-                <p class="font-label-sm text-label-sm text-on-surface-variant">HR &amp; Management</p>
-            </div>
-        </div>
-        <nav class="flex-1 space-y-1">
-            <!-- Dashboard Active -->
-            <a class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all duration-200 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined">dashboard</span>
-                <span class="font-label-md text-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined">groups</span>
-                <span class="font-label-md text-label-md">Staff Records</span>
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined">calendar_today</span>
-                <span class="font-label-md text-label-md">Leave Management</span>
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined">analytics</span>
-                <span class="font-label-md text-label-md">Appraisals</span>
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined">description</span>
-                <span class="font-label-md text-label-md">HR Reports</span>
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined">settings</span>
-                <span class="font-label-md text-label-md">Settings</span>
-            </a>
-        </nav>
-        <div class="mt-auto pt-6 border-t border-outline-variant space-y-1">
-            <button
-                class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md mb-4 active:scale-95 transition-transform">
-                Request Leave
-            </button>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined">contact_support</span>
-                <span class="font-label-md text-label-md">Support</span>
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined">logout</span>
-                <span class="font-label-md text-label-md">Log Out</span>
-            </a>
-        </div>
-    </aside>
-    <main class="ml-64 min-h-screen pb-12">
-        <!-- TopNavBar Anchor -->
-        <header
-            class="w-full h-16 sticky top-0 bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-desktop z-40">
-            <div class="flex items-center gap-6">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
-                        <span class="material-symbols-outlined text-[20px]">search</span>
-                    </span>
-                    <input
-                        class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-80 text-body-sm focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all"
-                        placeholder="Search records, staff, or reports..." type="text">
-                </div>
-            </div>
-            <div class="flex items-center gap-4">
-                <button
-                    class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer active:scale-95">
-                    <span class="material-symbols-outlined">notifications</span>
-                </button>
-                <button
-                    class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer active:scale-95">
-                    <span class="material-symbols-outlined">help</span>
-                </button>
-                <button
-                    class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors cursor-pointer active:scale-95">
-                    <span class="material-symbols-outlined">settings</span>
-                </button>
-                <div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
-                <div
-                    class="flex items-center gap-3 cursor-pointer hover:bg-surface-container-high p-1 pr-3 rounded-full transition-all">
-                    <div
-                        class="w-8 h-8 rounded-full overflow-hidden bg-primary-container flex items-center justify-center text-white font-bold text-[12px]">
-                        JD
-                    </div>
-                    <span class="font-label-md text-label-md text-primary">Dr. Jane Doe</span>
-                </div>
-            </div>
-        </header>
+@section('content')
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 min-h-screen pb-12"> --}}
         <!-- Main Content Area -->
         <div class="max-w-[1440px] mx-auto px-margin-desktop mt-8">
             <header class="mb-8">
@@ -393,8 +141,8 @@
                         Completion</h3>
                     <div class="relative w-48 h-48 mb-6">
                         <svg class="w-full h-full transform -rotate-90">
-                            <circle class="text-surface-container-highest" cx="96" cy="96"
-                                fill="transparent" r="80" stroke="currentColor" stroke-width="16"></circle>
+                            <circle class="text-surface-container-highest" cx="96" cy="96" fill="transparent"
+                                r="80" stroke="currentColor" stroke-width="16"></circle>
                             <circle class="text-primary transition-all duration-1000" cx="96" cy="96"
                                 fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.65"
                                 stroke-dashoffset="125.66" stroke-width="16"></circle>
@@ -440,68 +188,51 @@
                         <div class="text-center font-label-sm text-label-sm text-on-surface-variant">S</div>
                         <div class="text-center font-label-sm text-label-sm text-on-surface-variant">S</div>
                         <!-- Simple Heatmap Generation -->
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             1</div>
                         <div
                             class="h-10 bg-primary-container/20 rounded-lg flex items-center justify-center text-body-sm text-primary font-bold">
                             2</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             3</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             4</div>
                         <div
                             class="h-10 bg-primary-container/60 rounded-lg flex items-center justify-center text-body-sm text-white font-bold">
                             5</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             6</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             7</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             8</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             9</div>
                         <div
                             class="h-10 bg-primary-container/40 rounded-lg flex items-center justify-center text-body-sm text-primary font-bold">
                             10</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             11</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             12</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             13</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             14</div>
                         <div
                             class="h-10 bg-primary-container rounded-lg flex items-center justify-center text-body-sm text-white font-bold">
                             15</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             16</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             17</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             18</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             19</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             20</div>
-                        <div
-                            class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
+                        <div class="h-10 bg-surface-container rounded-lg flex items-center justify-center text-body-sm">
                             21</div>
                     </div>
                     <p class="mt-4 text-body-sm text-on-surface-variant flex items-center gap-2">
@@ -569,8 +300,7 @@
                             <div class="flex-1">
                                 <div class="font-label-md text-label-md">Dr. Sarah Johnson</div>
                                 <div class="text-body-sm text-on-surface-variant">Assistant Professor → Associate</div>
-                                <div
-                                    class="mt-2 w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+                                <div class="mt-2 w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
                                     <div class="bg-primary w-2/3 h-full"></div>
                                 </div>
                                 <div class="flex justify-between mt-1">
@@ -590,8 +320,7 @@
                                 <div class="font-label-md text-label-md">Mark Thompson</div>
                                 <div class="text-body-sm text-on-surface-variant">Senior Registrar → Head of Registry
                                 </div>
-                                <div
-                                    class="mt-2 w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+                                <div class="mt-2 w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
                                     <div class="bg-primary w-1/4 h-full"></div>
                                 </div>
                                 <div class="flex justify-between mt-1">
@@ -638,28 +367,4 @@
             </div>
         </div>
     </main>
-    <script>
-        // Interactive Micro-effects
-        document.querySelectorAll('.bento-grid > div').forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                card.classList.add('scale-[1.01]');
-                card.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-            });
-            card.addEventListener('mouseleave', () => {
-                card.classList.remove('scale-[1.01]');
-            });
-        });
-
-        // Simulating some dynamic behavior for completion chart
-        window.addEventListener('load', () => {
-            const circle = document.querySelector('circle.text-primary');
-            if (circle) {
-                // Dasharray is 502.65 (circumference for r=80)
-                // 75% done means 25% offset = 502.65 * 0.25 = 125.66
-                circle.style.strokeDashoffset = '125.66';
-            }
-        });
-    </script>
-</body>
-
-</html>
+@endsection

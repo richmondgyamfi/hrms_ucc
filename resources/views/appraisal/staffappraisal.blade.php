@@ -1,249 +1,10 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html class="light" lang="en">
+@section('title', 'Dashboard')
 
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>HOD/Dean Review Hub - University Staff Appraisal System</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #e0e3e5;
-            border-radius: 10px;
-        }
-    </style>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-container": "#eceef0",
-                        "secondary": "#b6171e",
-                        "on-surface": "#191c1e",
-                        "surface-bright": "#f8f9fb",
-                        "on-error": "#ffffff",
-                        "tertiary-container": "#c9a800",
-                        "inverse-surface": "#2d3133",
-                        "surface-tint": "#4c56af",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "inverse-primary": "#bdc2ff",
-                        "on-surface-variant": "#454652",
-                        "outline-variant": "#c6c5d4",
-                        "on-background": "#191c1e",
-                        "surface-dim": "#d8dadc",
-                        "surface-container-highest": "#e0e3e5",
-                        "primary": "#000666",
-                        "on-tertiary": "#ffffff",
-                        "outline": "#767683",
-                        "on-tertiary-container": "#4c3e00",
-                        "surface": "#f8f9fb",
-                        "error": "#ba1a1a",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary-fixed-variant": "#343d96",
-                        "secondary-fixed": "#ffdad6",
-                        "on-error-container": "#93000a",
-                        "surface-container-low": "#f2f4f6",
-                        "error-container": "#ffdad6",
-                        "on-secondary": "#ffffff",
-                        "on-primary": "#ffffff",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "surface-variant": "#e0e3e5",
-                        "tertiary": "#705d00",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "primary-fixed": "#e0e0ff",
-                        "primary-container": "#1a237e",
-                        "on-tertiary-fixed": "#221b00",
-                        "on-secondary-fixed-variant": "#930010",
-                        "on-secondary-fixed": "#410003",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "surface-container-high": "#e6e8ea",
-                        "on-secondary-container": "#fffbff",
-                        "inverse-on-surface": "#eff1f3",
-                        "background": "#f8f9fb",
-                        "on-primary-container": "#8690ee",
-                        "on-primary-fixed": "#000767",
-                        "secondary-container": "#da3433",
-                        "tertiary-fixed": "#ffe170"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-desktop": "32px",
-                        "gutter": "24px",
-                        "base": "8px",
-                        "max-width": "1440px",
-                        "margin-mobile": "16px"
-                    },
-                    "fontFamily": {
-                        "label-md": ["Inter"],
-                        "headline-lg-mobile": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "body-md": ["Inter"]
-                    },
-                    "fontSize": {
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg-mobile": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "700"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-</head>
-
-<body class="bg-background text-on-background font-body-md min-h-screen">
-    <!-- Sidebar Navigation -->
-    <aside
-        class="flex flex-col h-screen fixed left-0 top-0 p-base bg-surface-container dark:bg-surface-dim border-r border-outline-variant dark:border-outline w-72 z-50">
-        <div class="flex items-center gap-3 px-4 py-6 mb-6">
-            <img alt="University Crest" class="h-10 w-auto"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1_bCY5O2OSuyh2DUzdPRLTdzjH45gOB4LX0JYC953oSPr_8Y_YH-FkFURD2uuI4P-g-ZGTvjg_gx77c7LlZxiJT9ctxXsyD6t2cIHGZDQXSGQl8W26GGBf4dzd9chtA1ycsM0wCYxLV8saCBZE9NdVIhN9Ml6bvK5KeJSozjACJX76sMJQGACxbU6t9Wwat6lZK5C-WFuoNA_a-H0S_vWDbrWiwxOg80RMZ0HOZq1j5-KDXbZar1x1ySfOramWECvLxc-KpHzG0U" />
-            <div>
-                <h1 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">Academic
-                    Affairs</h1>
-                <p class="text-label-sm font-label-sm text-on-surface-variant">Staff Appraisal Portal</p>
-            </div>
-        </div>
-        <nav class="flex-1 flex flex-col gap-1 px-2">
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-                <span class="text-label-md font-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container font-bold rounded-lg scale-[0.98] transition-transform"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
-                <span class="text-label-md font-label-md">Appraisals</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="track_changes">track_changes</span>
-                <span class="text-label-md font-label-md">Goals</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
-                <span class="text-label-md font-label-md">Reports</span>
-            </a>
-            <div class="mt-8 px-4">
-                <button
-                    class="w-full bg-secondary text-on-secondary py-3 px-4 rounded-full text-label-md font-label-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
-                    New Appraisal
-                </button>
-            </div>
-        </nav>
-        <div class="mt-auto border-t border-outline-variant pt-4 px-2">
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="help">help</span>
-                <span class="text-label-md font-label-md">Support</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="logout">logout</span>
-                <span class="text-label-md font-label-md">Sign Out</span>
-            </a>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Area -->
-    <main class="ml-72 flex flex-col min-h-screen">
-        <!-- Top Bar -->
-        <header
-            class="flex justify-between items-center w-full px-margin-desktop h-20 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none sticky top-0 z-40">
-            <div>
-                <h2 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">University
-                    Staff Appraisal System</h2>
-            </div>
-            <div class="flex items-center gap-6">
-                <div class="relative group">
-                    <input
-                        class="bg-surface-container-low border-none rounded-full px-5 py-2 text-body-sm w-64 focus:ring-2 focus:ring-primary-container outline-none transition-all"
-                        placeholder="Search appraisals..." type="text" />
-                    <span class="material-symbols-outlined absolute right-3 top-2 text-on-surface-variant"
-                        data-icon="search">search</span>
-                </div>
-                <div class="flex items-center gap-4 text-on-surface-variant">
-                    <button class="hover:bg-surface-container-low p-2 rounded-full transition-colors relative">
-                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-                        <span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
-                    </button>
-                    <button class="hover:bg-surface-container-low p-2 rounded-full transition-colors">
-                        <span class="material-symbols-outlined" data-icon="settings">settings</span>
-                    </button>
-                    <div
-                        class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold border-2 border-surface-container-lowest overflow-hidden">
-                        <img alt="University Staff Profile Avatar" class="h-full w-full object-cover"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY49kMWkW2RN9u1HH58ukjvUu348m-qR9u3kHt3OxsQkGLTFPaGE1G6NHIZodYGTALgTTmgtHZ4rQa02_Kcy-a3fZrk7_FcrWnbEGparFHMertWTyYhhVNiepIdfXUGjA1gTufKBgVhPU72L7p8H9NkwH8UIM02iQfDlfoRVj4cYvkIb74O1NvdEr0FWmfXxiIniY18uY10fdYouB8gsJqIVHzkg7-HMgwcngjXP7jCrK2O8kvAdGkHZeeNZvzAhFoXi0Et-3knmk" />
-                    </div>
-                </div>
-            </div>
-        </header>
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
         <!-- Dashboard Layout Grid -->
         <div class="flex-1 p-margin-desktop grid grid-cols-12 gap-gutter h-[calc(100vh-80px)] overflow-hidden">
             <!-- Left Column: Appraisal Queue -->
@@ -305,8 +66,7 @@
             </section>
             <!-- Center Column: Profile & Self-Assessment -->
             <section class="col-span-5 flex flex-col gap-6 overflow-hidden">
-                <div
-                    class="bg-white rounded-xl shadow-[0_4px_12px_rgba(0,6,102,0.05)] border border-outline-variant p-6">
+                <div class="bg-white rounded-xl shadow-[0_4px_12px_rgba(0,6,102,0.05)] border border-outline-variant p-6">
                     <div class="flex gap-6 items-start">
                         <img alt="Staff member profile"
                             class="w-24 h-24 rounded-lg object-cover border border-outline-variant"
@@ -469,25 +229,11 @@
                     </button>
                     <button
                         class="flex items-center justify-center gap-2 bg-primary text-white py-3 px-4 rounded-lg text-label-md font-label-md hover:bg-primary-container transition-all shadow-md">
-                        <span class="material-symbols-outlined text-[20px]"
-                            data-icon="check_circle">check_circle</span>
+                        <span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
                         Approve
                     </button>
                 </div>
             </section>
         </div>
     </main>
-    <!-- Micro-interaction effects -->
-    <script>
-        document.querySelectorAll('button, a').forEach(el => {
-            el.addEventListener('click', function(e) {
-                const ripple = document.createElement('div');
-                ripple.classList.add('ripple');
-                this.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
-    </script>
-</body>
-
-</html>
+@endsection

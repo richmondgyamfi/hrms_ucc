@@ -1,248 +1,8 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html class="light" lang="en">
+@section('title', 'Dashboard')
 
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>University Portal Admin - System Config</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-primary-container": "#8690ee",
-                        "inverse-surface": "#2d3133",
-                        "on-primary-fixed-variant": "#343d96",
-                        "surface-tint": "#4c56af",
-                        "on-tertiary": "#ffffff",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "on-secondary": "#ffffff",
-                        "background": "#f8f9fb",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "outline-variant": "#c6c5d4",
-                        "on-secondary-container": "#fffbff",
-                        "surface-container-highest": "#e0e3e5",
-                        "tertiary-fixed": "#ffe170",
-                        "surface-dim": "#d8dadc",
-                        "secondary": "#b6171e",
-                        "primary-container": "#1a237e",
-                        "on-surface": "#191c1e",
-                        "tertiary-container": "#c9a800",
-                        "secondary-fixed": "#ffdad6",
-                        "secondary-container": "#da3433",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "on-secondary-fixed": "#410003",
-                        "primary-fixed": "#e0e0ff",
-                        "surface-container": "#eceef0",
-                        "error-container": "#ffdad6",
-                        "on-tertiary-fixed": "#221b00",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "on-surface-variant": "#454652",
-                        "on-error-container": "#93000a",
-                        "inverse-primary": "#bdc2ff",
-                        "surface-container-high": "#e6e8ea",
-                        "on-background": "#191c1e",
-                        "on-primary-fixed": "#000767",
-                        "surface-container-low": "#f2f4f6",
-                        "surface-container-lowest": "#ffffff",
-                        "inverse-on-surface": "#eff1f3",
-                        "outline": "#767683",
-                        "on-secondary-fixed-variant": "#930010",
-                        "surface-bright": "#f8f9fb",
-                        "on-tertiary-container": "#4c3e00",
-                        "surface": "#f8f9fb",
-                        "tertiary": "#705d00",
-                        "error": "#ba1a1a",
-                        "primary": "#000666",
-                        "on-primary": "#ffffff",
-                        "on-error": "#ffffff",
-                        "surface-variant": "#e0e3e5"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-desktop": "32px",
-                        "base": "8px",
-                        "margin-mobile": "16px",
-                        "max-width": "1440px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "body-md": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "headline-lg-mobile": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "headline-md": ["Inter"]
-                    },
-                    "fontSize": {
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg-mobile": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "700"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .standard-shadow {
-            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.1);
-        }
-    </style>
-</head>
-
-<body class="bg-background text-on-surface">
-    <!-- TopNavBar -->
-    <header
-        class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant shadow-sm h-16">
-        <div class="flex justify-between items-center w-full px-margin-desktop py-base max-w-max-width mx-auto h-full">
-            <div class="flex items-center gap-4">
-                <span class="font-headline-md text-headline-md font-bold text-primary">University Portal Admin</span>
-            </div>
-            <div class="flex items-center gap-6">
-                <div class="relative hidden md:block">
-                    <input
-                        class="pl-10 pr-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:ring-2 focus:ring-primary-fixed focus:outline-none text-body-sm w-64"
-                        placeholder="Search config..." type="text" />
-                    <span
-                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <span
-                        class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors"
-                        data-icon="notifications">notifications</span>
-                    <span
-                        class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors"
-                        data-icon="help_outline">help_outline</span>
-                    <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
-                        <img class="w-full h-full object-cover"
-                            data-alt="A professional headshot of a university administrator, dressed in business attire with a neutral, soft-lit background. The lighting is warm and clear, suggesting a high-trust, institutional setting. The image uses a clean, high-definition aesthetic consistent with a modern corporate portal."
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4SkbxbqGJbZ6Gds7yVjRE5089tlEd2zc5G_ItjcNzKZf1dY4-jvQqnTIhrjR-TWbu1_8XPadTrkXvRTqQDGW4ALl0cCiF1pl6Aj9twM3dHGcjCRUYU1Oc7p5RiJ0xFFK6NzxYvnbaL_PNq9Tov6RE6YRTcoQ7qOPucfXDb-UgtqUI2TmAXU9EWKvUc9p8RI5Ym5ss-OcdiNMv3KrFeTxBRP1llLskKS0ZBOAs2PGpKKUpabTM5rlfkUVBk93fPvzdW39-bBUg4mY" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- SideNavBar -->
-    <aside
-        class="h-full w-64 fixed left-0 top-0 pt-20 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-2 z-40 hidden md:flex">
-        <div class="px-4 mb-6">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
-                    <span class="material-symbols-outlined"
-                        style="font-variation-settings: 'FILL' 1;">account_balance</span>
-                </div>
-                <div>
-                    <h2 class="font-headline-sm text-label-md text-primary font-bold">Admin Panel</h2>
-                    <p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Institutional Control</p>
-                </div>
-            </div>
-        </div>
-        <nav class="flex-1 space-y-1">
-            <a class="flex items-center gap-3 px-4 py-3 text-primary font-bold bg-primary-fixed rounded-full transition-all scale-95"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="settings">settings</span>
-                <span class="font-label-md">System Config</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-full transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="group">group</span>
-                <span class="font-label-md text-label-md">User Roles</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-full transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="security">security</span>
-                <span class="font-label-md text-label-md">Security</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-full transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
-                <span class="font-label-md text-label-md">Notifications</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-full transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="palette">palette</span>
-                <span class="font-label-md text-label-md">Branding</span>
-            </a>
-        </nav>
-        <div class="mt-auto pt-6 border-t border-outline-variant space-y-1">
-            <button
-                class="w-full mb-4 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors">
-                Audit Logs
-            </button>
-            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
-                <span class="font-label-md text-label-md">Documentation</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
-                <span class="font-label-md text-label-md">Support</span>
-            </a>
-        </div>
-    </aside>
-    <!-- Main Content Area -->
+@section('content')
     <main class="md:ml-64 pt-24 pb-12 px-margin-mobile md:px-margin-desktop min-h-screen">
         <div class="max-w-5xl mx-auto">
             <!-- Page Header -->
@@ -301,8 +61,7 @@
                 <section
                     class="md:col-span-4 bg-surface-container-lowest rounded-xl standard-shadow p-6 border border-outline-variant flex flex-col">
                     <div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
-                        <span class="material-symbols-outlined text-secondary"
-                            data-icon="construction">construction</span>
+                        <span class="material-symbols-outlined text-secondary" data-icon="construction">construction</span>
                         <h3 class="font-headline-sm text-headline-sm">Maintenance</h3>
                     </div>
                     <div class="space-y-6 flex-1">
@@ -333,8 +92,7 @@
                 <section
                     class="md:col-span-6 bg-surface-container-lowest rounded-xl standard-shadow p-6 border border-outline-variant">
                     <div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
-                        <span class="material-symbols-outlined text-primary"
-                            data-icon="verified_user">verified_user</span>
+                        <span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
                         <h3 class="font-headline-sm text-headline-sm">Security Settings</h3>
                     </div>
                     <div class="space-y-6">
@@ -434,24 +192,4 @@
             </footer>
         </div>
     </main>
-    <script>
-        // Simple micro-interaction for buttons
-        document.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                const ripple = document.createElement('div');
-                ripple.className = 'absolute bg-white/20 rounded-full animate-ping';
-                ripple.style.width = '10px';
-                ripple.style.height = '10px';
-                this.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 500);
-            });
-        });
-
-        // Theme Toggle (Simplified Placeholder)
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-        }
-    </script>
-</body>
-
-</html>
+@endsection

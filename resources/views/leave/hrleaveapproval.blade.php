@@ -1,216 +1,11 @@
-<!DOCTYPE html>
-<html lang="en" class="light">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
-        rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        try {
-            tailwind.config = {
-                darkMode: "class",
-                theme: {
-                    extend: {
-                        "colors": {
-                            "surface-container-lowest": "#ffffff",
-                            "secondary-fixed-dim": "#ffb3ac",
-                            "secondary": "#b6171e",
-                            "surface-dim": "#d8dadc",
-                            "on-surface": "#191c1e",
-                            "secondary-container": "#da3433",
-                            "primary-container": "#1a237e",
-                            "surface": "#f8f9fb",
-                            "on-tertiary-fixed": "#221b00",
-                            "on-primary-fixed-variant": "#343d96",
-                            "inverse-primary": "#bdc2ff",
-                            "on-error-container": "#93000a",
-                            "on-tertiary": "#ffffff",
-                            "on-surface-variant": "#454652",
-                            "on-primary-container": "#8690ee",
-                            "inverse-on-surface": "#eff1f3",
-                            "on-secondary": "#ffffff",
-                            "inverse-surface": "#2d3133",
-                            "surface-bright": "#f8f9fb",
-                            "primary": "#000666",
-                            "on-primary": "#ffffff",
-                            "primary-fixed": "#e0e0ff",
-                            "on-tertiary-fixed-variant": "#544600",
-                            "tertiary-fixed": "#ffe170",
-                            "error-container": "#ffdad6",
-                            "background": "#f8f9fb",
-                            "on-error": "#ffffff",
-                            "on-secondary-fixed": "#410003",
-                            "error": "#ba1a1a",
-                            "outline-variant": "#c6c5d4",
-                            "secondary-fixed": "#ffdad6",
-                            "surface-container-highest": "#e0e3e5",
-                            "surface-container-high": "#e6e8ea",
-                            "surface-container-low": "#f2f4f6",
-                            "surface-variant": "#e0e3e5",
-                            "tertiary-container": "#c9a800",
-                            "outline": "#767683",
-                            "on-background": "#191c1e",
-                            "tertiary-fixed-dim": "#e9c400",
-                            "on-secondary-container": "#fffbff",
-                            "tertiary": "#705d00",
-                            "surface-container": "#eceef0",
-                            "on-primary-fixed": "#000767",
-                            "primary-fixed-dim": "#bdc2ff",
-                            "on-secondary-fixed-variant": "#930010",
-                            "surface-tint": "#4c56af",
-                            "on-tertiary-container": "#4c3e00"
-                        },
-                        "borderRadius": {
-                            "DEFAULT": "0.125rem",
-                            "lg": "0.25rem",
-                            "xl": "0.5rem",
-                            "full": "0.75rem"
-                        },
-                        "spacing": {
-                            "max-width": "1440px",
-                            "base": "8px",
-                            "margin-mobile": "16px",
-                            "margin-desktop": "32px",
-                            "gutter": "24px"
-                        },
-                        "fontFamily": {
-                            "headline-sm": ["Inter"],
-                            "headline-md": ["Inter"],
-                            "body-lg": ["Inter"],
-                            "headline-lg-mobile": ["Inter"],
-                            "body-md": ["Inter"],
-                            "label-md": ["Inter"],
-                            "label-sm": ["Inter"],
-                            "headline-lg": ["Inter"],
-                            "body-sm": ["Inter"]
-                        },
-                        "fontSize": {
-                            "headline-sm": ["20px", {
-                                "lineHeight": "28px",
-                                "fontWeight": "600"
-                            }],
-                            "headline-md": ["24px", {
-                                "lineHeight": "32px",
-                                "fontWeight": "600"
-                            }],
-                            "body-lg": ["18px", {
-                                "lineHeight": "28px",
-                                "fontWeight": "400"
-                            }],
-                            "headline-lg-mobile": ["24px", {
-                                "lineHeight": "32px",
-                                "fontWeight": "700"
-                            }],
-                            "body-md": ["16px", {
-                                "lineHeight": "24px",
-                                "fontWeight": "400"
-                            }],
-                            "label-md": ["14px", {
-                                "lineHeight": "16px",
-                                "letterSpacing": "0.05em",
-                                "fontWeight": "600"
-                            }],
-                            "label-sm": ["12px", {
-                                "lineHeight": "16px",
-                                "fontWeight": "500"
-                            }],
-                            "headline-lg": ["32px", {
-                                "lineHeight": "40px",
-                                "letterSpacing": "-0.02em",
-                                "fontWeight": "700"
-                            }],
-                            "body-sm": ["14px", {
-                                "lineHeight": "20px",
-                                "fontWeight": "400"
-                            }]
-                        }
-                    }
-                }
-            }
-        } catch (_e) {}
-    </script>
-    <meta charset="utf-8">
-</head>
+@section('title', 'Dashboard')
 
-<body class="bg-background text-on-background min-h-screen">
-    <!-- TopNavBar -->
-    <header
-        class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
-        <div class="flex items-center gap-4">
-            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtP180WFZIiZZmSFcREKQxyw-bNfCeY1v1Li2H8WmAgawV-XrTo9G7hvnFhwzoCYODVAAqkH_BHMgfGrPohLxPSMKETktdkpAugO-D-rrSUlDvh0sN02Ec8FJ97pmgckDNXWD0iMLyTQ7DUxniWoVNrc-ealr2JlSEF_3g0j-Gz9_ALE_O10cblBjOoGJIS1zAdPBTfySS1xPu_BjQFm7fhHxapxK6AsXi80xEwpUQ7jnw4pmFBXL-6228MH9GbgYdBoIlf-KJduo"
-                alt="University Crest" class="h-10 w-10 object-contain">
-            <span class="font-headline-md text-headline-md font-bold text-primary">University Portal</span>
-        </div>
-        <div class="flex items-center gap-6">
-            <div class="relative hidden md:block">
-                <span
-                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                <input type="text" placeholder="Search records..."
-                    class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-64 focus:ring-2 focus:ring-primary-container text-body-sm">
-            </div>
-            <div class="flex items-center gap-2">
-                <button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
-                    <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
-                    <span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
-                </button>
-                <button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
-                    <span class="material-symbols-outlined text-on-surface-variant">settings</span>
-                </button>
-                <div class="h-8 w-8 rounded-full overflow-hidden ml-2 border border-outline-variant">
-                    <img class="w-full h-full object-cover"
-                        data-alt="A professional headshot of a university administrator in formal attire, clean studio lighting, high resolution, soft background."
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_MD6dKrUO89FJegQ6bh1DeF4FeZu2r3ZjX3_zfR3KqZ5lXu9Rnnvu7fTUFTuRF3xn2yXtcqwIJ0KCzRt9EuM_h--8PbGfzHWZej5ftUYaoh3_cJKMMGAZAW8Oki3labGeavFUl7Q-3LjFtrl9tGshEK-wePtYROj5iHHzByWGfES8U6K7Gy9BZE42Dbb3OBsvHTyT1Fg2CWT0wPlSwzVQ4zSUqvPj2UBumBcdg8KnYoQYmosTkK-2h8fdCeEezRnLZBZbxwPp8TI">
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- SideNavBar -->
-    <aside class="fixed left-0 top-0 h-full w-64 pt-20 flex flex-col border-r border-outline-variant bg-surface">
-        <div class="px-6 mb-8">
-            <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Admin Services</h2>
-            <p class="text-label-sm text-on-surface-variant opacity-70">HR &amp; Management</p>
-        </div>
-        <nav class="flex-1 px-4 space-y-1">
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 duration-75"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-                <span class="font-label-md text-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 duration-75"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="badge">badge</span>
-                <span class="font-label-md text-label-md">Staff Records</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary font-bold rounded-lg transition-all scale-95 duration-75"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="event_busy">event_busy</span>
-                <span class="font-label-md text-label-md">Leave Management</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 duration-75"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="assessment">assessment</span>
-                <span class="font-label-md text-label-md">Reports</span>
-            </a>
-        </nav>
-        <div class="px-4 py-6 border-t border-outline-variant space-y-1">
-            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="help">help</span>
-                <span class="font-label-md text-label-md">Help Center</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="logout">logout</span>
-                <span class="font-label-md text-label-md">Logout</span>
-            </a>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Area -->
-    <main class="ml-64 pt-20 p-margin-desktop">
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 pt-20 p-margin-desktop"> --}}
         <div class="max-w-max-width mx-auto">
             <!-- Page Header -->
             <div class="mb-8 flex justify-between items-end">
@@ -387,11 +182,13 @@
                                         <td class="px-6 py-4">
                                             <div class="flex justify-center gap-2">
                                                 <button
-                                                    class="p-2 bg-primary-container text-on-primary-container rounded-lg hover:opacity-80 transition-opacity">
+                                                    class="p-2 bg-primary-container text-on-primary-container rounded-lg hover:opacity-80 transition-opacity"
+                                                    onclick="openApprovalModal('Mark Richardson')">
                                                     <span class="material-symbols-outlined">check</span>
                                                 </button>
                                                 <button
-                                                    class="p-2 bg-error-container text-on-error-container rounded-lg hover:opacity-80 transition-opacity">
+                                                    class="p-2 bg-error-container text-on-error-container rounded-lg hover:opacity-80 transition-opacity"
+                                                    onclick="openRejectionModal('Mark Richardson')">
                                                     <span class="material-symbols-outlined">close</span>
                                                 </button>
                                                 <button
@@ -427,11 +224,13 @@
                                         <td class="px-6 py-4">
                                             <div class="flex justify-center gap-2">
                                                 <button
-                                                    class="p-2 bg-primary-container text-on-primary-container rounded-lg hover:opacity-80 transition-opacity">
+                                                    class="p-2 bg-primary-container text-on-primary-container rounded-lg hover:opacity-80 transition-opacity"
+                                                    onclick="openApprovalModal('Prof. Sarah Miller')">
                                                     <span class="material-symbols-outlined">check</span>
                                                 </button>
                                                 <button
-                                                    class="p-2 bg-error-container text-on-error-container rounded-lg hover:opacity-80 transition-opacity">
+                                                    class="p-2 bg-error-container text-on-error-container rounded-lg hover:opacity-80 transition-opacity"
+                                                    onclick="openRejectionModal('Prof. Sarah Miller')">
                                                     <span class="material-symbols-outlined">close</span>
                                                 </button>
                                                 <button
@@ -605,78 +404,6 @@
             </div>
         </div>
     </main>
-    <!-- Approval/Rejection Modals (Logic Handled via micro-interactions) -->
-    <div class="fixed inset-0 bg-black/40 z-[100] hidden items-center justify-center backdrop-blur-sm transition-all"
-        id="modal-overlay">
-        <div class="bg-surface-container-lowest w-full max-w-lg rounded-xl card-shadow overflow-hidden">
-            <div class="px-6 py-4 border-b border-outline-variant bg-primary text-on-primary" id="modal-header">
-                <h3 class="font-headline-sm text-headline-sm" id="modal-title">Approve Request</h3>
-            </div>
-            <div class="p-6">
-                <p class="text-body-md text-on-surface-variant mb-4" id="modal-desc">Provide comments for
-                    <strong><span id="staff-name-placeholder"></span></strong>'s leave request.</p>
-                <textarea
-                    class="w-full rounded-lg border-outline-variant focus:ring-primary focus:border-primary min-h-[120px] text-body-sm"
-                    id="modal-comment" placeholder="Optional comments or reason for decision..."></textarea>
-                <div class="mt-6 flex justify-end gap-3">
-                    <button
-                        class="px-4 py-2 text-on-surface-variant font-label-md hover:bg-surface-container-low rounded-lg transition-colors"
-                        onclick="closeModal()">Cancel</button>
-                    <button
-                        class="px-6 py-2 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-opacity"
-                        id="modal-action-btn">Confirm Action</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script>
-        const modalOverlay = document.getElementById('modal-overlay');
-        const modalTitle = document.getElementById('modal-title');
-        const modalHeader = document.getElementById('modal-header');
-        const modalActionBtn = document.getElementById('modal-action-btn');
-        const staffPlaceholder = document.getElementById('staff-name-placeholder');
+    @include('components.modal')
 
-        function openApprovalModal(name) {
-            staffPlaceholder.innerText = name;
-            modalTitle.innerText = "Approve Request";
-            modalHeader.className = "px-6 py-4 border-b border-outline-variant bg-primary text-on-primary";
-            modalActionBtn.innerText = "Approve Leave";
-            modalActionBtn.className =
-                "px-6 py-2 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-opacity";
-            modalOverlay.style.display = 'flex';
-        }
-
-        function openRejectionModal(name) {
-            staffPlaceholder.innerText = name;
-            modalTitle.innerText = "Reject Request";
-            modalHeader.className = "px-6 py-4 border-b border-outline-variant bg-error text-on-error";
-            modalActionBtn.innerText = "Reject Leave";
-            modalActionBtn.className =
-                "px-6 py-2 bg-error text-on-error font-label-md rounded-lg hover:opacity-90 transition-opacity";
-            modalOverlay.style.display = 'flex';
-        }
-
-        function closeModal() {
-            modalOverlay.style.display = 'none';
-        }
-
-        // Close modal on clicking outside
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
-        });
-
-        // Atmospheric Micro-interaction for hover effects on rows
-        document.querySelectorAll('tr').forEach(row => {
-            row.addEventListener('mouseenter', () => {
-                row.style.transform = 'translateX(4px)';
-                row.style.transition = 'transform 0.2s ease-out';
-            });
-            row.addEventListener('mouseleave', () => {
-                row.style.transform = 'translateX(0)';
-            });
-        });
-    </script>
-
-</body>
-
-</html>
+@endsection

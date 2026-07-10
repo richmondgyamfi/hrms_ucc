@@ -119,4 +119,85 @@
             },
         },
     }
+
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalHeader = document.getElementById('modal-header');
+    const modalActionBtn = document.getElementById('modal-action-btn');
+    const staffPlaceholder = document.getElementById('staff-name-placeholder');
+
+    function openApprovalModal(name) {
+        staffPlaceholder.innerText = name;
+        modalTitle.innerText = "Approve Request";
+        modalHeader.className = "px-6 py-4 border-b border-outline-variant bg-primary text-on-primary";
+        modalActionBtn.innerText = "Approve Leave";
+        modalActionBtn.className =
+            "px-6 py-2 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-opacity";
+        modalOverlay.style.display = 'flex';
+    }
+
+    function openRejectionModal(name) {
+        staffPlaceholder.innerText = name;
+        modalTitle.innerText = "Reject Request";
+        modalHeader.className = "px-6 py-4 border-b border-outline-variant bg-error text-on-error";
+        modalActionBtn.innerText = "Reject Leave";
+        modalActionBtn.className =
+            "px-6 py-2 bg-error text-on-error font-label-md rounded-lg hover:opacity-90 transition-opacity";
+        modalOverlay.style.display = 'flex';
+    }
+
+    function closeModal() {
+        modalOverlay.style.display = 'none';
+    }
+
+    // Close modal on clicking outside
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+
+    // Atmospheric Micro-interaction for hover effects on rows
+    document.querySelectorAll('tr').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            row.style.transform = 'translateX(4px)';
+            row.style.transition = 'transform 0.2s ease-out';
+        });
+        row.addEventListener('mouseleave', () => {
+            row.style.transform = 'translateX(0)';
+        });
+    });
+
+    function toggleDetails() {
+        const panel = document.getElementById('sidePanel');
+        panel.classList.toggle('translate-x-full');
+    }
+
+    // Escape key to close panel
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const panel = document.getElementById('sidePanel');
+            if (!panel.classList.contains('translate-x-full')) {
+                toggleDetails();
+            }
+        }
+    });
+
+    function openModal(category) {
+        const modal = document.getElementById('ticketModal');
+        const title = document.getElementById('modalCategoryTitle');
+        const input = document.getElementById('modalCategoryInput');
+
+        title.innerText = category + ' Ticket';
+        input.value = category;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('ticketModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+    }
 </script>

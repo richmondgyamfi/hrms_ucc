@@ -99,4 +99,32 @@
         background: rgba(0, 0, 0, 0.45);
         z-index: 30;
     }
+
+    .card-elevation {
+        box-shadow: 0 4px 12px rgba(0, 6, 102, 0.05);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #c6c5d4;
+        border-radius: 10px;
+    }
+
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+    }
+
+    .candidate-card:hover {
+        transform: translateY(-2px);
+        transition: all 0.2s ease-in-out;
+    }
 </style>

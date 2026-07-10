@@ -1,220 +1,16 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html class="light" lang="en">
+@section('title', 'Study Leave Application')
 
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Academic Leave Portal - Intention to Study Leave</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "inverse-on-surface": "#eff1f3",
-                        "secondary": "#b6171e",
-                        "surface-bright": "#f8f9fb",
-                        "on-secondary-fixed-variant": "#930010",
-                        "on-primary-fixed": "#000767",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "tertiary": "#705d00",
-                        "on-secondary": "#ffffff",
-                        "surface": "#f8f9fb",
-                        "error-container": "#ffdad6",
-                        "inverse-surface": "#2d3133",
-                        "surface-container-high": "#e6e8ea",
-                        "on-primary": "#ffffff",
-                        "on-error-container": "#93000a",
-                        "error": "#ba1a1a",
-                        "outline": "#767683",
-                        "on-tertiary-container": "#4c3e00",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "surface-container": "#eceef0",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "outline-variant": "#c6c5d4",
-                        "on-secondary-container": "#fffbff",
-                        "primary": "#000666",
-                        "inverse-primary": "#bdc2ff",
-                        "on-tertiary": "#ffffff",
-                        "on-error": "#ffffff",
-                        "surface-variant": "#e0e3e5",
-                        "tertiary-fixed": "#ffe170",
-                        "primary-fixed": "#e0e0ff",
-                        "surface-tint": "#4c56af",
-                        "surface-dim": "#d8dadc",
-                        "on-surface-variant": "#454652",
-                        "background": "#f8f9fb",
-                        "on-primary-container": "#8690ee",
-                        "secondary-fixed": "#ffdad6",
-                        "secondary-container": "#da3433",
-                        "on-tertiary-fixed": "#221b00",
-                        "on-primary-fixed-variant": "#343d96",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-low": "#f2f4f6",
-                        "on-background": "#191c1e",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-secondary-fixed": "#410003",
-                        "tertiary-container": "#c9a800",
-                        "primary-container": "#1a237e",
-                        "on-surface": "#191c1e"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "max-width": "1440px",
-                        "base": "8px",
-                        "margin-desktop": "32px",
-                        "margin-mobile": "16px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "headline-md": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "body-md": ["Inter"]
-                    },
-                    "fontSize": {
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .step-active {
-            color: var(--tw-color-primary);
-        }
-
-        .form-card-shadow {
-            box-shadow: 0 4px 12px rgba(0, 6, 102, 0.1);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fb;
-        }
-    </style>
-</head>
-
-<body class="flex min-h-screen">
-    <!-- SideNavBar Component -->
-    <aside
-        class="fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-on-background shadow-sm flex flex-col py-6 transition-all duration-300 ease-in-out z-50">
-        <div class="px-6 mb-8 flex items-center gap-3">
-            <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
-                <span class="material-symbols-outlined text-white"
-                    style="font-variation-settings: 'FILL' 1;">account_balance</span>
-            </div>
-            <div>
-                <h2
-                    class="text-headline-sm font-headline-sm font-bold text-primary dark:text-on-primary-container leading-tight">
-                    Study Leave</h2>
-                <p class="text-label-sm font-label-sm text-on-surface-variant">Institutional Portal</p>
-            </div>
-        </div>
-        <nav class="flex-1 space-y-1 px-4">
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-surface-container-high dark:hover:bg-inverse-surface text-on-surface-variant dark:text-surface-variant"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-                <span class="text-label-md font-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-primary dark:text-inverse-primary font-bold border-r-4 border-primary dark:border-inverse-primary bg-primary-fixed-dim/10"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="description">description</span>
-                <span class="text-label-md font-label-md">Applications</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-surface-container-high dark:hover:bg-inverse-surface text-on-surface-variant dark:text-surface-variant"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
-                <span class="text-label-md font-label-md">Approvals</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-surface-container-high dark:hover:bg-inverse-surface text-on-surface-variant dark:text-surface-variant"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="school">school</span>
-                <span class="text-label-md font-label-md">Training Hub</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-surface-container-high dark:hover:bg-inverse-surface text-on-surface-variant dark:text-surface-variant"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="assessment">assessment</span>
-                <span class="text-label-md font-label-md">Reports</span>
-            </a>
-        </nav>
-        <div class="px-4 mt-auto border-t border-outline-variant pt-6">
-            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="settings">settings</span>
-                <span class="text-label-md font-label-md">Settings</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
-                <span class="text-label-md font-label-md">Support</span>
-            </a>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Area -->
-    <main class="ml-64 flex-1 flex flex-col min-h-screen">
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 flex-1 flex flex-col min-h-screen"> --}}
         <!-- TopNavBar Component -->
         <header
             class="bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-40">
             <div class="flex items-center gap-4">
-                <span
-                    class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">Academic
+                <span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">Academic
                     Leave Portal</span>
                 <div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
                 <nav class="hidden md:flex items-center gap-6">
@@ -396,8 +192,7 @@
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrmgEqGrsT1pP2HuxcPvlFsIA-KtbS3oKcKU07W7v1xzzppkPjeYvYkk6s2TzpOVdNynk8cIbwqLksmDZyqTKLQgZzii92VWxROLy93SUaJs9vapJxmN2I61zmJLauPCK9ZenMQCpZW5eSlF8bRAVUyQ-h2OM-fbJxTO9WgfvszKvFFRlZZcNBKfYKqctQrYMBuYsysahz7C8FnhvTcinBehqP2u_asxHuufYGlkajzajueVLG1KI3uFXu-NnB1Nt_EA4JO7DWLJE" />
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-6">
-                            <p
-                                class="text-white text-label-md font-label-md uppercase tracking-widest mb-1 opacity-80">
+                            <p class="text-white text-label-md font-label-md uppercase tracking-widest mb-1 opacity-80">
                                 Institutional Pride</p>
                             <h4 class="text-white text-headline-sm font-headline-sm">Empowering Faculty Research</h4>
                         </div>
@@ -451,32 +246,4 @@
                 4.2.1</p>
         </footer>
     </main>
-    <!-- Floating UI Micro-interaction Script -->
-    <script>
-        // Simple hover effect for upload area
-        const dropzone = document.querySelector('.group');
-        if (dropzone) {
-            dropzone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                dropzone.classList.add('bg-primary-fixed-dim/5');
-            });
-            dropzone.addEventListener('dragleave', () => {
-                dropzone.classList.remove('bg-primary-fixed-dim/5');
-            });
-        }
-
-        // Animation logic for the header on scroll
-        const header = document.querySelector('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 10) {
-                header.classList.add('shadow-sm');
-                header.classList.remove('border-b');
-            } else {
-                header.classList.remove('shadow-sm');
-                header.classList.add('border-b');
-            }
-        });
-    </script>
-</body>
-
-</html>
+@endsection

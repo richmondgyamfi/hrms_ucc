@@ -1,216 +1,11 @@
-<!DOCTYPE html>
-<html class="light" lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Promotion Management System | Academica Promos</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface": "#f8f9fb",
-                        "primary": "#000666",
-                        "tertiary-container": "#c9a800",
-                        "on-background": "#191c1e",
-                        "inverse-primary": "#bdc2ff",
-                        "surface-bright": "#f8f9fb",
-                        "secondary": "#b6171e",
-                        "primary-fixed": "#e0e0ff",
-                        "on-primary-fixed": "#000767",
-                        "on-tertiary": "#ffffff",
-                        "on-surface": "#191c1e",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "on-secondary": "#ffffff",
-                        "surface-dim": "#d8dadc",
-                        "outline": "#767683",
-                        "tertiary": "#705d00",
-                        "surface-container": "#eceef0",
-                        "on-surface-variant": "#454652",
-                        "on-primary": "#ffffff",
-                        "inverse-on-surface": "#eff1f3",
-                        "secondary-fixed": "#ffdad6",
-                        "primary-container": "#1a237e",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "on-secondary-fixed": "#410003",
-                        "on-tertiary-container": "#4c3e00",
-                        "on-error-container": "#93000a",
-                        "surface-container-low": "#f2f4f6",
-                        "on-primary-container": "#8690ee",
-                        "tertiary-fixed": "#ffe170",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "outline-variant": "#c6c5d4",
-                        "surface-variant": "#e0e3e5",
-                        "background": "#f8f9fb",
-                        "on-primary-fixed-variant": "#343d96",
-                        "inverse-surface": "#2d3133",
-                        "secondary-container": "#da3433",
-                        "on-error": "#ffffff",
-                        "surface-tint": "#4c56af",
-                        "on-tertiary-fixed": "#221b00",
-                        "on-secondary-container": "#fffbff",
-                        "surface-container-lowest": "#ffffff",
-                        "on-secondary-fixed-variant": "#930010",
-                        "surface-container-highest": "#e0e3e5",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "surface-container-high": "#e6e8ea"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-desktop": "32px",
-                        "margin-mobile": "16px",
-                        "base": "8px",
-                        "max-width": "1440px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "body-md": ["Inter"],
-                        "label-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "headline-lg-mobile": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "headline-lg": ["Inter"]
-                    },
-                    "fontSize": {
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-lg-mobile": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "700"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            display: inline-block;
-            vertical-align: middle;
-        }
+@section('title', 'Dashboard')
 
-        .step-active {
-            color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(224, 228, 232, 0.5);
-        }
-    </style>
-</head>
-
-<body class="bg-surface font-body-md text-on-surface">
-    <!-- Side Navigation Bar -->
-    <aside
-        class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm flex flex-col py-base z-50">
-        <div class="px-6 py-4 flex items-center gap-3">
-            <img alt="University Crest" class="h-10 w-10 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs2EWQkK-wkEKVeflxXKXz8A9B24qLDaLi69dj7JanOJGafIpADtFdybFrTXrgIMj4Yev_hHdkVlX_vWzNSXi8YSUN2Vp3zomDNB_NT3wEreZg_yvkwSeCkhFMEqt0hhudmBfz4P2Yq5ORbRD1kynsGbSi5ZcPEUSSQ9XFrfb7ePO_TbOB20Dej2vYiFpTM0KsZ8vMNNc9hDpCbSHZgvTAQ5Jl3Q7dRmhWRVS7cNqX4s4l8NsCz2ipxiZdft85XyZwuYqRyu0Qqtg">
-            <div>
-                <h1
-                    class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">
-                    Academica</h1>
-                <p class="text-xs text-on-surface-variant font-medium">Academic Affairs</p>
-            </div>
-        </div>
-        <nav class="mt-8 flex-1 px-4 space-y-2">
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">dashboard</span>
-                <span class="font-label-md text-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-inverse-primary font-bold border-r-4 border-primary dark:border-inverse-primary bg-primary-fixed dark:bg-primary-container rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">description</span>
-                <span class="font-label-md text-label-md">Applications</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">assignment_turned_in</span>
-                <span class="font-label-md text-label-md">Review Queue</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">settings_applications</span>
-                <span class="font-label-md text-label-md">HR Settings</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors duration-200 rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">assessment</span>
-                <span class="font-label-md text-label-md">Reports</span>
-            </a>
-        </nav>
-        <div class="px-4 mt-auto space-y-2">
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-colors rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">help</span>
-                <span class="font-label-md text-label-md">Support</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors rounded-lg"
-                href="#">
-                <span class="material-symbols-outlined">logout</span>
-                <span class="font-label-md text-label-md">Sign Out</span>
-            </a>
-        </div>
-    </aside>
-    <!-- Main Content Area -->
-    <main class="ml-64 min-h-screen">
+@section('content')
+    <!-- Main Content Canvas -->
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 min-h-screen"> --}}
         <!-- Top App Bar -->
         <header
             class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm z-40">
@@ -255,8 +50,7 @@
                             class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold ring-4 ring-primary-fixed">
                             1</div>
                         <span class="font-label-md text-label-md text-primary">Applicant</span>
-                        <span
-                            class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Current</span>
+                        <span class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Current</span>
                     </div>
                     <!-- HOD -->
                     <div class="relative z-10 flex flex-col items-center gap-2">
@@ -306,8 +100,7 @@
                                 readonly="" type="text" value="Elena Sterling, Ph.D.">
                         </div>
                         <div class="space-y-2">
-                            <label
-                                class="font-label-md text-label-md text-on-surface-variant">Faculty/Department</label>
+                            <label class="font-label-md text-label-md text-on-surface-variant">Faculty/Department</label>
                             <input
                                 class="w-full h-12 px-4 rounded border border-outline-variant focus:ring-2 focus:ring-tertiary-container focus:border-primary outline-none transition-all"
                                 type="text" value="Faculty of Humanities / English">
@@ -389,8 +182,7 @@
                                     <th class="font-label-md text-label-md text-on-surface-variant pb-4 text-center">
                                         Year</th>
                                     <th class="font-label-md text-label-md text-on-surface-variant pb-4">Status</th>
-                                    <th
-                                        class="font-label-md text-label-md text-on-surface-variant pb-4 text-right pr-4">
+                                    <th class="font-label-md text-label-md text-on-surface-variant pb-4 text-right pr-4">
                                         Action</th>
                                 </tr>
                             </thead>
@@ -491,23 +283,20 @@
                                     <p class="text-[10px] text-on-surface-variant">PDF, max 10MB</p>
                                 </div>
                             </div>
-                            <button
-                                class="text-primary hover:bg-primary-fixed p-2 rounded-full transition-colors"><span
+                            <button class="text-primary hover:bg-primary-fixed p-2 rounded-full transition-colors"><span
                                     class="material-symbols-outlined">cloud_upload</span></button>
                         </div>
                         <div
                             class="bg-surface-container-lowest p-4 rounded-lg flex items-center justify-between border border-outline-variant">
                             <div class="flex items-center gap-3">
-                                <span
-                                    class="material-symbols-outlined text-on-surface-variant">workspace_premium</span>
+                                <span class="material-symbols-outlined text-on-surface-variant">workspace_premium</span>
                                 <div>
                                     <p class="text-sm font-bold text-primary leading-none">Professional Certificates
                                     </p>
                                     <p class="text-[10px] text-on-surface-variant">ZIP or PDF merger</p>
                                 </div>
                             </div>
-                            <button
-                                class="text-primary hover:bg-primary-fixed p-2 rounded-full transition-colors"><span
+                            <button class="text-primary hover:bg-primary-fixed p-2 rounded-full transition-colors"><span
                                     class="material-symbols-outlined">cloud_upload</span></button>
                         </div>
                         <div
@@ -519,8 +308,7 @@
                                     <p class="text-[10px] text-on-surface-variant">Verified copies</p>
                                 </div>
                             </div>
-                            <button
-                                class="text-primary hover:bg-primary-fixed p-2 rounded-full transition-colors"><span
+                            <button class="text-primary hover:bg-primary-fixed p-2 rounded-full transition-colors"><span
                                     class="material-symbols-outlined">cloud_upload</span></button>
                         </div>
                     </div>
@@ -555,30 +343,4 @@
             </div>
         </div>
     </main>
-    <script>
-        // Micro-interactions
-        const submitBtn = document.getElementById('submitBtn');
-        submitBtn.addEventListener('click', () => {
-            submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Submitting...';
-            submitBtn.disabled = true;
-            setTimeout(() => {
-                alert('Application submitted successfully for Departmental review.');
-                submitBtn.innerHTML = 'Submitted';
-                submitBtn.classList.remove('bg-primary');
-                submitBtn.classList.add('bg-green-600');
-            }, 1500);
-        });
-
-        // Hover effect for table rows
-        document.querySelectorAll('tbody tr').forEach(row => {
-            row.addEventListener('mouseenter', () => {
-                row.querySelector('button')?.classList.add('scale-110');
-            });
-            row.addEventListener('mouseleave', () => {
-                row.querySelector('button')?.classList.remove('scale-110');
-            });
-        });
-    </script>
-</body>
-
-</html>
+@endsection

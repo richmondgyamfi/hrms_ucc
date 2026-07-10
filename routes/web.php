@@ -2,9 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+// Route::view('/password-reset/{token}', 'passwordreset')->name('password.reset');
+
 Route::view('/', 'auth/login')->name('home');
 Route::view('/password-reset', 'auth/passwordreset')->name('password.reset');
-// Route::view('/password-reset/{token}', 'passwordreset')->name('password.reset');
 Route::view('/password-recovery', 'auth/passwordrecovery')->name('password.recovery');
 Route::view('/staff/dashboard', 'staff/dashboard')->name('staff.dashboard');
 Route::view('/staff/wardregistrationapplication', 'staff/wardregistrationapplication')->name('staff.wardregistrationapplication');
@@ -14,6 +15,8 @@ Route::view('/staff/circular', 'staff/circular')->name('staff.circular');
 Route::view('/staff/contractrenewal', 'staff/contractrenewal')->name('staff.contractrenewal');
 Route::view('/staff/leaveapplication', 'staff/leaveapplication')->name('staff.leaveapplication');
 Route::view('/staff/applypromotion', 'staff/applypromotion')->name('staff.applypromotion');
+Route::view('/staff/promotiontracking', 'staff/promotiontracking')->name('staff.promotiontracking');
+
 Route::view('/staff/servicerequest', 'staff/servicerequest')->name('staff.servicerequest');
 Route::view('/staff/staffclearance', 'staff/staffclearance')->name('staff.staffclearance');
 Route::view('/staff/staffappraisal', 'staff/staffappraisal')->name('staff.staffappraisal');
@@ -21,6 +24,7 @@ Route::view('/staff/studyleaveform', 'staff/studyleaveform')->name('staff.studyl
 Route::view('/staff/studyleaveintension', 'staff/studyleaveintension')->name('staff.studyleaveintension');
 Route::view('/staff/wardregistrationapplication', 'staff/wardregistrationapplication')->name('staff.wardregistrationapplication');
 Route::view('/staff/wardregistrationlist', 'staff/wardregistrationlist')->name('staff.wardregistrationlist');
+Route::view('/staff/claimsform', 'staff/claimsform')->name('staff.claimsform');
 Route::view('/hrdashboard', 'dashboard/hrdashboard')->name('hr.dashboard');
 Route::view('/managementdashboard', 'dashboard/managementdashboard')->name('management.dashboard');
 Route::view('/hrstaffappraisal', 'appraisal/hrstaffappraisal')->name('appraisal.hrstaffappraisal');

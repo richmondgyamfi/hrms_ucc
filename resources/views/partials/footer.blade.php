@@ -1,4 +1,3 @@
-
 <script>
     const sidebarToggle = document.getElementById('sidebarToggle');
     const themeToggle = document.getElementById('themeToggle');
@@ -77,5 +76,83 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         applyTheme(getStoredTheme());
+    });
+
+    function toggleModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.toggle('hidden');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('modal-overlay');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    function openApprovalModal(staffName) {
+        const modal = document.getElementById('modal-overlay');
+        const title = document.getElementById('modal-title');
+        const desc = document.getElementById('modal-desc');
+        const placeholder = document.getElementById('staff-name-placeholder');
+        const actionBtn = document.getElementById('modal-action-btn');
+        const comment = document.getElementById('modal-comment');
+
+        if (!modal || !title || !desc || !placeholder || !actionBtn || !comment) return;
+
+        title.textContent = 'Approve Request';
+        desc.innerHTML =
+            `Provide comments for <strong><span id="staff-name-placeholder">${staffName || 'the selected staff member'}</span></strong>'s leave request.`;
+        placeholder.textContent = staffName || 'the selected staff member';
+        actionBtn.textContent = 'Approve Request';
+        actionBtn.className =
+            'px-6 py-2 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-opacity';
+        comment.value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function openRejectionModal(staffName) {
+        const modal = document.getElementById('modal-overlay');
+        const title = document.getElementById('modal-title');
+        const desc = document.getElementById('modal-desc');
+        const placeholder = document.getElementById('staff-name-placeholder');
+        const actionBtn = document.getElementById('modal-action-btn');
+        const comment = document.getElementById('modal-comment');
+
+        if (!modal || !title || !desc || !placeholder || !actionBtn || !comment) return;
+
+        title.textContent = 'Reject Request';
+        desc.innerHTML =
+            `Provide comments for <strong><span id="staff-name-placeholder">${staffName || 'the selected staff member'}</span></strong>'s leave request.`;
+        placeholder.textContent = staffName || 'the selected staff member';
+        actionBtn.textContent = 'Reject Request';
+        actionBtn.className =
+            'px-6 py-2 bg-error text-on-error font-label-md rounded-lg hover:opacity-90 transition-opacity';
+        comment.value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    document.addEventListener('click', (e) => {
+        const modal = document.getElementById('modal-overlay');
+        if (modal && !modal.classList.contains('hidden') && e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Close modal on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const circularModal = document.getElementById('new-circular-modal');
+            const leaveModal = document.getElementById('modal-overlay');
+            if (circularModal && !circularModal.classList.contains('hidden')) {
+                circularModal.classList.add('hidden');
+            }
+            if (leaveModal && !leaveModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        }
     });
 </script>

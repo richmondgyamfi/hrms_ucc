@@ -1,202 +1,11 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html class="light" lang="en">
+@section('title', 'Dashboard')
 
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Academic Contract Management - HR Dashboard</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-tertiary-fixed": "#221b00",
-                        "error-container": "#ffdad6",
-                        "background": "#f8f9fb",
-                        "surface-variant": "#e0e3e5",
-                        "outline": "#767683",
-                        "on-error-container": "#93000a",
-                        "surface-container-lowest": "#ffffff",
-                        "secondary": "#b6171e",
-                        "secondary-container": "#da3433",
-                        "tertiary-fixed": "#ffe170",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "outline-variant": "#c6c5d4",
-                        "error": "#ba1a1a",
-                        "surface-container": "#eceef0",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-secondary-container": "#fffbff",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "on-secondary-fixed": "#410003",
-                        "inverse-on-surface": "#eff1f3",
-                        "on-primary-fixed": "#000767",
-                        "tertiary-container": "#c9a800",
-                        "surface-tint": "#4c56af",
-                        "primary": "#000666",
-                        "on-surface": "#191c1e",
-                        "on-background": "#191c1e",
-                        "on-tertiary-container": "#4c3e00",
-                        "surface-dim": "#d8dadc",
-                        "on-tertiary": "#ffffff",
-                        "tertiary": "#705d00",
-                        "secondary-fixed": "#ffdad6",
-                        "primary-fixed": "#e0e0ff",
-                        "inverse-primary": "#bdc2ff",
-                        "on-surface-variant": "#454652",
-                        "on-primary-fixed-variant": "#343d96",
-                        "inverse-surface": "#2d3133",
-                        "on-primary": "#ffffff",
-                        "on-error": "#ffffff",
-                        "surface-container-high": "#e6e8ea",
-                        "primary-container": "#1a237e",
-                        "on-primary-container": "#8690ee",
-                        "surface": "#f8f9fb",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "on-secondary-fixed-variant": "#930010",
-                        "surface-bright": "#f8f9fb",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "on-secondary": "#ffffff",
-                        "surface-container-low": "#f2f4f6"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "base": "8px",
-                        "max-width": "1440px",
-                        "margin-desktop": "32px"
-                    },
-                    "fontFamily": {
-                        "label-md": ["Inter"],
-                        "body-md": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "headline-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "label-sm": ["Inter"]
-                    },
-                    "fontSize": {
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 24px;
-        }
-
-        .card-lift {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .card-lift:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -10px rgba(0, 6, 102, 0.15);
-        }
-    </style>
-</head>
-
-<body class="bg-background text-on-surface font-body-md min-h-screen">
-    <!-- Side Navigation Shell -->
-    <aside
-        class="fixed left-0 top-0 h-full flex flex-col py-base px-2 bg-surface-container-low border-r border-outline-variant w-64 z-50">
-        <div class="px-4 py-6 mb-8 flex items-center gap-3">
-            <img alt="University Crest" class="h-10 w-10 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXHpFY3tQW7jyq7jOF5q_TVRs8Zk6pc0nBJc3iIW4rlD8VI1OkYdH9ltVUTiWh1vhq002CYqBqgidJwvKjtdTip8DglDC0rFEyy1b-YsnFpLc0oVw3zSmztm_Df3YYR825ReReNxpYxt-NeHLITI0sO4alISHbInZC_CuGKRR75fE5oI4wwd3NLhJmMPsi-38Jjyl4ibvgkLAvdpQ4BiOOk_o6e3fjF5BXwFwtp3KVdbJNnONL6Akqzsjvj26LQr2LdUDXs0CHsao" />
-            <div>
-                <h1 class="font-headline-sm text-headline-sm font-bold text-primary">HR Portal</h1>
-                <p class="text-label-sm font-label-sm text-on-surface-variant">Academic Affairs</p>
-            </div>
-        </div>
-        <nav class="flex-1 space-y-1">
-            <a class="flex items-center gap-3 px-4 py-3 text-primary font-bold bg-surface-container-high border-r-4 border-primary transition-all translate-x-1 duration-200"
-                href="#">
-                <span class="material-symbols-outlined">dashboard</span>
-                <span class="font-label-md text-label-md">Dashboard</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-all"
-                href="#">
-                <span class="material-symbols-outlined">group</span>
-                <span class="font-label-md text-label-md">Staff Records</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-all"
-                href="#">
-                <span class="material-symbols-outlined">description</span>
-                <span class="font-label-md text-label-md">Contract Renewals</span>
-            </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-highest transition-all"
-                href="#">
-                <span class="material-symbols-outlined">assessment</span>
-                <span class="font-label-md text-label-md">Reports</span>
-            </a>
-        </nav>
-        <div class="px-4 pb-8">
-            <button
-                class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95 duration-100">
-                <span class="material-symbols-outlined">add</span>
-                New Renewal
-            </button>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Area -->
-    <main class="ml-64 min-h-screen">
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 min-h-screen"> --}}
         <!-- Top App Bar -->
         <header
             class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm h-16 flex justify-between items-center px-margin-desktop">
@@ -430,8 +239,7 @@
                             <span class="bg-secondary text-white text-[11px] font-bold px-2 py-0.5 rounded-full">24
                                 Pending</span>
                         </div>
-                        <button
-                            class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline">
+                        <button class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline">
                             View All Queue <span class="material-symbols-outlined text-sm">open_in_new</span>
                         </button>
                     </div>
@@ -490,8 +298,7 @@
                                     </td>
                                     <td class="px-4 py-4">
                                         <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <button
-                                                class="p-1.5 bg-green-50 text-green-700 rounded-lg hover:bg-green-100"
+                                            <button class="p-1.5 bg-green-50 text-green-700 rounded-lg hover:bg-green-100"
                                                 title="Approve">
                                                 <span class="material-symbols-outlined">check_circle</span>
                                             </button>
@@ -536,8 +343,7 @@
                                     </td>
                                     <td class="px-4 py-4">
                                         <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <button
-                                                class="p-1.5 bg-green-50 text-green-700 rounded-lg hover:bg-green-100">
+                                            <button class="p-1.5 bg-green-50 text-green-700 rounded-lg hover:bg-green-100">
                                                 <span class="material-symbols-outlined">check_circle</span>
                                             </button>
                                             <button class="p-1.5 bg-red-50 text-secondary rounded-lg hover:bg-red-100">
@@ -579,8 +385,7 @@
                                     </td>
                                     <td class="px-4 py-4">
                                         <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <button
-                                                class="p-1.5 bg-green-50 text-green-700 rounded-lg hover:bg-green-100">
+                                            <button class="p-1.5 bg-green-50 text-green-700 rounded-lg hover:bg-green-100">
                                                 <span class="material-symbols-outlined">check_circle</span>
                                             </button>
                                             <button class="p-1.5 bg-red-50 text-secondary rounded-lg hover:bg-red-100">
@@ -600,33 +405,4 @@
             </div>
         </div>
     </main>
-    <!-- Visual Accents & Overlays -->
-    <div class="fixed bottom-8 right-8 pointer-events-none opacity-10 -z-10">
-        <img alt="" class="w-96 h-96 grayscale"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXHpFY3tQW7jyq7jOF5q_TVRs8Zk6pc0nBJc3iIW4rlD8VI1OkYdH9ltVUTiWh1vhq002CYqBqgidJwvKjtdTip8DglDC0rFEyy1b-YsnFpLc0oVw3zSmztm_Df3YYR825ReReNxpYxt-NeHLITI0sO4alISHbInZC_CuGKRR75fE5oI4wwd3NLhJmMPsi-38Jjyl4ibvgkLAvdpQ4BiOOk_o6e3fjF5BXwFwtp3KVdbJNnONL6Akqzsjvj26LQr2LdUDXs0CHsao" />
-    </div>
-    <script>
-        // Simple Micro-interactions
-        document.querySelectorAll('button, a').forEach(el => {
-            el.addEventListener('mousedown', () => {
-                el.classList.add('scale-95');
-                setTimeout(() => el.classList.remove('scale-95'), 100);
-            });
-        });
-
-        // Dynamic Chart Bar Animation
-        window.addEventListener('load', () => {
-            const bars = document.querySelectorAll('.bento-grid .group > div');
-            bars.forEach(bar => {
-                const targetHeight = bar.style.height;
-                bar.style.height = '0';
-                setTimeout(() => {
-                    bar.style.transition = 'height 1s cubic-bezier(0.34, 1.56, 0.64, 1)';
-                    bar.style.height = targetHeight;
-                }, 300);
-            });
-        });
-    </script>
-</body>
-
-</html>
+@endsection

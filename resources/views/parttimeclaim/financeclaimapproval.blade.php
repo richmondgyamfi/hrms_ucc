@@ -1,231 +1,11 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html class="light" lang="en">
+@section('title', 'Dashboard')
 
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Finance Final Authorization Workspace | University Reimbursement Portal</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-primary": "#ffffff",
-                        "primary-container": "#1a237e",
-                        "on-primary-container": "#8690ee",
-                        "background": "#f8f9fb",
-                        "secondary-fixed-dim": "#ffb3ac",
-                        "surface-dim": "#d8dadc",
-                        "primary-fixed-dim": "#bdc2ff",
-                        "tertiary-container": "#c9a800",
-                        "outline-variant": "#c6c5d4",
-                        "on-error-container": "#93000a",
-                        "surface": "#f8f9fb",
-                        "primary-fixed": "#e0e0ff",
-                        "tertiary": "#705d00",
-                        "surface-container-low": "#f2f4f6",
-                        "outline": "#767683",
-                        "on-surface-variant": "#454652",
-                        "surface-variant": "#e0e3e5",
-                        "on-tertiary-container": "#4c3e00",
-                        "surface-container-high": "#e6e8ea",
-                        "secondary-container": "#da3433",
-                        "inverse-on-surface": "#eff1f3",
-                        "inverse-surface": "#2d3133",
-                        "primary": "#000666",
-                        "on-surface": "#191c1e",
-                        "on-tertiary": "#ffffff",
-                        "surface-container-highest": "#e0e3e5",
-                        "on-primary-fixed-variant": "#343d96",
-                        "surface-container": "#eceef0",
-                        "on-secondary": "#ffffff",
-                        "secondary": "#b6171e",
-                        "on-secondary-fixed": "#410003",
-                        "surface-tint": "#4c56af",
-                        "on-secondary-fixed-variant": "#930010",
-                        "on-background": "#191c1e",
-                        "surface-bright": "#f8f9fb",
-                        "on-tertiary-fixed": "#221b00",
-                        "tertiary-fixed-dim": "#e9c400",
-                        "inverse-primary": "#bdc2ff",
-                        "on-secondary-container": "#fffbff",
-                        "on-primary-fixed": "#000767",
-                        "on-error": "#ffffff",
-                        "secondary-fixed": "#ffdad6",
-                        "on-tertiary-fixed-variant": "#544600",
-                        "surface-container-lowest": "#ffffff",
-                        "tertiary-fixed": "#ffe170",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "max-width": "1440px",
-                        "margin-desktop": "32px",
-                        "gutter": "24px",
-                        "base": "8px"
-                    },
-                    "fontFamily": {
-                        "headline-sm": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "body-md": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "body-sm": ["Inter"],
-                        "label-sm": ["Inter"]
-                    },
-                    "fontSize": {
-                        "headline-sm": ["20px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "600"
-                        }],
-                        "label-md": ["14px", {
-                            "lineHeight": "16px",
-                            "letterSpacing": "0.05em",
-                            "fontWeight": "600"
-                        }],
-                        "headline-md": ["24px", {
-                            "lineHeight": "32px",
-                            "fontWeight": "600"
-                        }],
-                        "headline-lg": ["32px", {
-                            "lineHeight": "40px",
-                            "letterSpacing": "-0.02em",
-                            "fontWeight": "700"
-                        }],
-                        "body-md": ["16px", {
-                            "lineHeight": "24px",
-                            "fontWeight": "400"
-                        }],
-                        "body-lg": ["18px", {
-                            "lineHeight": "28px",
-                            "fontWeight": "400"
-                        }],
-                        "body-sm": ["14px", {
-                            "lineHeight": "20px",
-                            "fontWeight": "400"
-                        }],
-                        "label-sm": ["12px", {
-                            "lineHeight": "16px",
-                            "fontWeight": "500"
-                        }]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fb;
-        }
-
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #e0e3e5;
-            border-radius: 10px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #c6c5d4;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(224, 228, 232, 0.5);
-        }
-    </style>
-</head>
-
-<body class="bg-background text-on-surface">
-    <!-- SideNavBar -->
-    <aside
-        class="flex flex-col h-screen fixed left-0 top-0 py-6 px-4 bg-surface-container-low dark:bg-surface-container-lowest shadow-md w-64 z-50">
-        <div class="flex items-center gap-3 px-2 mb-8">
-            <img alt="University Crest" class="h-10 w-10 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiXm4H-s-4DgTJfl3DYbzqrpaUoJEdtMtvm8sDSyT4X4DA9yUkvNNvBz-_30jm9xSN8_5dsgua0w01NiILSRzOkPtVCvoBhr66MSy2SyaiaqLWJwf8KsEI61Uxoqj35ilHtfdez8UyAnsqHtaA3NVB4dTPJu-92f6vLf30na-dDhoyP0PeWTabjr5vwCZKFPG6QAp3xRMMoRnXodPjOZpmpQKcLv-j0aLM65aCe-E1djGG5-nXb6SZUS1MRqFXpeypUmCbyvFyyvM" />
-            <div>
-                <h2 class="font-headline-sm text-headline-sm text-primary">Admin Services</h2>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">Staff Portal</p>
-            </div>
-        </div>
-        <nav class="flex-1 space-y-1">
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md"
-                href="#">
-                <span class="material-symbols-outlined">dashboard</span>
-                Dashboard
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md"
-                href="#">
-                <span class="material-symbols-outlined">receipt_long</span>
-                My Claims
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md"
-                href="#">
-                <span class="material-symbols-outlined">rule_folder</span>
-                Department Approvals
-            </a>
-            <!-- Active State: Finance Audit -->
-            <a class="flex items-center gap-3 px-3 py-2 bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-lg font-bold font-label-md text-label-md scale-105 duration-150 ease-in-out"
-                href="#">
-                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
-                Finance Audit
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md"
-                href="#">
-                <span class="material-symbols-outlined">assessment</span>
-                Reports
-            </a>
-        </nav>
-        <div class="mt-auto pt-6 border-t border-outline-variant space-y-1">
-            <button
-                class="w-full bg-primary text-on-primary py-2.5 rounded-xl font-label-md text-label-md mb-4 shadow-sm hover:opacity-90 transition-opacity">
-                Submit Request
-            </button>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md"
-                href="#">
-                <span class="material-symbols-outlined">settings</span>
-                Settings
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md"
-                href="#">
-                <span class="material-symbols-outlined">contact_support</span>
-                Support
-            </a>
-        </div>
-    </aside>
+@section('content')
     <!-- Main Content Area -->
-    <main class="ml-64 min-h-screen flex flex-col">
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
+        {{-- <main class="ml-64 min-h-screen flex flex-col"> --}}
         <!-- TopAppBar -->
         <header
             class="flex justify-between items-center w-full px-margin-desktop h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm sticky top-0 z-40">
@@ -314,8 +94,7 @@
                 </div>
             </section>
             <!-- Main Table Section -->
-            <section
-                class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+            <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
                 <div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center bg-white">
                     <h2 class="font-headline-sm text-headline-sm text-primary">Verified Claims Ready for Authorization
                     </h2>
@@ -538,8 +317,7 @@
                     <h3 class="font-headline-sm text-headline-sm text-primary mb-6">Recent Audit Activity</h3>
                     <div class="space-y-4 overflow-y-auto max-h-48 custom-scrollbar pr-2">
                         <div class="flex gap-4 items-start pb-4 border-b border-outline-variant last:border-none">
-                            <div
-                                class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                            <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
                                 <span class="material-symbols-outlined text-green-700 text-sm">done_all</span>
                             </div>
                             <div>
@@ -549,8 +327,7 @@
                             </div>
                         </div>
                         <div class="flex gap-4 items-start pb-4 border-b border-outline-variant last:border-none">
-                            <div
-                                class="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                            <div class="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
                                 <span class="material-symbols-outlined text-red-700 text-sm">flag</span>
                             </div>
                             <div>
@@ -561,8 +338,7 @@
                             </div>
                         </div>
                         <div class="flex gap-4 items-start pb-4 border-b border-outline-variant last:border-none">
-                            <div
-                                class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
                                 <span class="material-symbols-outlined text-blue-700 text-sm">visibility</span>
                             </div>
                             <div>
@@ -576,7 +352,7 @@
             </section>
         </div>
         <!-- Bottom Footer Info -->
-        <footer
+        {{-- <footer
             class="mt-auto px-margin-desktop py-8 border-t border-outline-variant bg-surface flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2">
                 <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
@@ -588,32 +364,6 @@
                 <a class="text-label-sm text-primary hover:underline" href="#">Compliance Policy</a>
                 <a class="text-label-sm text-primary hover:underline" href="#">Audit Documentation</a>
             </div>
-        </footer>
+        </footer> --}}
     </main>
-    <script>
-        // Simple interactivity for demonstration
-        document.querySelectorAll('tbody tr').forEach(row => {
-            row.addEventListener('click', (e) => {
-                if (e.target.tagName !== 'BUTTON') {
-                    // Logic to open detailed claim view
-                    console.log('Opening claim details...');
-                }
-            });
-        });
-
-        // Toggle hover effect on side nav for responsiveness
-        const navItems = document.querySelectorAll('aside nav a');
-        navItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                if (!item.classList.contains('bg-primary-container')) {
-                    item.style.transform = 'translateX(4px)';
-                }
-            });
-            item.addEventListener('mouseleave', () => {
-                item.style.transform = 'translateX(0px)';
-            });
-        });
-    </script>
-</body>
-
-</html>
+@endsection
