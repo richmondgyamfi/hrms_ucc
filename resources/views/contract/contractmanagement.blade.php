@@ -5,34 +5,7 @@
 @section('content')
     <!-- Main Content Area -->
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
-        {{-- <main class="ml-64 min-h-screen"> --}}
-        <!-- Top App Bar -->
-        <header
-            class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm h-16 flex justify-between items-center px-margin-desktop">
-            <div class="flex items-center gap-4 flex-1">
-                <span class="material-symbols-outlined text-on-surface-variant">search</span>
-                <input aria-label="Search" class="bg-transparent border-none focus:ring-0 text-body-md w-64"
-                    placeholder="Search contracts or staff..." type="text" />
-            </div>
-            <div class="flex items-center gap-6">
-                <button class="relative p-2 hover:bg-surface-container transition-colors rounded-full">
-                    <span class="material-symbols-outlined">notifications</span>
-                    <span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
-                </button>
-                <button class="p-2 hover:bg-surface-container transition-colors rounded-full">
-                    <span class="material-symbols-outlined">settings</span>
-                </button>
-                <div class="flex items-center gap-3 border-l border-outline-variant pl-6">
-                    <div class="text-right">
-                        <p class="font-label-md text-label-md text-on-surface">Admin User</p>
-                        <p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Registrar Office</p>
-                    </div>
-                    <img class="h-10 w-10 rounded-full object-cover border border-outline-variant"
-                        data-alt="A professional headshot of a middle-aged university administrator with a friendly expression. He is wearing a sharp charcoal suit and a light blue tie. The background is a blurred university hallway with warm wooden tones and soft morning light filtering through high windows. The lighting is crisp and modern, matching a corporate institutional aesthetic."
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaTvM77km4sFnYNat-58wF2rksjxE973QAuCxp57bw25x4pdkBfMkQAi68OWxypwcKQEXvmCS2Y9Nq3SVpCY9vIJhOzxLRkwTAk0Yi24Uip8G2CxlVRk0HyYCD1Lr1PDYw5bRvdLfm9cXfWBfV-TulLKFTXRzLNVtEUxBUhYumBCqxSYHWSs2UKd06Us9qxgZ8x6P6T8XyZ8ClPtj0fQe2xs_jxtbHL2S9AEOOuj6phUVJI2jzNKK4bgnaQgfWUEotDP5RHnDcLxk" />
-                </div>
-            </div>
-        </header>
+
         <div class="p-margin-desktop max-w-max-width mx-auto">
             <!-- Header Section -->
             <div class="mb-8 flex justify-between items-end">

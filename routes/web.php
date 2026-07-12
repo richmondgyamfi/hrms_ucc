@@ -56,4 +56,7 @@ Route::view('/wardapproval', 'wardregistration/wardapproval')->name('wardregistr
 Route::view('/hrsetapprovers', 'admin/hrsetapprovers')->name('admin.hrsetapprovers');
 Route::view('/hrsettings', 'admin/hrsettings')->name('admin.hrsettings');
 Route::view('/settings', 'admin/settings')->name('admin.settings');
+use App\Http\Controllers\StaffController;
 
+Route::get('/addstaff', [StaffController::class, 'create'])->name('admin.addstaff');
+Route::post('/addstaff', [StaffController::class, 'store'])->name('admin.addstaff.store');

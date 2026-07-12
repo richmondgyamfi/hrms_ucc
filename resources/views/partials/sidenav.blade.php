@@ -38,6 +38,7 @@
                 ['label' => 'Promotion', 'route' => 'promotion.hrpromotionapproval', 'icon' => 'trending_up'],
                 ['label' => 'Study Leave', 'route' => 'studyleave.hrstudyleave', 'icon' => 'school'],
                 ['label' => 'Study Intention', 'route' => 'studyleave.hrstudyintention', 'icon' => 'school'],
+                ['label' => 'Add Staff', 'route' => 'admin.addstaff', 'icon' => 'person'],
 
                 ['label' => 'Reports', 'route' => 'reports.report', 'icon' => 'analytics'],
                 ['label' => 'Approvers', 'route' => 'admin.hrsetapprovers', 'icon' => 'manage_accounts'],
