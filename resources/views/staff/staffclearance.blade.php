@@ -1,173 +1,101 @@
 @extends('layouts.app')
 
-@section('title', 'Staff Self-Assessment')
+@section('title', 'Staff Clearance')
 
 @section('content')
-    <!-- Main Content -->
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
-        {{-- <main class="flex-1 px-margin-desktop py-8 overflow-y-auto"> --}}
-        <div class="max-w-4xl mx-auto space-y-8">
-            <!-- Page Header & Progress Tracker -->
-            <div class="space-y-6">
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-primary mb-2">Initiate Staff Clearance</h2>
-                    <p class="font-body-md text-body-md text-on-surface-variant">Please provide all necessary
-                        details to begin the institutional exit process. All fields marked with an asterisk (*) are
-                        mandatory.</p>
-                </div>
-                <!-- Progress Stepper -->
-                <div class="relative flex justify-between items-center px-4">
-                    <div class="absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant -z-10 -translate-y-1/2">
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div
-                            class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold ring-4 ring-white shadow-md">
-                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
-                        </div>
-                        <span class="font-label-md text-label-md text-primary">Initiation</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div
-                            class="w-10 h-10 rounded-full bg-tertiary text-white flex items-center justify-center font-bold ring-4 ring-white shadow-md">
-                            2</div>
-                        <span class="font-label-md text-label-md text-tertiary">Reviews</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div
-                            class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold ring-4 ring-white shadow-sm border border-outline-variant">
-                            3</div>
-                        <span class="font-label-md text-label-md text-on-surface-variant">Verification</span>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div
-                            class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold ring-4 ring-white shadow-sm border border-outline-variant">
-                            4</div>
-                        <span class="font-label-md text-label-md text-on-surface-variant">Approval</span>
-                    </div>
-                </div>
-            </div>
-            <!-- Bento-ish Grid Layout for Form -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-                <!-- Main Form Section -->
-                <section class="md:col-span-2 bg-white rounded-xl shadow-sm p-6 border border-outline-variant">
-                    <div class="border-b border-outline-variant pb-4 mb-6">
-                        <h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
-                            <span class="material-symbols-outlined">assignment</span>
-                            Separation Details
-                        </h3>
-                    </div>
-                    <form class="space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="space-y-2">
-                                <label class="font-label-md text-label-md text-on-surface">Separation Type *</label>
-                                <select
-                                    class="w-full h-12 rounded-lg border-outline-variant bg-surface px-4 focus:ring-2 focus:ring-tertiary-fixed transition-all outline-none border">
-                                    <option>Resignation</option>
-                                    <option>Transfer</option>
-                                    <option>Retirement</option>
-                                    <option>End of Contract</option>
-                                </select>
-                            </div>
-                            <div class="space-y-2">
-                                <label class="font-label-md text-label-md text-on-surface">Last Working Date
-                                    *</label>
-                                <input
-                                    class="w-full h-12 rounded-lg border-outline-variant bg-surface px-4 focus:ring-2 focus:ring-tertiary-fixed transition-all outline-none border"
-                                    type="date" />
-                            </div>
-                        </div>
-                        <div class="space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">Reason for Leaving</label>
-                            <textarea
-                                class="w-full rounded-lg border-outline-variant bg-surface p-4 focus:ring-2 focus:ring-tertiary-fixed transition-all outline-none border"
-                                placeholder="Provide a brief explanation for your transition..." rows="4"></textarea>
-                        </div>
-                        <div class="space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">Forwarding Address</label>
-                            <input
-                                class="w-full h-12 rounded-lg border-outline-variant bg-surface px-4 focus:ring-2 focus:ring-tertiary-fixed transition-all outline-none border"
-                                placeholder="Enter future correspondence address" type="text" />
-                        </div>
-                    </form>
-                </section>
-                <!-- Sidebar Section: Clearance Checklist & Uploads -->
-                <div class="space-y-gutter">
-                    <!-- Checklist Card -->
-                    <section class="bg-white rounded-xl shadow-sm p-6 border border-outline-variant">
-                        <h3
-                            class="font-label-md text-label-md text-primary uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">
-                            Departmental Queue</h3>
-                        <ul class="space-y-3">
-                            <li class="flex items-center justify-between group">
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-tertiary"
-                                        style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                                    <span class="font-body-sm text-body-sm text-on-surface">Department Head</span>
-                                </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full bg-surface-container-high text-[10px] font-bold text-on-surface-variant uppercase">Done</span>
-                            </li>
-                            <li class="flex items-center justify-between group">
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-outline">pending</span>
-                                    <span class="font-body-sm text-body-sm text-on-surface">University
-                                        Library</span>
-                                </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/20 text-[10px] font-bold text-tertiary uppercase">Pending</span>
-                            </li>
-                            <li class="flex items-center justify-between group">
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
-                                    <span class="font-body-sm text-body-sm text-on-surface">Finance Office</span>
-                                </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full bg-surface-container-low text-[10px] font-bold text-outline-variant uppercase">Wait</span>
-                            </li>
-                            <li class="flex items-center justify-between group">
-                                <div class="flex items-center gap-3">
-                                    <span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
-                                    <span class="font-body-sm text-body-sm text-on-surface">ICT Services</span>
-                                </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full bg-surface-container-low text-[10px] font-bold text-outline-variant uppercase">Wait</span>
-                            </li>
-                        </ul>
-                    </section>
-                    <!-- Upload Card -->
-                    <section class="bg-surface-container-low rounded-xl p-6 border border-dashed border-outline">
-                        <div class="flex flex-col items-center text-center gap-3">
-                            <span class="material-symbols-outlined text-4xl text-primary">cloud_upload</span>
-                            <h4 class="font-label-md text-label-md text-on-surface">Upload Resignation Letter</h4>
-                            <p class="text-[11px] text-on-surface-variant">PDF, DOCX up to 10MB</p>
-                            <button
-                                class="mt-2 w-full py-2 bg-white border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary hover:text-white transition-all">Browse
-                                Files</button>
-                        </div>
-                    </section>
-                </div>
-                <!-- Bottom Wide Section: Terms & Submit -->
-                <section class="md:col-span-3 bg-white rounded-xl shadow-sm p-6 border border-outline-variant">
-                    <div class="flex items-start gap-4 mb-6">
-                        <input
-                            class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer"
-                            id="declaration" type="checkbox" />
-                        <label class="font-body-sm text-body-sm text-on-surface-variant" for="declaration">
-                            I hereby declare that the information provided is accurate and I acknowledge that my
-                            final settlement will only be processed once all departments listed above have granted
-                            clearance and all university properties have been returned.
-                        </label>
-                    </div>
-                    <div class="flex flex-col sm:flex-row justify-end gap-4">
-                        <button
-                            class="px-8 py-3 rounded-lg border border-outline text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors">Save
-                            as Draft</button>
-                        <button
-                            class="px-8 py-3 rounded-lg bg-primary text-white font-label-md text-label-md hover:shadow-lg active:scale-95 transition-all">Submit
-                            for Review</button>
-                    </div>
-                </section>
-            </div>
+        <div class="mb-8">
+            <h1 class="font-headline-lg text-headline-lg text-primary">Staff Clearance</h1>
+            <p class="text-body-md text-on-surface-variant">Institutional exit clearance process.</p>
         </div>
+
+        @if (session('success'))
+            <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-body-sm">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-body-sm">
+                <ul class="list-disc list-inside space-y-1">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+            </div>
+        @endif
+
+        @if (! $active)
+            <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8 max-w-2xl">
+                <h2 class="font-headline-sm text-headline-sm text-primary mb-4">Initiate Clearance</h2>
+                <form method="POST" action="{{ route('staff.staffclearance.store') }}" class="space-y-4">
+                    @csrf
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Type</label>
+                        <select name="type" required
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container">
+                            <option value="resignation">Resignation</option>
+                            <option value="transfer">Transfer</option>
+                            <option value="retirement">Retirement</option>
+                            <option value="end_of_contract">End of Contract</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Reason for Leaving</label>
+                        <textarea name="reason" rows="4"
+                            class="w-full px-4 py-2 rounded border border-outline-variant outline-none">{{ old('reason') }}</textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Forwarding Address</label>
+                        <input name="forwarding_address" type="text" value="{{ old('forwarding_address') }}"
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none" />
+                    </div>
+                    <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90">Begin Clearance</button>
+                </form>
+            </section>
+        @else
+            <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h2 class="font-headline-sm text-headline-sm text-primary">Clearance Matrix — {{ $active->typeLabel() }}</h2>
+                    <span class="px-3 py-1 rounded-full bg-yellow-50 text-yellow-900 border border-yellow-200 text-[12px] font-bold">In progress</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    @foreach ($active->items as $item)
+                        @php
+                            $c = $item->isCleared() ? 'border-green-300 bg-green-50' : ($item->isFlagged() ? 'border-red-300 bg-red-50' : 'border-outline-variant');
+                        @endphp
+                        <div class="p-4 rounded-lg border {{ $c }}">
+                            <p class="font-label-md text-on-surface">{{ $item->unit->name }}</p>
+                            <p class="text-body-sm text-on-surface-variant">{{ $item->statusLabel() }}</p>
+                            @if ($item->note)<p class="text-label-sm text-on-surface-variant mt-1">“{{ $item->note }}”</p>@endif
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+            <div class="p-6 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-primary">Completed Clearances</h2></div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-on-surface-variant">
+                            <th class="px-6 py-4 font-label-md text-label-md">Type</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Certificate No.</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Completed</th>
+                            <th class="px-6 py-4 font-label-md text-label-md"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        @forelse ($completed as $clearance)
+                            <tr>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $clearance->typeLabel() }}</td>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $clearance->certificate_no }}</td>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $clearance->completed_at?->format('Y-m-d') }}</td>
+                                <td class="px-6 py-4">
+                                    <a href="{{ route('staff.staffclearance.certificate', $clearance) }}" target="_blank"
+                                        class="text-primary underline text-body-sm">View certificate</a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="4" class="px-6 py-10 text-center text-body-sm text-on-surface-variant">No completed clearances.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 @endsection

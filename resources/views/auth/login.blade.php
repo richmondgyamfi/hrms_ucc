@@ -177,7 +177,23 @@
                 <p class="font-body-md text-body-md text-secondary mb-1">Human Resource Management Portal</p>
             </div>
             <!-- Login Form -->
-            <form class="space-y-6" id="loginForm">
+            @if ($errors->any())
+                <div class="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 font-body-md text-body-md">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 font-body-md text-body-md">
+                    {{ session('error') }}
+                </div>
+            @endif
+            @if (session('status'))
+                <div class="mb-4 p-3 rounded-lg bg-green-50 border border-green-200 text-green-700 font-body-md text-body-md">
+                    {{ session('status') }}
+                </div>
+            @endif
+            <form class="space-y-6" id="loginForm" method="POST" action="{{ route('login.post') }}">
+                @csrf
                 <!-- Email Field -->
                 <div>
                     <label
@@ -213,12 +229,12 @@
                 <div class="flex items-center justify-between">
                     <label class="flex items-center cursor-pointer group">
                         <input class="w-4 h-4 rounded border-outline text-primary focus:ring-primary/30 transition-all"
-                            type="checkbox" />
+                            type="checkbox" name="remember" value="1" />
                         <span class="ml-2 font-body-md text-body-md text-secondary group-hover:text-on-surface">Remember
                             me</span>
                     </label>
                     <a class="font-label-sm text-label-sm text-primary hover:underline transition-all"
-                        href="#">Forgot password?</a>
+                        href="{{ route('password.recovery') }}">Forgot password?</a>
                 </div>
                 <!-- Sign In Button -->
                 <button
@@ -228,13 +244,20 @@
                     Sign In
                 </button>
                 <!-- Social Login -->
-                <button
+                <a href="{{ url('/auth/google') }}"
+                    class="w-full brand-accent hover:bg-primary/90 text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group">
+                    <span>Sign in with Google</span>
+                    <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">
+                        arrow_forward
+                    </span>
+                </a>
+                {{-- <button
                     class="w-full py-3 bg-white border border-outline-variant hover:bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface flex items-center justify-center gap-3 transition-all duration-200"
                     type="button">
                     <img alt="Google" class="w-5 h-5"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMS6U_ePV3BWaaOhT2g3hshzdj4FX-pnLKYLjmn1HAdHdnFAT1fBCnkVHgBNatcBjp_kw8q4TZjKnReY5t_UUT5Q6gopl4Hna_ZAanlrSe8jTV30sdHQWl9NJnsSQ9xyQG9jq4xRKZ9kATkbqdxLL-HS4fxrx6IduI_skgj0mDHDMEw21e62u9RSXbCcl8X1qz1pnEFVGhvcKbxZDEeIk8WRnhz9voSPANESq3Bl8o6Gg5Ea3F7no70IMbAvcgavY7oL6MSBkZLLg" />
                     Sign in with Google
-                </button>
+                </button> --}}
             </form>
             <!-- Footer Link -->
             <div class="mt-2 text-center">
@@ -252,22 +275,12 @@
         </div>
     </main>
     <script>
-        // Micro-interactions
+        // Submit the form normally; show a spinner while the request is in flight.
         document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
-            const originalContent = btn.innerHTML;
-
-            // Visual feedback for click
             btn.innerHTML =
                 '<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...';
             btn.classList.add('opacity-80', 'cursor-not-allowed');
-
-            setTimeout(() => {
-                btn.innerHTML = originalContent;
-                btn.classList.remove('opacity-80', 'cursor-not-allowed');
-                alert('In a real scenario, this would authenticate against the enterprise server.');
-            }, 1500);
         });
 
         // Toggle password visibility

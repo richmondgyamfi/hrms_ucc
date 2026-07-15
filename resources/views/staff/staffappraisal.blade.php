@@ -1,340 +1,158 @@
 @extends('layouts.app')
 
-@section('title', 'Staff Self-Assessment')
+@section('title', 'Staff Appraisal')
 
 @section('content')
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
-        {{-- <main class="ml-72 min-h-screen flex flex-col"> --}}
-
-        <!-- Appraisal Content -->
-        <div class="p-margin-desktop max-w-5xl mx-auto w-full">
-            <!-- Multi-step Stepper -->
-            <div class="mb-10 flex border-b border-outline-variant">
-                <button class="px-6 py-4 text-label-md font-label-md text-primary border-b-2 border-primary">1. Goals
-                    &amp; KPIs</button>
-                <button
-                    class="px-6 py-4 text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">2.
-                    Competency</button>
-                <button
-                    class="px-6 py-4 text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">3.
-                    Narrative</button>
-                <button
-                    class="px-6 py-4 text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">4.
-                    Development</button>
-            </div>
-            <div class="space-y-gutter">
-                <!-- Section 1: Goal Setting & KPI Tracking -->
-                <section
-                    class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,6,102,0.1)] overflow-hidden border border-outline-variant">
-                    <div
-                        class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
-                        <h3 class="text-headline-sm font-headline-sm text-primary">Section 1: Goal Setting &amp; KPI
-                            Tracking</h3>
-                        <button class="text-primary flex items-center gap-1 text-label-md font-label-md hover:underline">
-                            <span class="material-symbols-outlined" data-icon="add_circle">add_circle</span> Add Goal
-                        </button>
-                    </div>
-                    <div class="p-6">
-                        <table class="w-full border-collapse">
-                            <thead>
-                                <tr class="text-left border-b border-outline-variant">
-                                    <th
-                                        class="pb-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">
-                                        Agreed Goal / KPI</th>
-                                    <th
-                                        class="pb-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">
-                                        Weight</th>
-                                    <th
-                                        class="pb-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">
-                                        Progress</th>
-                                    <th
-                                        class="pb-4 text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">
-                                        Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-outline-variant">
-                                <tr class="hover:bg-surface-container-low transition-colors">
-                                    <td class="py-4 pr-4">
-                                        <div class="text-body-md font-bold text-on-surface">Publish 2 Q1 Journal Papers
-                                        </div>
-                                        <div class="text-body-sm text-on-surface-variant">Academic research output for
-                                            2023/24 cycle</div>
-                                    </td>
-                                    <td class="py-4 text-body-md">40%</td>
-                                    <td class="py-4 w-48">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-full bg-surface-container rounded-full h-2">
-                                                <div class="bg-primary h-2 rounded-full" style="width: 50%"></div>
-                                            </div>
-                                            <span class="text-label-sm font-label-sm text-primary">50%</span>
-                                        </div>
-                                    </td>
-                                    <td class="py-4">
-                                        <span
-                                            class="px-3 py-1 bg-tertiary-container/20 text-tertiary font-label-sm text-xs rounded-full uppercase">On
-                                            Track</span>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-surface-container-low transition-colors">
-                                    <td class="py-4 pr-4">
-                                        <div class="text-body-md font-bold text-on-surface">Curriculum Redesign: CS-402
-                                        </div>
-                                        <div class="text-body-sm text-on-surface-variant">Update course materials for
-                                            AI integration</div>
-                                    </td>
-                                    <td class="py-4 text-body-md">30%</td>
-                                    <td class="py-4 w-48">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-full bg-surface-container rounded-full h-2">
-                                                <div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
-                                            </div>
-                                            <span class="text-label-sm font-label-sm text-primary">100%</span>
-                                        </div>
-                                    </td>
-                                    <td class="py-4">
-                                        <span
-                                            class="px-3 py-1 bg-green-100 text-green-800 font-label-sm text-xs rounded-full uppercase">Completed</span>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-surface-container-low transition-colors">
-                                    <td class="py-4 pr-4">
-                                        <div class="text-body-md font-bold text-on-surface">Supervise 5 Honors Theses
-                                        </div>
-                                        <div class="text-body-sm text-on-surface-variant">Guiding final year students
-                                            through research</div>
-                                    </td>
-                                    <td class="py-4 text-body-md">30%</td>
-                                    <td class="py-4 w-48">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-full bg-surface-container rounded-full h-2">
-                                                <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
-                                            </div>
-                                            <span class="text-label-sm font-label-sm text-primary">80%</span>
-                                        </div>
-                                    </td>
-                                    <td class="py-4">
-                                        <span
-                                            class="px-3 py-1 bg-tertiary-container/20 text-tertiary font-label-sm text-xs rounded-full uppercase">On
-                                            Track</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-                <!-- Section 2: Competency Evaluation -->
-                <section
-                    class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,6,102,0.1)] overflow-hidden border border-outline-variant">
-                    <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
-                        <h3 class="text-headline-sm font-headline-sm text-primary">Section 2: Competency Evaluation
-                        </h3>
-                    </div>
-                    <div class="p-6 space-y-8">
-                        <p class="text-body-md text-on-surface-variant italic">Rate your performance in the following
-                            core academic pillars using the scale: 1 (Poor) to 5 (Outstanding).</p>
-                        <div class="space-y-6">
-                            <!-- Research -->
-                            <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                    <div>
-                                        <h4 class="text-body-md font-bold text-primary">Research &amp; Scholarship</h4>
-                                        <p class="text-body-sm text-on-surface-variant">Quality and quantity of
-                                            publications, grants, and scholarly activities.</p>
-                                    </div>
-                                    <div class="flex gap-4">
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="research" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">1</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="research" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">2</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="research" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">3</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input checked=""
-                                                class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="research" type="radio" />
-                                            <span class="text-label-sm font-label-sm text-primary">4</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="research" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">5</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Teaching -->
-                            <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                    <div>
-                                        <h4 class="text-body-md font-bold text-primary">Teaching &amp; Instruction</h4>
-                                        <p class="text-body-sm text-on-surface-variant">Instructional design, student
-                                            evaluations, and pedagogical innovation.</p>
-                                    </div>
-                                    <div class="flex gap-4">
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="teaching" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">1</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="teaching" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">2</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="teaching" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">3</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="teaching" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">4</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input checked=""
-                                                class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="teaching" type="radio" />
-                                            <span class="text-label-sm font-label-sm text-primary">5</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Service -->
-                            <div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
-                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                    <div>
-                                        <h4 class="text-body-md font-bold text-primary">University &amp; Community
-                                            Service</h4>
-                                        <p class="text-body-sm text-on-surface-variant">Committee work, public
-                                            outreach, and administrative contributions.</p>
-                                    </div>
-                                    <div class="flex gap-4">
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="service" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">1</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="service" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">2</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input checked=""
-                                                class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="service" type="radio" />
-                                            <span class="text-label-sm font-label-sm text-primary">3</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="service" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">4</span>
-                                        </label>
-                                        <label class="flex flex-col items-center gap-1 cursor-pointer group">
-                                            <input class="w-6 h-6 text-primary focus:ring-primary border-outline-variant"
-                                                name="service" type="radio" />
-                                            <span
-                                                class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary">5</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- Section 3: Self-Assessment Narrative -->
-                <section
-                    class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,6,102,0.1)] border border-outline-variant">
-                    <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
-                        <h3 class="text-headline-sm font-headline-sm text-primary">Section 3: Self-Assessment Narrative
-                        </h3>
-                    </div>
-                    <div class="p-6">
-                        <label class="block text-label-md font-label-md text-on-surface-variant mb-2">Reflect on your
-                            achievements, challenges, and significant contributions during this appraisal cycle.</label>
-                        <textarea class="w-full h-40 rounded-lg border-outline-variant focus:border-primary focus:ring-primary text-body-md"
-                            placeholder="Enter your reflection here..."></textarea>
-                        <p class="mt-2 text-label-sm text-on-surface-variant text-right">Words: 0/500</p>
-                    </div>
-                </section>
-                <!-- Section 4: Development Plan -->
-                <section
-                    class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,6,102,0.1)] border border-outline-variant">
-                    <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
-                        <h3 class="text-headline-sm font-headline-sm text-primary">Section 4: Development Plan</h3>
-                    </div>
-                    <div class="p-6 space-y-4">
-                        <div>
-                            <label class="block text-label-md font-label-md text-on-surface-variant mb-2">Short-term
-                                Goals (Next 12 months)</label>
-                            <textarea class="w-full h-24 rounded-lg border-outline-variant focus:border-primary focus:ring-primary text-body-md"
-                                placeholder="What are your primary objectives for the coming year?"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-label-md font-label-md text-on-surface-variant mb-2">Training
-                                &amp; Support Required</label>
-                            <textarea class="w-full h-24 rounded-lg border-outline-variant focus:border-primary focus:ring-primary text-body-md"
-                                placeholder="Identify any resources, training, or mentorship needed to achieve your goals."></textarea>
-                        </div>
-                    </div>
-                </section>
-                <!-- Sticky Action Footer -->
-                <div
-                    class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col md:flex-row justify-between items-center gap-4 sticky bottom-8 shadow-lg">
-                    <div class="flex items-center gap-2 text-on-surface-variant">
-                        <span class="material-symbols-outlined text-green-600" data-icon="cloud_done">cloud_done</span>
-                        <span class="text-label-md font-label-md">Last saved at 10:45 AM</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <button
-                            class="px-8 py-3 border border-primary text-primary text-label-md font-label-md rounded-lg hover:bg-surface-container-low transition-colors">
-                            Save Draft
-                        </button>
-                        <button
-                            class="px-8 py-3 bg-primary text-on-primary text-label-md font-label-md rounded-lg shadow hover:opacity-90 transition-opacity flex items-center gap-2">
-                            Submit to HOD
-                            <span class="material-symbols-outlined" data-icon="send">send</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <div class="mb-8">
+            <h1 class="font-headline-lg text-headline-lg text-primary">Performance Appraisal</h1>
+            <p class="text-body-md text-on-surface-variant">
+                {{ $openCycle ? 'Current cycle: '.$openCycle->name : 'No appraisal cycle is currently open.' }}
+            </p>
         </div>
-        <!-- System Footer -->
-        <footer class="mt-auto py-8 border-t border-outline-variant bg-surface-container-low">
-            <div class="px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
-                <div class="flex items-center gap-3">
-                    <img alt="University Crest Logo" class="h-8 w-8 grayscale opacity-50"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWJyAaIK3_VJcxdMMSC-EuGkUsis52yHluI0sXkwhgAi7BgKwUvt0PH6FA-AmCwgiWxqe6kT7WNlEifL9_M4XXORLzA5cfedVPy2iLg50IPp-vBDXjaVcR5-ROdEu8swlXwEcsH32EDphnvRnH9AlNiyaMUFcNk0v4_w70gVVP-_lkqoEUAoWAIq1MzCGnqiJJ5kEhSRSFDcqrjrOJsZIYoQrI9XRnzrfe5nYugz1qSSs08sfTDsslFcXB1cF6CDl_IsiFrmcZHWE" />
-                    <p class="text-label-sm font-label-sm text-on-surface-variant">© 2024 University Staff Appraisal
-                        System | Academic Affairs Division</p>
-                </div>
-                <div class="flex gap-6 text-label-sm font-label-sm text-on-surface-variant">
-                    <a class="hover:text-primary underline" href="#">Privacy Policy</a>
-                    <a class="hover:text-primary underline" href="#">Staff Handbook</a>
-                    <a class="hover:text-primary underline" href="#">Help Desk</a>
-                </div>
+
+        @if (session('success'))
+            <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-body-sm">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-body-sm">
+                <ul class="list-disc list-inside space-y-1">
+                    @foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach
+                </ul>
             </div>
-        </footer>
+        @endif
+
+        @if ($openCycle)
+            @if (! $current)
+                <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8">
+                    <p class="text-body-md text-on-surface-variant mb-4">You have not started your appraisal for this cycle.</p>
+                    <form method="POST" action="{{ route('staff.staffappraisal.start') }}">@csrf
+                        <button class="px-8 py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90">Start Self-Assessment</button>
+                    </form>
+                </section>
+            @elseif ($current->isSelfAssessment())
+                <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8">
+                    <h2 class="font-headline-sm text-headline-sm text-primary mb-4">Self-Assessment</h2>
+                    <form method="POST" action="{{ route('staff.staffappraisal.self', $current) }}" class="space-y-6">
+                        @csrf
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-label-md text-primary">Goals / KPIs (weight % + self-rating 1–5)</h3>
+                                <button type="button" id="addGoal" class="px-4 h-9 rounded-lg border border-primary text-primary text-label-md">+ Add goal</button>
+                            </div>
+                            <div id="goalRows" class="space-y-2"></div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-label-md text-primary mb-2">Competencies (self-rating 1–5)</h3>
+                            <div class="space-y-2">
+                                @foreach ($competencies as $competency)
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex-1 text-body-sm text-on-surface-variant">{{ $competency->name }}</span>
+                                        <select name="competencies[{{ $competency->id }}][self_rating]"
+                                            class="h-10 px-3 rounded border border-outline-variant text-body-sm outline-none">
+                                            <option value="">–</option>
+                                            @for ($i = 1; $i <= 5; $i++)<option value="{{ $i }}">{{ $i }}</option>@endfor
+                                        </select>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-label-md text-label-md text-on-surface-variant">Overall Comment</label>
+                            <textarea name="self_overall_comment" rows="4"
+                                class="w-full px-4 py-2 rounded border border-outline-variant outline-none">{{ old('self_overall_comment') }}</textarea>
+                        </div>
+
+                        <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90">Submit to Supervisor</button>
+                    </form>
+                </section>
+
+                <script>
+                    (function() {
+                        let i = 0;
+                        const rows = document.getElementById('goalRows');
+
+                        function addRow() {
+                            const div = document.createElement('div');
+                            div.className = 'flex flex-col md:flex-row gap-2';
+                            div.innerHTML =
+                                '<input name="goals[' + i + '][description]" required placeholder="Goal / KPI" class="flex-1 h-10 px-3 rounded border border-outline-variant text-body-sm outline-none">' +
+                                '<input name="goals[' + i + '][weight]" type="number" min="0" max="100" required placeholder="Weight %" class="w-28 h-10 px-3 rounded border border-outline-variant text-body-sm outline-none">' +
+                                '<select name="goals[' + i + '][self_rating]" required class="w-24 h-10 px-3 rounded border border-outline-variant text-body-sm outline-none"><option value="">Rate</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>' +
+                                '<button type="button" class="rm text-red-600 px-2">&times;</button>';
+                            rows.appendChild(div);
+                            div.querySelector('.rm').addEventListener('click', () => div.remove());
+                            i++;
+                        }
+                        document.getElementById('addGoal').addEventListener('click', addRow);
+                        addRow();
+                    })();
+                </script>
+            @elseif ($current->isSupervisorReview())
+                <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8">
+                    <p class="text-body-md text-on-surface-variant">
+                        Your self-assessment has been submitted and is with your supervisor for review.
+                        Self-score: <strong>{{ $current->self_score ?? '—' }}/5</strong>.
+                    </p>
+                </section>
+            @elseif ($current->isStaffComment())
+                <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8">
+                    <h2 class="font-headline-sm text-headline-sm text-primary mb-4">Supervisor Review — Your Final Comment</h2>
+                    <dl class="grid grid-cols-2 gap-3 text-body-sm mb-4">
+                        <div><dt class="text-on-surface-variant">Self-score</dt><dd class="font-semibold">{{ $current->self_score ?? '—' }}/5</dd></div>
+                        <div><dt class="text-on-surface-variant">Supervisor score</dt><dd class="font-semibold">{{ $current->supervisor_score ?? '—' }}/5</dd></div>
+                    </dl>
+                    @if ($current->supervisor_comment)
+                        <p class="text-body-sm text-on-surface-variant mb-4"><strong>Supervisor:</strong> “{{ $current->supervisor_comment }}”</p>
+                    @endif
+                    <form method="POST" action="{{ route('staff.staffappraisal.comment', $current) }}" class="space-y-3">
+                        @csrf
+                        <label class="font-label-md text-label-md text-on-surface-variant">Your final comment</label>
+                        <textarea name="staff_final_comment" rows="4"
+                            class="w-full px-4 py-2 rounded border border-outline-variant outline-none"></textarea>
+                        <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90">Complete Appraisal</button>
+                    </form>
+                </section>
+            @else
+                <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-headline-sm text-headline-sm text-primary">Completed</h2>
+                        <span class="px-3 py-1 rounded-full bg-green-50 text-green-800 border border-green-200 text-[12px] font-bold">
+                            Final score: {{ $current->final_score ?? '—' }}/5
+                        </span>
+                    </div>
+                    @if ($current->supervisor_comment)<p class="text-body-sm text-on-surface-variant"><strong>Supervisor:</strong> “{{ $current->supervisor_comment }}”</p>@endif
+                    @if ($current->staff_final_comment)<p class="text-body-sm text-on-surface-variant mt-1"><strong>You:</strong> “{{ $current->staff_final_comment }}”</p>@endif
+                </section>
+            @endif
+        @endif
+
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+            <div class="p-6 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-primary">Past Appraisals</h2></div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-on-surface-variant">
+                            <th class="px-6 py-4 font-label-md text-label-md">Cycle</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Final Score</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Completed</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        @forelse ($history as $appraisal)
+                            <tr>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $appraisal->cycle->name }}</td>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $appraisal->final_score ?? '—' }}/5</td>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $appraisal->completed_at?->format('Y-m-d') }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="px-6 py-10 text-center text-body-sm text-on-surface-variant">No completed appraisals yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 @endsection

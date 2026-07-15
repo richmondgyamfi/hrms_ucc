@@ -27,6 +27,8 @@ class StaffFactory extends Factory
             'position' => fake()->jobTitle(),
             'employment_type' => fake()->randomElement(['Permanent', 'Contract', 'Part-time']),
             'hire_date' => fake()->date(),
+            'status' => fake()->randomElement(['Active', 'Inactive', 'Retired', 'Resigned', 'Dead']),
+            'photo_path' => null,
         ];
     }
 }

@@ -187,7 +187,10 @@
                 <p class="font-body-md text-body-md text-on-surface-variant px-4">Please choose a strong password to
                     secure your institutional account.</p>
             </div>
-            <form class="space-y-6" id="reset-password-form" onsubmit="return false;">
+            <form class="space-y-6" id="reset-password-form" method="POST"
+                action="{{ route('password.reset.confirm') }}">
+                @csrf
+                <input type="hidden" name="token" value="{{ request()->route('token') }}" />
                 <!-- New Password Field -->
                 <div class="space-y-2">
                     <label class="block font-label-md text-label-md text-on-surface" for="new-password">New
@@ -252,6 +255,8 @@
                         </button>
                     </div>
                 </div>
+
+                <input type="hidden" name="email" value="{{ old('email', request()->query('email')) }}" />
                 <button
                     class="w-full h-12 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                     type="submit">

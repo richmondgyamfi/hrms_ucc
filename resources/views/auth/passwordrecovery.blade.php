@@ -199,15 +199,20 @@
                                 class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
                             <input
                                 class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-tertiary-fixed focus:border-primary transition-all font-body-md text-body-md"
-                                id="email" placeholder="admin.name@university.edu" type="email" />
+                                id="email" name="email" placeholder="admin.name@university.edu" type="email"
+                                required />
                         </div>
                     </div>
-                    <button
-                        class="w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2"
-                        onclick="goToStep(2)">
-                        Send Reset Link
-                        <span class="material-symbols-outlined">arrow_forward</span>
-                    </button>
+                    <form method="POST" action="{{ route('password.recovery.send') }}" class="w-full"
+                        id="recovery-form">
+                        @csrf
+                        <button
+                            class="w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2"
+                            type="submit">
+                            Send Reset Link
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </form>
                     <div class="flex justify-center">
                         <a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1"
                             href="#">
