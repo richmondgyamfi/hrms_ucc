@@ -10,10 +10,19 @@
             </div>
         @endif
 
-        <div class="mb-8">
-            <h2 class="font-headline-lg text-headline-lg text-primary">Staff Management</h2>
-            <p class="font-body-md text-on-surface-variant">Search, paginate, upload staff picture and manage staff status.
-            </p>
+        <div class="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Staff Management</h2>
+                <p class="font-body-md text-on-surface-variant">
+                    Find a staff member, keep their record current, and place them in a unit.
+                </p>
+            </div>
+            <button type="button"
+                class="shrink-0 px-5 py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+                onclick="openCreateModal()">
+                <span class="material-symbols-outlined">add</span>
+                Add Staff
+            </button>
         </div>
 
         @if ($errors->any())
@@ -28,129 +37,190 @@
         @endif
 
         <section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
-            <div
-                class="p-6 border-b border-outline-variant flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div class="flex-1">
-                    <h3 class="font-headline-sm text-headline-sm text-primary">Staff List</h3>
-                    <p class="text-body-sm text-on-surface-variant">
-                        Showing {{ $staff->count() }} results on this page.
-                    </p>
-                </div>
+            <form method="GET" action="{{ route('admin.staffmanagement') }}" class="p-6 border-b border-outline-variant">
+                {{-- Sorting is a link, so carry the active column through the filter form. --}}
+                <input type="hidden" name="sort" value="{{ $sort }}" />
+                <input type="hidden" name="dir" value="{{ $dir }}" />
 
-                <div class="flex items-center gap-3 w-full md:w-auto">
-                    <form method="GET" action="{{ route('admin.staffmanagement') }}" class="w-full md:w-96">
-                        <div class="flex gap-2">
-                            <input name="search" value="{{ request('search') }}" type="text"
-                                placeholder="Search by staff no, name, department, position"
-                                class="w-full h-11 px-4 rounded-xl border border-outline-variant focus:ring-2 focus:ring-tertiary-container focus:border-primary outline-none bg-surface-container-lowest" />
-                            <button type="submit"
-                                class="px-4 h-11 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90">
-                                Search
-                            </button>
+                <div class="flex flex-col lg:flex-row lg:items-end gap-4">
+                    <div class="flex-1 space-y-2">
+                        <label for="staff_search" class="font-label-md text-label-md text-on-surface-variant">
+                            Search staff
+                        </label>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+                            <input id="staff_search" name="search" value="{{ $search }}" type="search"
+                                placeholder="Staff number, name, email, position or unit"
+                                class="w-full h-12 pl-11 pr-4 rounded-xl border border-outline-variant bg-surface-container-lowest outline-none focus:ring-2 focus:ring-tertiary-container focus:border-primary" />
                         </div>
-                    </form>
+                    </div>
 
-                    <button type="button"
-                        class="px-5 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors"
-                        onclick="openCreateModal()">
-                        <span class="material-symbols-outlined align-middle mr-1">add</span>
-                        Add Staff
-                    </button>
+                    <div class="space-y-2">
+                        <label for="staff_status" class="font-label-md text-label-md text-on-surface-variant">Status</label>
+                        <select id="staff_status" name="status"
+                            class="w-full lg:w-40 h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest outline-none focus:ring-2 focus:ring-tertiary-container focus:border-primary">
+                            <option value="">Any status</option>
+                            @foreach ($statuses as $option)
+                                <option value="{{ $option }}" @selected($status === $option)>{{ $option }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="staff_unit" class="font-label-md text-label-md text-on-surface-variant">Unit</label>
+                        <select id="staff_unit" name="department_id"
+                            class="w-full lg:w-56 h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest outline-none focus:ring-2 focus:ring-tertiary-container focus:border-primary">
+                            <option value="">Any unit</option>
+                            @foreach ($departments as $d)
+                                <option value="{{ $d->id }}" @selected((string) $departmentId === (string) $d->id)>
+                                    {{ $d->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="submit"
+                            class="h-12 px-6 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity">
+                            Search
+                        </button>
+                        @if ($filtering)
+                            <a href="{{ route('admin.staffmanagement') }}"
+                                class="h-12 px-5 inline-flex items-center rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+                                Clear
+                            </a>
+                        @endif
+                    </div>
                 </div>
+            </form>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-surface-container-low text-on-surface-variant">
-                                <th class="px-6 py-4 font-label-md text-label-md">Photo</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Staff No</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Name</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Department</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Position</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Employment</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Hire Date</th>
-                                <th class="px-6 py-4 font-label-md text-label-md">Status</th>
-                                <th class="px-6 py-4 font-label-md text-label-md text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-outline-variant">
-                            @forelse ($staff as $s)
-                                <tr class="hover:bg-surface-container-low transition-colors">
-                                    <td class="px-6 py-4">
-                                        <img src="{{ $s->photo_path ? Storage::disk('public')->url($s->photo_path) : asset('ucc_logo.png') }}"
-                                            alt="Staff photo"
-                                            class="w-10 h-10 rounded-full object-cover border border-outline-variant bg-surface-container-lowest" />
-                                    </td>
-                                    <td class="px-6 py-4 font-body-sm font-semibold text-primary">{{ $s->staff_no }}</td>
-                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $s->fname }}
-                                        {{ $s->lname }}</td>
-                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">
-                                        @if ($s->departmentNode)
-                                            {{ $s->departmentNode->name }}
-                                        @else
-                                            <span class="text-red-700" title="Cannot submit requests for approval">
-                                                {{ $s->department ?? 'Unassigned' }}
-                                            </span>
-                                        @endif
-                                    </td>
-                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $s->position ?? '-' }}
-                                    </td>
-                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">
-                                        {{ $s->employment_type ?? '-' }}</td>
-                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">
-                                        {{ $s->hire_date ? $s->hire_date->format('Y-m-d') : '-' }}
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        @php
-                                            $badge = match ($s->status) {
-                                                'Active' => 'bg-green-50 text-green-800 border-green-200',
-                                                'Inactive' => 'bg-gray-50 text-gray-800 border-gray-200',
-                                                'Retired' => 'bg-yellow-50 text-yellow-900 border-yellow-200',
-                                                'Resigned' => 'bg-orange-50 text-orange-900 border-orange-200',
-                                                'Dead' => 'bg-red-50 text-red-800 border-red-200',
-                                                default
-                                                    => 'bg-surface-container-lowest text-on-surface-variant border-outline-variant',
-                                            };
-                                        @endphp
-                                        <span
-                                            class="inline-flex items-center px-3 py-1 rounded-full border {{ $badge }} text-[12px] font-bold">
-                                            {{ $s->status ?? 'Active' }}
+            <div class="px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+                <p class="text-body-sm text-on-surface-variant">
+                    {{-- The table's empty state carries the "nothing found" message, so stay quiet here. --}}
+                    @if ($staff->total() > 0)
+                        Showing <span class="font-semibold text-primary">{{ $staff->firstItem() }}–{{ $staff->lastItem() }}</span>
+                        of <span class="font-semibold text-primary">{{ $staff->total() }}</span>
+                        {{ Str::plural('staff member', $staff->total()) }}{{ $filtering ? ' matching your filters' : '' }}.
+                    @endif
+                </p>
+                @if ($filtering && $search !== '')
+                    <p class="text-label-sm text-on-surface-variant">Searching for “{{ $search }}”</p>
+                @endif
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-on-surface-variant">
+                            <th class="px-4 py-4 font-label-md text-label-md">Photo</th>
+                            @foreach ($sortable as $column => $label)
+                                @include('partials.sort-header', ['column' => $column, 'label' => $label])
+                            @endforeach
+                            <th class="px-4 py-4 font-label-md text-label-md text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        @forelse ($staff as $s)
+                            <tr class="hover:bg-surface-container-low transition-colors">
+                                <td class="px-4 py-4">
+                                    <img src="{{ $s->photo_path ? Storage::disk('public')->url($s->photo_path) : asset('ucc_logo.png') }}"
+                                        alt="" loading="lazy"
+                                        class="w-10 h-10 rounded-full object-cover border border-outline-variant bg-surface-container-lowest" />
+                                </td>
+                                <td class="px-4 py-4 font-body-sm font-semibold text-primary whitespace-nowrap">
+                                    {{ $s->staff_no }}
+                                </td>
+                                <td class="px-4 py-4 font-body-sm text-on-surface-variant">
+                                    {{ $s->fname }} {{ $s->lname }}
+                                    @if ($s->email)
+                                        <span class="block text-label-sm">{{ $s->email }}</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-4 font-body-sm text-on-surface-variant">
+                                    @if ($s->departmentNode)
+                                        {{ $s->departmentNode->name }}
+                                    @else
+                                        {{-- red-700 drops to a 2:1 contrast ratio on the dark surface; red-400 clears AA. --}}
+                                        <span class="inline-flex items-center gap-1 text-red-700 dark:text-red-400"
+                                            title="Without a unit this staff member cannot submit anything for approval">
+                                            <span class="material-symbols-outlined text-[16px] leading-none">warning</span>
+                                            {{ $s->department ?? 'Unassigned' }}
                                         </span>
-                                    </td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="inline-flex items-center gap-2">
-                                            <button class="p-2 rounded-lg hover:bg-surface-container text-primary"
-                                                type="button" onclick='openEditModal(@json($s))'>
-                                                <span class="material-symbols-outlined">edit</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-4 font-body-sm text-on-surface-variant">{{ $s->position ?? '-' }}</td>
+                                <td class="px-4 py-4 font-body-sm text-on-surface-variant">
+                                    {{ $s->employment_type ?? '-' }}
+                                </td>
+                                <td class="px-4 py-4 font-body-sm text-on-surface-variant whitespace-nowrap">
+                                    {{ $s->hire_date ? $s->hire_date->format('Y-m-d') : '-' }}
+                                </td>
+                                <td class="px-4 py-4">
+                                    @php
+                                        $badge = match ($s->status) {
+                                            'Active' => 'bg-green-50 text-green-800 border-green-200',
+                                            'Inactive' => 'bg-gray-50 text-gray-800 border-gray-200',
+                                            'Retired' => 'bg-yellow-50 text-yellow-900 border-yellow-200',
+                                            'Resigned' => 'bg-orange-50 text-orange-900 border-orange-200',
+                                            'Dead' => 'bg-red-50 text-red-800 border-red-200',
+                                            default
+                                                => 'bg-surface-container-lowest text-on-surface-variant border-outline-variant',
+                                        };
+                                    @endphp
+                                    <span
+                                        class="inline-flex items-center px-3 py-1 rounded-full border {{ $badge }} text-[12px] font-bold whitespace-nowrap">
+                                        {{ $s->status ?? 'Active' }}
+                                    </span>
+                                </td>
+                                <td class="px-4 py-4 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <button class="p-2 rounded-lg hover:bg-surface-container text-primary"
+                                            type="button" title="Edit {{ $s->fname }} {{ $s->lname }}"
+                                            onclick='openEditModal(@json($s))'>
+                                            <span class="material-symbols-outlined">edit</span>
+                                        </button>
+
+                                        <form method="POST" action="{{ route('admin.staffmanagement.destroy', $s->id) }}"
+                                            onsubmit="return confirm('Delete {{ $s->staff_no }}?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="p-2 rounded-lg hover:bg-surface-container text-secondary"
+                                                type="submit" title="Delete {{ $s->staff_no }}">
+                                                <span class="material-symbols-outlined">delete</span>
                                             </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="{{ count($sortable) + 2 }}" class="px-6 py-16 text-center">
+                                    <span
+                                        class="material-symbols-outlined text-[40px] text-on-surface-variant opacity-40">person_search</span>
+                                    @if ($filtering)
+                                        <p class="mt-2 font-label-md text-on-surface">No staff match your filters.</p>
+                                        <p class="text-body-sm text-on-surface-variant">Try a different search.</p>
+                                        <a href="{{ route('admin.staffmanagement') }}"
+                                            class="inline-block mt-3 px-5 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+                                            Clear filters
+                                        </a>
+                                    @else
+                                        <p class="mt-2 font-label-md text-on-surface">No staff records yet.</p>
+                                        <p class="text-body-sm text-on-surface-variant">Add the first one to get started.</p>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
 
-                                            <form method="POST"
-                                                action="{{ route('admin.staffmanagement.destroy', $s->id) }}"
-                                                onsubmit="return confirm('Delete {{ $s->staff_no }}?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="p-2 rounded-lg hover:bg-surface-container text-secondary"
-                                                    type="submit">
-                                                    <span class="material-symbols-outlined">delete</span>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="9" class="px-6 py-10 text-center text-body-sm text-on-surface-variant">
-                                        No staff records found.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="p-6">
+            @if ($staff->hasPages())
+                <div class="p-6 border-t border-outline-variant">
                     {{ $staff->links() }}
                 </div>
+            @endif
         </section>
 
         <!-- Create/Edit Modal -->
