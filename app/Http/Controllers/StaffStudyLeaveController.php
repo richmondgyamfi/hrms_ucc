@@ -2,24 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnroutableApplicationException;
+use App\Models\ApprovalStep;
 use App\Models\StudyLeaveApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class StaffStudyLeaveController extends Controller
 {
-    /**
-     * Statuses that mean a record is still moving through the workflow.
-     *
-     * @return array<int, string>
-     */
-    private function openStatuses(): array
-    {
-        return ['pending_hod', 'pending_dean', 'pending_director', 'pending_provost', 'pending_hr'];
-    }
-
     private function staffOrFail(Request $request)
     {
         $staff = $request->user()->staff;
@@ -51,20 +44,33 @@ class StaffStudyLeaveController extends Controller
             'rationale' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        if ($staff->studyLeaveIntentions()->whereIn('status', $this->openStatuses())->exists()) {
+        if ($staff->studyLeaveIntentions()->open()->exists()) {
             return back()->withInput()->withErrors(['research_area' => 'You already have a study leave intention in progress.']);
         }
 
-        $staff->studyLeaveIntentions()->create([
-            'academic' => $staff->isAcademic(),
-            'research_area' => $validated['research_area'],
-            'institution' => $validated['institution'],
-            'duration_months' => $validated['duration_months'],
-            'rationale' => $validated['rationale'] ?? null,
-            'status' => 'pending_hod',
-        ]);
+        try {
+            $intention = DB::transaction(function () use ($staff, $validated) {
+                $intention = $staff->studyLeaveIntentions()->create([
+                    'academic' => $staff->isAcademic(),
+                    'research_area' => $validated['research_area'],
+                    'institution' => $validated['institution'],
+                    'duration_months' => $validated['duration_months'],
+                    'rationale' => $validated['rationale'] ?? null,
+                    'status' => 'pending_hod',
+                ]);
 
-        return redirect()->route('staff.studyleaveintension')->with('success', 'Study leave intention submitted. Awaiting approval.');
+                $intention->buildApprovalChain($staff);
+
+                return $intention;
+            });
+        } catch (UnroutableApplicationException $e) {
+            return back()->withInput()->withErrors(['research_area' => $e->userMessage()]);
+        }
+
+        $stage = ApprovalStep::stageLabel($intention->currentStep()?->stage ?? '');
+
+        return redirect()->route('staff.studyleaveintension')
+            ->with('success', "Study leave intention submitted. Awaiting {$stage} approval.");
     }
 
     // ---- Phase 2: Formal application ----
@@ -113,19 +119,32 @@ class StaffStudyLeaveController extends Controller
         $studyYears = (int) ceil($start->diffInMonths($end) / 12);
         $bondYears = max(1, $studyYears) * 2;
 
-        $staff->studyLeaveApplications()->create([
-            'study_leave_intention_id' => $intention->id,
-            'academic' => $intention->academic,
-            'program' => $validated['program'],
-            'institution' => $validated['institution'],
-            'start_date' => $start,
-            'end_date' => $end,
-            'funding_type' => $validated['funding_type'],
-            'sponsor' => $validated['sponsor'] ?? null,
-            'bond_years' => $bondYears,
-            'status' => 'pending_hod',
-        ]);
+        try {
+            $application = DB::transaction(function () use ($staff, $intention, $validated, $start, $end, $bondYears) {
+                $application = $staff->studyLeaveApplications()->create([
+                    'study_leave_intention_id' => $intention->id,
+                    'academic' => $intention->academic,
+                    'program' => $validated['program'],
+                    'institution' => $validated['institution'],
+                    'start_date' => $start,
+                    'end_date' => $end,
+                    'funding_type' => $validated['funding_type'],
+                    'sponsor' => $validated['sponsor'] ?? null,
+                    'bond_years' => $bondYears,
+                    'status' => 'pending_hod',
+                ]);
 
-        return redirect()->route('staff.studyleaveform')->with('success', "Study leave application submitted (bond: {$bondYears} years). Awaiting approval.");
+                $application->buildApprovalChain($staff);
+
+                return $application;
+            });
+        } catch (UnroutableApplicationException $e) {
+            return back()->withInput()->withErrors(['program' => $e->userMessage()]);
+        }
+
+        $stage = ApprovalStep::stageLabel($application->currentStep()?->stage ?? '');
+
+        return redirect()->route('staff.studyleaveform')
+            ->with('success', "Study leave application submitted (bond: {$bondYears} years). Awaiting {$stage} approval.");
     }
 }

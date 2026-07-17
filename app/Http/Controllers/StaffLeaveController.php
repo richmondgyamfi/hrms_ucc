@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnroutableApplicationException;
 use App\Models\LeaveApplication;
 use App\Models\LeaveType;
 use App\Services\LeaveBalanceService;
@@ -9,6 +10,7 @@ use App\Services\LeaveDayCalculator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class StaffLeaveController extends Controller
@@ -68,18 +70,34 @@ class StaffLeaveController extends Controller
                 ->withErrors(['leave_type_id' => "Insufficient {$type->name} balance: requested {$days} day(s), only {$remaining} remaining."]);
         }
 
-        LeaveApplication::create([
-            'staff_id' => $staff->id,
-            'leave_type_id' => $type->id,
-            'start_date' => $start,
-            'end_date' => $end,
-            'days' => $days,
-            'reason' => $validated['reason'] ?? null,
-            'status' => LeaveApplication::STATUS_PENDING_HOD,
-        ]);
+        $resumption = $this->dayCalculator->resumptionDate($end);
+
+        try {
+            $application = DB::transaction(function () use ($staff, $type, $start, $end, $resumption, $days, $validated) {
+                $application = LeaveApplication::create([
+                    'staff_id' => $staff->id,
+                    'leave_type_id' => $type->id,
+                    'start_date' => $start,
+                    'end_date' => $end,
+                    'resumption_date' => $resumption,
+                    'days' => $days,
+                    'reason' => $validated['reason'] ?? null,
+                    'status' => LeaveApplication::STATUS_PENDING_HOD,
+                ]);
+
+                $application->buildApprovalChain($staff);
+
+                return $application;
+            });
+        } catch (UnroutableApplicationException $e) {
+            return back()->withInput()->withErrors(['leave_type_id' => $e->userMessage()]);
+        }
+
+        $first = $application->currentStep();
+        $stage = LeaveApplication::stageLabel($first?->stage ?? '');
 
         return redirect()
             ->route('staff.leaveapplication')
-            ->with('success', "Leave application submitted for {$days} day(s). Awaiting HOD approval.");
+            ->with('success', "Leave application submitted for {$days} day(s), resuming {$resumption->format('D, d M Y')}. Awaiting {$stage} approval.");
     }
 }

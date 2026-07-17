@@ -1,24 +1,14 @@
 @extends('layouts.app')
 
-@php
-    $stageLabels = [
-        'hod' => 'HOD',
-        'dean' => 'Dean',
-        'director' => 'Director',
-        'provost' => 'Provost/Registrar',
-        'hr' => 'HR',
-    ];
-    $stageLabel = $stageLabels[$stage] ?? ucfirst($stage);
-    $phaseLabel = $phase === 'intention' ? 'Study Intention' : 'Study Leave';
-@endphp
+@php($phaseLabel = $phase === 'intention' ? 'Study Intention' : 'Study Leave')
 
-@section('title', $stageLabel . ' — ' . $phaseLabel)
+@section('title', $phaseLabel . ' Approval')
 
 @section('content')
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
         <div class="mb-8">
-            <h1 class="font-headline-lg text-headline-lg text-primary">{{ $stageLabel }} — {{ $phaseLabel }} Approval</h1>
-            <p class="text-body-md text-on-surface-variant">{{ $phaseLabel }} records awaiting {{ $stageLabel }} action.</p>
+            <h1 class="font-headline-lg text-headline-lg text-primary">{{ $phaseLabel }} Approval</h1>
+            <p class="text-body-md text-on-surface-variant">{{ $phaseLabel }} records awaiting your decision.</p>
         </div>
 
         @if (session('success'))
@@ -39,6 +29,8 @@
 
         <div class="space-y-6">
             @forelse ($records as $record)
+                {{-- Read the eager-loaded steps; currentStep() would re-query per row. --}}
+                @php($step = $record->approvalSteps->firstWhere('status', \App\Models\ApprovalStep::STATUS_PENDING))
                 <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                         <div>
@@ -47,7 +39,14 @@
                                 <span class="text-label-md text-on-surface-variant">({{ $record->staff->staff_no }})</span>
                             </h3>
                             <p class="text-body-sm text-on-surface-variant">
-                                {{ $record->academic ? 'Academic route' : 'Non-academic route' }}
+                                {{ $record->staff->departmentNode?->name ?? '—' }}
+                            </p>
+                            <p class="text-label-sm text-on-surface-variant mt-1">
+                                you are acting as
+                                <span class="font-semibold">{{ \App\Models\ApprovalStep::stageLabel($step?->stage ?? '') }}</span>
+                                @if ($step && $step->approver_user_id && $step->approver_user_id !== auth()->id())
+                                    (sub-approver for {{ $step->approver?->name }})
+                                @endif
                             </p>
                         </div>
                     </div>

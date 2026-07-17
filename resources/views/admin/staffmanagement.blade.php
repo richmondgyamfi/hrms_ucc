@@ -84,7 +84,14 @@
                                     <td class="px-6 py-4 font-body-sm font-semibold text-primary">{{ $s->staff_no }}</td>
                                     <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $s->fname }}
                                         {{ $s->lname }}</td>
-                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $s->department ?? '-' }}
+                                    <td class="px-6 py-4 font-body-sm text-on-surface-variant">
+                                        @if ($s->departmentNode)
+                                            {{ $s->departmentNode->name }}
+                                        @else
+                                            <span class="text-red-700" title="Cannot submit requests for approval">
+                                                {{ $s->department ?? 'Unassigned' }}
+                                            </span>
+                                        @endif
                                     </td>
                                     <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $s->position ?? '-' }}
                                     </td>
@@ -227,9 +234,17 @@
                         </div>
 
                         <div class="space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface-variant">Department</label>
-                            <input id="department" name="department" type="text"
-                                class="w-full h-12 px-4 rounded border border-outline-variant focus:ring-2 focus:ring-tertiary-container focus:border-primary outline-none" />
+                            <label class="font-label-md text-label-md text-on-surface-variant">Unit</label>
+                            <select id="department_id" name="department_id"
+                                class="w-full h-12 px-4 rounded border border-outline-variant focus:ring-2 focus:ring-tertiary-container focus:border-primary outline-none">
+                                <option value="">-- Not assigned --</option>
+                                @foreach ($departments as $d)
+                                    <option value="{{ $d->id }}">{{ $d->name }} ({{ $d->typeLabel() }})</option>
+                                @endforeach
+                            </select>
+                            <p class="text-label-sm text-on-surface-variant">
+                                Decides who approves this person's requests. Without it they cannot submit any.
+                            </p>
                         </div>
 
                         <div class="space-y-2">
@@ -312,7 +327,7 @@
                 document.getElementById('lname').value = '';
                 document.getElementById('email').value = '';
                 document.getElementById('phone').value = '';
-                document.getElementById('department').value = '';
+                document.getElementById('department_id').value = '';
                 document.getElementById('position').value = '';
                 document.getElementById('job_position_id').value = '';
                 document.getElementById('employment_type').value = '';
@@ -361,7 +376,7 @@
                 document.getElementById('lname').value = s.lname || '';
                 document.getElementById('email').value = s.email || '';
                 document.getElementById('phone').value = s.phone || '';
-                document.getElementById('department').value = s.department || '';
+                document.getElementById('department_id').value = s.department_id || '';
                 document.getElementById('position').value = s.position || '';
                 document.getElementById('job_position_id').value = (s.current_position && s.current_position
                     .job_position_id) ? s.current_position.job_position_id : '';

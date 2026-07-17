@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\StaffCredentialsMail;
+use App\Models\Department;
 use App\Models\JobPosition;
 use App\Models\Role;
 use App\Models\Staff;
@@ -45,12 +46,13 @@ class StaffManagementController extends Controller
             $query->orderBy('fname', 'asc');
         }
 
-        $staff = $query->with('currentPosition.jobPosition')->paginate(15)->withQueryString();
+        $staff = $query->with(['currentPosition.jobPosition', 'departmentNode'])->paginate(15)->withQueryString();
 
         $roles = Role::active()->orderBy('name')->get();
         $jobPositions = JobPosition::orderBy('title')->get();
+        $departments = Department::orderBy('level')->orderBy('name')->get();
 
-        return view('admin.staffmanagement', compact('staff', 'search', 'roles', 'jobPositions'));
+        return view('admin.staffmanagement', compact('staff', 'search', 'roles', 'jobPositions', 'departments'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -63,7 +65,7 @@ class StaffManagementController extends Controller
             'lname' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')],
             'phone' => ['nullable', 'string', 'max:20'],
-            'department' => ['nullable', 'string', 'max:255'],
+            'department_id' => ['nullable', 'integer', 'exists:departments,id'],
             'position' => ['nullable', 'string', 'max:255'],
             'employment_type' => ['nullable', 'string', 'in:Permanent,Contract,Part-time'],
             'hire_date' => ['nullable', 'date'],
@@ -98,7 +100,8 @@ class StaffManagementController extends Controller
                 'lname' => $validated['lname'],
                 'email' => $validated['email'],
                 'phone' => $validated['phone'] ?? null,
-                'department' => $validated['department'] ?? null,
+                'department_id' => $validated['department_id'] ?? null,
+                'department' => $this->departmentName($validated['department_id'] ?? null),
                 'position' => $validated['position'] ?? null,
                 'employment_type' => $validated['employment_type'] ?? null,
                 'hire_date' => $validated['hire_date'] ?? null,
@@ -130,7 +133,7 @@ class StaffManagementController extends Controller
             'lname' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($staff->user_id)],
             'phone' => ['nullable', 'string', 'max:20'],
-            'department' => ['nullable', 'string', 'max:255'],
+            'department_id' => ['nullable', 'integer', 'exists:departments,id'],
             'position' => ['nullable', 'string', 'max:255'],
             'employment_type' => ['nullable', 'string', 'in:Permanent,Contract,Part-time'],
             'hire_date' => ['nullable', 'date'],
@@ -153,7 +156,8 @@ class StaffManagementController extends Controller
                 'lname' => $validated['lname'],
                 'email' => $validated['email'] ?? null,
                 'phone' => $validated['phone'] ?? null,
-                'department' => $validated['department'] ?? null,
+                'department_id' => $validated['department_id'] ?? null,
+                'department' => $this->departmentName($validated['department_id'] ?? null),
                 'position' => $validated['position'] ?? null,
                 'employment_type' => $validated['employment_type'] ?? null,
                 'hire_date' => $validated['hire_date'] ?? null,
@@ -185,6 +189,15 @@ class StaffManagementController extends Controller
         $staff->delete();
 
         return redirect()->route('admin.staffmanagement')->with('success', 'Staff deleted successfully.');
+    }
+
+    /**
+     * Keep the legacy free-text `staff.department` mirroring the assigned unit, so that
+     * screens and exports still reading the string column stay correct.
+     */
+    private function departmentName(?int $departmentId): ?string
+    {
+        return $departmentId === null ? null : Department::find($departmentId)?->name;
     }
 
     public function statusLabel(string $status): string

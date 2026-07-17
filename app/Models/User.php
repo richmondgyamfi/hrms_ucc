@@ -105,6 +105,28 @@ class User extends Authenticatable
     }
 
     /**
+     * Every role slug held by any of the given users, in one query pair rather than one per
+     * user. Used to decide whether a sub-approver inherits a principal's role-wide stage.
+     *
+     * @param  array<int, int>  $userIds
+     * @return array<int, string>
+     */
+    public static function roleSlugsForAny(array $userIds): array
+    {
+        if ($userIds === []) {
+            return [];
+        }
+
+        $fromPivot = Role::query()
+            ->whereHas('users', fn ($query) => $query->whereIn('users.id', $userIds))
+            ->pluck('slug');
+
+        $fromColumn = self::query()->whereIn('id', $userIds)->pluck('role');
+
+        return $fromPivot->concat($fromColumn)->filter()->unique()->values()->all();
+    }
+
+    /**
      * Assign a role to the user by its slug, keeping the flat role column in sync.
      */
     public function assignRole(string $slug): void

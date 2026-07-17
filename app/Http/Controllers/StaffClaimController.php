@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnroutableApplicationException;
+use App\Models\ApprovalStep;
 use App\Models\PartTimeClaim;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -39,28 +41,37 @@ class StaffClaimController extends Controller
             'items.*.rate' => ['required', 'numeric', 'min:0'],
         ]);
 
-        DB::transaction(function () use ($staff, $validated) {
-            $claim = $staff->partTimeClaims()->create([
-                'title' => $validated['title'],
-                'period' => $validated['period'] ?? null,
-                'department' => $staff->department,
-                'status' => PartTimeClaim::statusForStage('hod'),
-                'total_amount' => 0,
-            ]);
-
-            foreach ($validated['items'] as $item) {
-                $amount = round($item['hours'] * $item['rate'], 2);
-                $claim->items()->create([
-                    'description' => $item['description'],
-                    'hours' => $item['hours'],
-                    'rate' => $item['rate'],
-                    'amount' => $amount,
+        try {
+            $claim = DB::transaction(function () use ($staff, $validated) {
+                $claim = $staff->partTimeClaims()->create([
+                    'title' => $validated['title'],
+                    'period' => $validated['period'] ?? null,
+                    'department' => $staff->departmentNode?->name ?? $staff->department,
+                    'status' => PartTimeClaim::statusForStage('hod'),
+                    'total_amount' => 0,
                 ]);
-            }
 
-            $claim->recalculateTotal();
-        });
+                foreach ($validated['items'] as $item) {
+                    $amount = round($item['hours'] * $item['rate'], 2);
+                    $claim->items()->create([
+                        'description' => $item['description'],
+                        'hours' => $item['hours'],
+                        'rate' => $item['rate'],
+                        'amount' => $amount,
+                    ]);
+                }
 
-        return redirect()->route('staff.claimsform')->with('success', 'Claim submitted. Awaiting HOD approval.');
+                $claim->recalculateTotal();
+                $claim->buildApprovalChain($staff);
+
+                return $claim;
+            });
+        } catch (UnroutableApplicationException $e) {
+            return back()->withInput()->withErrors(['title' => $e->userMessage()]);
+        }
+
+        $stage = ApprovalStep::stageLabel($claim->currentStep()?->stage ?? '');
+
+        return redirect()->route('staff.claimsform')->with('success', "Claim submitted. Awaiting {$stage} approval.");
     }
 }

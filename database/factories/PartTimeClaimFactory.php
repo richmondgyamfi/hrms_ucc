@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\PartTimeClaim;
 use App\Models\Staff;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -31,5 +32,34 @@ class PartTimeClaimFactory extends Factory
     public function paid(): static
     {
         return $this->state(fn () => ['status' => PartTimeClaim::STATUS_PAID, 'paid_at' => now()]);
+    }
+
+    /**
+     * Resolve and snapshot the approval chain, as submitting through the controller would.
+     * A claim built without this has no chain and cannot be approved.
+     */
+    public function routed(): static
+    {
+        return $this->afterCreating(fn (PartTimeClaim $claim) => $claim->buildApprovalChain());
+    }
+
+    /**
+     * Snapshot the chain, then wind it forward to the given stage by approving the earlier
+     * steps — for tests that need a claim already partway through.
+     */
+    public function routedAtStage(string $stage): static
+    {
+        return $this->routed()->afterCreating(function (PartTimeClaim $claim) use ($stage) {
+            if (! in_array($stage, $claim->stageChain(), true)) {
+                throw new \InvalidArgumentException(
+                    "Stage [{$stage}] is not in this claimant's chain (".implode(' → ', $claim->stageChain()).'). '
+                    .'Give the org tree the heads this stage needs, or wind to a stage that exists.'
+                );
+            }
+
+            while ($claim->currentStep()->stage !== $stage) {
+                $claim->approveCurrentStage($claim->currentStep()->approver ?? User::factory()->create());
+            }
+        });
     }
 }

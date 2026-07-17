@@ -59,14 +59,35 @@ class SidenavVisibilityTest extends TestCase
             ->assertDontSee('Job Management');
     }
 
-    public function test_hod_sees_only_hod_stage_links(): void
+    public function test_hod_sees_approver_queues_but_not_hr_or_management_items(): void
     {
+        /**
+         * Every approval module now gives each approver role one personal queue rather than a
+         * per-stage link, so what a HOD sees is decided by role gating on the group, and by
+         * what the queue itself returns.
+         */
         $this->actingAs($this->userWithRole('hod'))->get('/staff/dashboard')
             ->assertOk()
-            ->assertSee('Promotion (HOD)')
+            ->assertSee('Promotion Approval')
+            ->assertSee('Claim Approval')
+            ->assertSee('Contract Approval')
+            ->assertSee('Leave Approval')
+            ->assertSee('Appraisal (Supervisor)')  // hod-only item
             ->assertSee('Clearance')               // HOD is a clearance unit
-            ->assertDontSee('Promotion (Dean)')
-            ->assertDontSee('Promotion (Registrar)');
+            ->assertDontSee('Add Staff')           // hr-only item
+            ->assertDontSee('Management Dashboard');
+    }
+
+    public function test_a_plain_staff_member_sees_no_approver_queues(): void
+    {
+        $this->actingAs($this->userWithRole('staff'))->get('/staff/dashboard')
+            ->assertOk()
+            ->assertSee('Leave Application')       // self-service is universal
+            ->assertSee('Contract Renewal')        // the staff-facing form, not the queue
+            ->assertDontSee('Promotion Approval')
+            ->assertDontSee('Claim Approval')
+            ->assertDontSee('Contract Approval')
+            ->assertDontSee('Appraisal (Supervisor)');
     }
 
     public function test_library_officer_sees_clearance_but_not_hr_admin_items(): void

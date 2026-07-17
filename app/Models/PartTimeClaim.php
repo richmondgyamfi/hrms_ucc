@@ -3,22 +3,27 @@
 namespace App\Models;
 
 use App\Models\Concerns\ApprovalWorkflow;
+use App\Models\Concerns\RoutedApproval;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * A part-time teaching claim. The chain is resolved from the claimant's place in the org tree
+ * at submission (see RoutedApproval), and ends at Finance rather than HR, because it is Finance
+ * approval that authorises payment.
+ */
 class PartTimeClaim extends Model
 {
     /** @use HasFactory<\Database\Factories\PartTimeClaimFactory> */
-    use ApprovalWorkflow, HasFactory;
+    use ApprovalWorkflow, HasFactory, RoutedApproval {
+        RoutedApproval::approveCurrentStage insteadof ApprovalWorkflow;
+        RoutedApproval::reject insteadof ApprovalWorkflow;
+    }
 
-    /**
-     * Fixed approval chain. A stage slug doubles as the role slug allowed to action it.
-     *
-     * @var array<int, string>
-     */
-    public const STAGES = ['hod', 'dean', 'provost', 'finance'];
+    /** The stage that authorises payment, and so the stage every claim chain ends on. */
+    public const STAGE_FINANCE = 'finance';
 
     public const STATUS_PAID = 'paid';
 
@@ -66,11 +71,19 @@ class PartTimeClaim extends Model
     }
 
     /**
-     * @return array<int, string>
+     * The key HR's route rules and delegations are scoped by for this module.
      */
-    public function stageChain(): array
+    public function routingModule(): string
     {
-        return self::STAGES;
+        return ApprovalRouteRule::MODULE_CLAIM;
+    }
+
+    /**
+     * Claims end at Finance, not HR: it is Finance approval that authorises payment.
+     */
+    public function terminalStage(): string
+    {
+        return self::STAGE_FINANCE;
     }
 
     public function isPaid(): bool
@@ -81,13 +94,9 @@ class PartTimeClaim extends Model
     public function statusLabel(): string
     {
         return match ($this->status) {
-            'pending_hod' => 'Pending HOD',
-            'pending_dean' => 'Pending Dean/Director',
-            'pending_provost' => 'Pending Provost/Registrar',
-            'pending_finance' => 'Pending Finance',
             self::STATUS_PAID => 'Paid',
             self::STATUS_REJECTED => 'Rejected',
-            default => ucfirst($this->status),
+            default => 'Pending '.ApprovalStep::stageLabel((string) $this->currentStage()),
         };
     }
 

@@ -22,6 +22,7 @@ class Staff extends Model
         'email',
         'phone',
         'department',
+        'department_id',
         'position',
         'employment_type',
         'hire_date',
@@ -39,6 +40,22 @@ class Staff extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * The org tree node this staff member belongs to. Approval chains are derived from it.
+     */
+    public function departmentNode(): BelongsTo
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+
+    /**
+     * The org nodes this staff member heads (a person may head more than one).
+     */
+    public function headedDepartments(): HasMany
+    {
+        return $this->hasMany(Department::class, 'head_staff_id');
     }
 
     /**

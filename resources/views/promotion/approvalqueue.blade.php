@@ -1,25 +1,12 @@
 @extends('layouts.app')
 
-@php
-    $stageLabels = [
-        'hod' => 'HOD',
-        'dean' => 'Dean',
-        'director' => 'Director',
-        'provost' => 'Provost',
-        'registrar' => 'Registrar',
-        'hr' => 'HR',
-    ];
-    $stageLabel = $stageLabels[$stage] ?? ucfirst($stage);
-    $canAssignAssessors = in_array($stage, ['provost', 'registrar', 'hr'], true);
-@endphp
-
-@section('title', $stageLabel . ' Promotion Approval')
+@section('title', 'Promotion Approval')
 
 @section('content')
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
         <div class="mb-8">
-            <h1 class="font-headline-lg text-headline-lg text-primary">{{ $stageLabel }} Promotion Approval</h1>
-            <p class="text-body-md text-on-surface-variant">Applications awaiting {{ $stageLabel }} action.</p>
+            <h1 class="font-headline-lg text-headline-lg text-primary">Promotion Approval</h1>
+            <p class="text-body-md text-on-surface-variant">Promotion applications awaiting your decision.</p>
         </div>
 
         @if (session('success'))
@@ -40,6 +27,9 @@
 
         <div class="space-y-6">
             @forelse ($applications as $app)
+                {{-- Read the eager-loaded steps; currentStep() would re-query per row. --}}
+                @php($step = $app->approvalSteps->firstWhere('status', \App\Models\ApprovalStep::STATUS_PENDING))
+                @php($canAssignAssessors = in_array($step?->stage, ['provost', 'registrar', 'hr'], true))
                 <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
                         <div>
@@ -51,6 +41,14 @@
                                 {{ $app->currentJobPosition?->title ?? '—' }} →
                                 <span class="font-semibold text-primary">{{ $app->targetJobPosition?->title ?? '—' }}</span>
                                 · {{ $app->years_in_rank }} yr(s) in rank
+                            </p>
+                            <p class="text-label-sm text-on-surface-variant mt-1">
+                                {{ $app->staff->departmentNode?->name ?? '—' }} ·
+                                you are acting as
+                                <span class="font-semibold">{{ \App\Models\ApprovalStep::stageLabel($step?->stage ?? '') }}</span>
+                                @if ($step && $step->approver_user_id && $step->approver_user_id !== auth()->id())
+                                    (sub-approver for {{ $step->approver?->name }})
+                                @endif
                             </p>
                         </div>
                         @if ($app->document_path)
@@ -93,7 +91,7 @@
                             class="px-4 h-10 rounded-lg border border-red-300 text-red-700 text-label-md hover:bg-red-50">Reject</button>
                         <button type="submit" name="decision" value="return_applicant"
                             class="px-4 h-10 rounded-lg border border-outline-variant text-on-surface-variant text-label-md hover:bg-surface-container">Return to applicant</button>
-                        @if ($app->previousStage($app->currentStage()) !== null)
+                        @if ($app->hasPreviousStep())
                             <button type="submit" name="decision" value="return_stage"
                                 class="px-4 h-10 rounded-lg border border-outline-variant text-on-surface-variant text-label-md hover:bg-surface-container">Return a stage</button>
                         @endif

@@ -2,15 +2,22 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ApprovalWorkflow;
+use App\Models\Concerns\RoutedApproval;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LeaveApplication extends Model
 {
     /** @use HasFactory<\Database\Factories\LeaveApplicationFactory> */
-    use HasFactory;
+    use ApprovalWorkflow, HasFactory, RoutedApproval {
+        RoutedApproval::approveCurrentStage insteadof ApprovalWorkflow;
+        RoutedApproval::reject insteadof ApprovalWorkflow;
+        RoutedApproval::reject as private rejectRoutedStage;
+    }
 
     public const STATUS_PENDING_HOD = 'pending_hod';
 
@@ -25,13 +32,11 @@ class LeaveApplication extends Model
         'leave_type_id',
         'start_date',
         'end_date',
+        'resumption_date',
         'days',
         'reason',
         'status',
-        'hod_id',
-        'hod_acted_at',
-        'hr_id',
-        'hr_acted_at',
+        'decided_at',
         'rejection_reason',
     ];
 
@@ -40,10 +45,18 @@ class LeaveApplication extends Model
         return [
             'start_date' => 'date',
             'end_date' => 'date',
+            'resumption_date' => 'date',
             'days' => 'integer',
-            'hod_acted_at' => 'datetime',
-            'hr_acted_at' => 'datetime',
+            'decided_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The key HR's route rules and delegations are scoped by for this module.
+     */
+    public function routingModule(): string
+    {
+        return ApprovalRouteRule::MODULE_LEAVE;
     }
 
     public function staff(): BelongsTo
@@ -56,86 +69,41 @@ class LeaveApplication extends Model
         return $this->belongsTo(LeaveType::class);
     }
 
-    public function hod(): BelongsTo
+    public function actions(): HasMany
     {
-        return $this->belongsTo(User::class, 'hod_id');
-    }
-
-    public function hr(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'hr_id');
-    }
-
-    public function isPendingHod(): bool
-    {
-        return $this->status === self::STATUS_PENDING_HOD;
-    }
-
-    public function isPendingHr(): bool
-    {
-        return $this->status === self::STATUS_PENDING_HR;
-    }
-
-    public function isApproved(): bool
-    {
-        return $this->status === self::STATUS_APPROVED;
-    }
-
-    public function isRejected(): bool
-    {
-        return $this->status === self::STATUS_REJECTED;
+        return $this->hasMany(LeaveAction::class);
     }
 
     /**
-     * A human-friendly label for the current status.
+     * A human-friendly label for the current status. Stages beyond the fixed two are named
+     * from the chain, since which of them appears depends on where the applicant sits.
      */
     public function statusLabel(): string
     {
         return match ($this->status) {
-            self::STATUS_PENDING_HOD => 'Pending HOD',
-            self::STATUS_PENDING_HR => 'Pending HR',
             self::STATUS_APPROVED => 'Approved',
             self::STATUS_REJECTED => 'Rejected',
-            default => ucfirst($this->status),
+            default => 'Pending '.self::stageLabel((string) $this->currentStage()),
         };
     }
 
-    public function approveByHod(User $hod): void
+    /**
+     * The display name of a stage slug.
+     */
+    public static function stageLabel(string $stage): string
     {
-        $this->update([
-            'status' => self::STATUS_PENDING_HR,
-            'hod_id' => $hod->id,
-            'hod_acted_at' => now(),
-        ]);
+        return ApprovalStep::stageLabel($stage);
     }
 
-    public function rejectByHod(User $hod, string $reason): void
+    /**
+     * Leave keeps the latest rejection reason on the row so the applicant's own list can show
+     * it without reading the action log.
+     */
+    public function reject(User $actor, string $comment): void
     {
-        $this->update([
-            'status' => self::STATUS_REJECTED,
-            'hod_id' => $hod->id,
-            'hod_acted_at' => now(),
-            'rejection_reason' => $reason,
-        ]);
-    }
+        $this->rejectRoutedStage($actor, $comment);
 
-    public function approveByHr(User $hr): void
-    {
-        $this->update([
-            'status' => self::STATUS_APPROVED,
-            'hr_id' => $hr->id,
-            'hr_acted_at' => now(),
-        ]);
-    }
-
-    public function rejectByHr(User $hr, string $reason): void
-    {
-        $this->update([
-            'status' => self::STATUS_REJECTED,
-            'hr_id' => $hr->id,
-            'hr_acted_at' => now(),
-            'rejection_reason' => $reason,
-        ]);
+        $this->update(['rejection_reason' => $comment]);
     }
 
     public function scopeApproved(Builder $query): Builder

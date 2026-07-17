@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -30,5 +31,17 @@ class StaffFactory extends Factory
             'status' => fake()->randomElement(['Active', 'Inactive', 'Retired', 'Resigned', 'Dead']),
             'photo_path' => null,
         ];
+    }
+
+    /**
+     * Place the staff member on a node of the org tree. Approval chains are derived from this,
+     * so any test that submits an application for approval needs it.
+     */
+    public function inDepartment(Department $department): static
+    {
+        return $this->state(fn () => [
+            'department_id' => $department->id,
+            'department' => $department->name,
+        ]);
     }
 }

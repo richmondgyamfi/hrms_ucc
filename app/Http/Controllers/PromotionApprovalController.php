@@ -2,65 +2,82 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ApprovalStep;
 use App\Models\PromotionApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+/**
+ * Promotion approval queue.
+ *
+ * A queue holds the applications whose current step names this user (or names a principal who
+ * has made them a sub-approver), rather than every application at a given stage university-wide.
+ */
 class PromotionApprovalController extends Controller
 {
-    /**
-     * List applications awaiting action at a given stage (stage slug == required role slug).
-     */
-    public function queue(Request $request, string $stage): View
+    public function queue(Request $request): View
     {
-        abort_unless($request->user()?->hasRole($stage), 403);
-
         $applications = PromotionApplication::with([
-            'staff', 'currentJobPosition', 'targetJobPosition', 'assessors', 'actions.actor',
+            'staff.departmentNode', 'currentJobPosition', 'targetJobPosition',
+            'assessors', 'actions.actor', 'approvalSteps.approver',
         ])
-            ->where('status', PromotionApplication::statusForStage($stage))
+            ->awaiting($request->user())
             ->latest()
             ->paginate(20);
 
-        return view('promotion.approvalqueue', compact('applications', 'stage'));
+        return view('promotion.approvalqueue', compact('applications'));
     }
 
     public function action(Request $request, PromotionApplication $application): RedirectResponse
     {
-        $stage = $application->currentStage();
-
-        abort_if($stage === null, 422, 'This application is not awaiting approval.');
-        abort_unless($request->user()->hasRole($stage), 403);
+        $user = $request->user();
 
         $validated = $request->validate([
             'decision' => ['required', 'in:approve,reject,return_applicant,return_stage'],
             'comment' => ['nullable', 'string', 'max:2000', 'required_if:decision,reject,return_applicant'],
         ]);
 
-        $user = $request->user();
         $comment = $validated['comment'] ?? null;
 
-        switch ($validated['decision']) {
-            case 'approve':
-                $application->approveCurrentStage($user, $comment);
-                $message = $application->isApproved() ? 'Promotion approved and new rank assigned.' : 'Approved and forwarded to the next stage.';
-                break;
-            case 'reject':
-                $application->reject($user, $comment);
-                $message = 'Application rejected.';
-                break;
-            case 'return_applicant':
-                $application->returnToApplicant($user, $comment);
-                $message = 'Application returned to the applicant.';
-                break;
-            case 'return_stage':
-                abort_if($application->previousStage($stage) === null, 422, 'There is no earlier stage to return to.');
-                $application->returnToPreviousStage($user, $comment);
-                $message = 'Application returned to the previous stage.';
-                break;
-        }
+        /**
+         * An approver and their sub-approver share a queue, so lock the row and re-check inside
+         * the transaction — otherwise two simultaneous decisions both pass the check.
+         */
+        $message = DB::transaction(function () use ($application, $user, $validated, $comment) {
+            $application = PromotionApplication::whereKey($application->getKey())->lockForUpdate()->firstOrFail();
 
-        return redirect()->route('promotion.queue', $stage)->with('success', $message);
+            abort_unless($application->isActionableBy($user), 403, 'This application is not awaiting your approval.');
+
+            switch ($validated['decision']) {
+                case 'approve':
+                    $application->approveCurrentStage($user, $comment);
+
+                    if ($application->isApproved()) {
+                        return 'Promotion approved and new rank assigned.';
+                    }
+
+                    return 'Approved and forwarded to '.ApprovalStep::stageLabel($application->currentStep()->stage).'.';
+
+                case 'reject':
+                    $application->reject($user, $comment);
+
+                    return 'Application rejected.';
+
+                case 'return_applicant':
+                    $application->returnToApplicant($user, $comment);
+
+                    return 'Application returned to the applicant.';
+
+                default:
+                    abort_unless($application->hasPreviousStep(), 422, 'There is no earlier stage to return to.');
+                    $application->returnToPreviousStage($user, $comment);
+
+                    return 'Application returned to '.ApprovalStep::stageLabel($application->currentStep()->stage).'.';
+            }
+        });
+
+        return redirect()->route('promotion.queue')->with('success', $message);
     }
 }

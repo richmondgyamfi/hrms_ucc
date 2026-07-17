@@ -1,334 +1,283 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', 'Leave Configuration')
 
 @section('content')
-    <!-- Main Content Area -->
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
-        {{-- <main class="md:ml-64 pt-24 pb-12 px-margin-mobile md:px-margin-desktop min-h-screen"> --}}
-        <div class="max-w-max-width mx-auto">
-            <!-- Page Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                <div>
-                    <h1 class="font-headline-lg text-headline-lg text-primary">HR Leave Configuration</h1>
-                    <p class="text-body-md text-on-surface-variant">Global parameters and entitlement rules for the
-                        academic year 2023/24.</p>
+        <div class="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-primary">Leave Configuration</h2>
+                <p class="font-body-md text-on-surface-variant">
+                    The holiday calendar, what each staff group is entitled to, and how days are counted.
+                </p>
+            </div>
+            <form method="GET" action="{{ route('leave.leaveconfig') }}" class="flex items-end gap-2">
+                <div class="space-y-1">
+                    <label class="text-label-sm text-on-surface-variant">Year</label>
+                    <input type="number" name="year" value="{{ $year }}" min="2000" max="2100"
+                        class="w-28 h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container" />
                 </div>
-                <button
-                    class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md flex items-center gap-2 shadow-lg hover:shadow-xl active:scale-95 transition-all">
-                    <span class="material-symbols-outlined">description</span>
-                    Generate Leave Letters
+                <button type="submit" class="h-12 px-5 rounded-xl border border-outline-variant hover:bg-surface-container">
+                    Show
                 </button>
-            </div>
-            <!-- Global Reports Summary Cards (Bento Style) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-10">
-                <div
-                    class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between items-start mb-4">
-                        <span
-                            class="p-3 bg-primary-container/10 text-primary rounded-lg material-symbols-outlined">person_off</span>
-                        <span class="text-label-sm text-green-600 bg-green-50 px-2 py-1 rounded-full font-bold">+2%</span>
-                    </div>
-                    <div>
-                        <p class="text-label-md text-on-surface-variant">Total Staff on Leave</p>
-                        <h3 class="font-headline-md text-headline-md text-primary">42 <span
-                                class="text-body-sm font-normal text-on-surface-variant">/ 850</span></h3>
-                    </div>
-                </div>
-                <div
-                    class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between items-start mb-4">
-                        <span
-                            class="p-3 bg-tertiary-container/10 text-tertiary rounded-lg material-symbols-outlined">pending_actions</span>
-                        <span
-                            class="text-label-sm text-tertiary bg-tertiary-fixed/20 px-2 py-1 rounded-full font-bold">Action
-                            Required</span>
-                    </div>
-                    <div>
-                        <p class="text-label-md text-on-surface-variant">Pending Approvals</p>
-                        <h3 class="font-headline-md text-headline-md text-tertiary">18</h3>
-                    </div>
-                </div>
-                <div
-                    class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between items-start mb-4">
-                        <span class="p-3 bg-error-container/10 text-error rounded-lg material-symbols-outlined"
-                            style="font-variation-settings: 'FILL' 1;">warning</span>
-                        <span
-                            class="text-label-sm text-error bg-error-container/20 px-2 py-1 rounded-full font-bold">Critical</span>
-                    </div>
-                    <div>
-                        <p class="text-label-md text-on-surface-variant">High Absence Alerts</p>
-                        <h3 class="font-headline-md text-headline-md text-error">4 Departments</h3>
-                    </div>
-                </div>
-                <div
-                    class="bg-primary text-on-primary p-6 rounded-xl shadow-lg relative overflow-hidden flex flex-col justify-between">
-                    <div class="relative z-10">
-                        <p class="text-label-md opacity-80 mb-1">Fiscal Year Remaining</p>
-                        <h3 class="font-headline-md text-headline-md">112 Days</h3>
-                        <div class="mt-4 w-full bg-white/20 h-1.5 rounded-full">
-                            <div class="bg-white h-full w-[65%] rounded-full"></div>
-                        </div>
-                    </div>
-                    <span
-                        class="material-symbols-outlined absolute -right-4 -bottom-4 text-white/10 text-[120px] pointer-events-none">calendar_today</span>
-                </div>
-            </div>
-            <!-- Configuration Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-                <!-- Holiday Management & Leave Types (8 Columns) -->
-                <div class="lg:col-span-8 space-y-gutter">
-                    <!-- Holiday Management -->
-                    <section
-                        class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-                        <div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
-                            <h2 class="font-headline-sm text-headline-sm text-primary">Holiday Management</h2>
-                            <button
-                                class="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg font-label-md flex items-center gap-2">
-                                <span class="material-symbols-outlined text-[20px]">add</span>
-                                Add Public Holiday
-                            </button>
-                        </div>
-                        <div class="p-6">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div
-                                    class="flex items-center gap-4 p-4 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors cursor-default group">
-                                    <div
-                                        class="w-12 h-12 bg-primary-container/10 rounded-lg flex flex-col items-center justify-center text-primary font-bold">
-                                        <span class="text-[10px] uppercase">Dec</span>
-                                        <span class="text-lg">25</span>
-                                    </div>
-                                    <div class="flex-1">
-                                        <h4 class="font-label-md text-on-surface">Christmas Day</h4>
-                                        <p class="text-label-sm text-on-surface-variant">Statutory Holiday</p>
-                                    </div>
-                                    <button
-                                        class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">edit</button>
-                                </div>
-                                <div
-                                    class="flex items-center gap-4 p-4 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors cursor-default group">
-                                    <div
-                                        class="w-12 h-12 bg-primary-container/10 rounded-lg flex flex-col items-center justify-center text-primary font-bold">
-                                        <span class="text-[10px] uppercase">Jan</span>
-                                        <span class="text-lg">01</span>
-                                    </div>
-                                    <div class="flex-1">
-                                        <h4 class="font-label-md text-on-surface">New Year's Day</h4>
-                                        <p class="text-label-sm text-on-surface-variant">Statutory Holiday</p>
-                                    </div>
-                                    <button
-                                        class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">edit</button>
-                                </div>
-                                <div
-                                    class="flex items-center gap-4 p-4 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors cursor-default group">
-                                    <div
-                                        class="w-12 h-12 bg-primary-container/10 rounded-lg flex flex-col items-center justify-center text-primary font-bold">
-                                        <span class="text-[10px] uppercase">Apr</span>
-                                        <span class="text-lg">14</span>
-                                    </div>
-                                    <div class="flex-1">
-                                        <h4 class="font-label-md text-on-surface">Good Friday</h4>
-                                        <p class="text-label-sm text-on-surface-variant">Religious Holiday</p>
-                                    </div>
-                                    <button
-                                        class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">edit</button>
-                                </div>
-                                <div
-                                    class="flex items-center gap-4 p-4 bg-surface-container-low border border-dashed border-outline-variant rounded-lg justify-center text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors">
-                                    <span class="material-symbols-outlined mr-2">event_note</span>
-                                    <span class="text-label-md">View 8 more holidays</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <!-- Leave Type Management -->
-                    <section
-                        class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-                        <div class="px-6 py-4 border-b border-outline-variant">
-                            <h2 class="font-headline-sm text-headline-sm text-primary">Leave Type Management</h2>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead class="bg-surface-container-low border-b border-outline-variant">
-                                    <tr>
-                                        <th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Leave
-                                            Category</th>
-                                        <th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
-                                            Accrual Rate</th>
-                                        <th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">Max
-                                            Carryover</th>
-                                        <th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
-                                            Required Docs</th>
-                                        <th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant">
-                                            Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-outline-variant">
-                                    <tr class="hover:bg-surface-container-low transition-colors">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div
-                                                    class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center material-symbols-outlined text-sm">
-                                                    beach_access</div>
-                                                <span class="font-label-md">Annual Leave</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 text-body-sm">1.67 Days/mo</td>
-                                        <td class="px-6 py-4 text-body-sm">5 Days</td>
-                                        <td class="px-6 py-4 text-body-sm">None</td>
-                                        <td class="px-6 py-4"><button
-                                                class="material-symbols-outlined text-primary">settings_applications</button>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-container-low transition-colors">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div
-                                                    class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center material-symbols-outlined text-sm">
-                                                    school</div>
-                                                <span class="font-label-md">Study Leave</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 text-body-sm">As per course</td>
-                                        <td class="px-6 py-4 text-body-sm">0 Days</td>
-                                        <td class="px-6 py-4">
-                                            <span
-                                                class="text-[10px] bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded uppercase font-bold">Mandatory</span>
-                                        </td>
-                                        <td class="px-6 py-4"><button
-                                                class="material-symbols-outlined text-primary">settings_applications</button>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-surface-container-low transition-colors">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div
-                                                    class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center material-symbols-outlined text-sm">
-                                                    medical_services</div>
-                                                <span class="font-label-md">Sick Leave</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 text-body-sm">12 Days/year</td>
-                                        <td class="px-6 py-4 text-body-sm">Non-cumulative</td>
-                                        <td class="px-6 py-4 text-body-sm">Medical Cert (&gt;2d)</td>
-                                        <td class="px-6 py-4"><button
-                                                class="material-symbols-outlined text-primary">settings_applications</button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-                </div>
-                <!-- Side Panel (4 Columns) -->
-                <div class="lg:col-span-4 space-y-gutter">
-                    <!-- Leave Balance Configuration -->
-                    <section class="bg-white border border-outline-variant rounded-xl shadow-sm p-6">
-                        <div class="flex items-center gap-2 mb-6">
-                            <span class="material-symbols-outlined text-primary">tune</span>
-                            <h2 class="font-headline-sm text-headline-sm text-primary">Entitlement Tool</h2>
-                        </div>
-                        <div class="space-y-6">
-                            <!-- Senior Staff -->
-                            <div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant">
-                                <div class="flex justify-between items-center mb-4">
-                                    <h4 class="font-label-md text-primary">Senior Academic Staff</h4>
-                                    <span
-                                        class="bg-primary text-on-primary px-2 py-0.5 rounded text-[10px] font-bold">Grade
-                                        12+</span>
-                                </div>
-                                <div class="space-y-3">
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-body-sm">Base Annual Balance</span>
-                                        <div class="flex items-center gap-2">
-                                            <input class="w-16 h-8 text-center border-outline rounded text-label-md"
-                                                type="number" value="30">
-                                            <span class="text-label-sm text-on-surface-variant">Days</span>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-between pt-2 border-t border-outline-variant/50">
-                                        <span class="text-body-sm">Exclude Weekends</span>
-                                        <label class="relative inline-flex items-center cursor-pointer">
-                                            <input checked="" class="sr-only peer" type="checkbox">
-                                            <div
-                                                class="w-10 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary">
-                                            </div>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Junior Staff -->
-                            <div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant">
-                                <div class="flex justify-between items-center mb-4">
-                                    <h4 class="font-label-md text-primary">Junior Support Staff</h4>
-                                    <span
-                                        class="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-bold">Grade
-                                        1-11</span>
-                                </div>
-                                <div class="space-y-3">
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-body-sm">Base Annual Balance</span>
-                                        <div class="flex items-center gap-2">
-                                            <input class="w-16 h-8 text-center border-outline rounded text-label-md"
-                                                type="number" value="20">
-                                            <span class="text-label-sm text-on-surface-variant">Days</span>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-between pt-2 border-t border-outline-variant/50">
-                                        <span class="text-body-sm">Include Weekends</span>
-                                        <label class="relative inline-flex items-center cursor-pointer">
-                                            <input class="sr-only peer" type="checkbox">
-                                            <div
-                                                class="w-10 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary">
-                                            </div>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <button
-                                class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-label-md hover:opacity-90 transition-opacity">
-                                Save Global Rules
-                            </button>
-                        </div>
-                    </section>
-                    <!-- Quick Insights (Mini-Bento) -->
-                    <div class="bg-primary/5 border border-primary/20 rounded-xl p-6 overflow-hidden relative">
-                        <h4 class="font-label-md text-primary mb-4 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
-                            Smart Insight
-                        </h4>
-                        <p class="text-body-sm text-on-surface relative z-10">
-                            <strong>Peak Period Alert:</strong> Leave applications typically increase by
-                            <strong>40%</strong> during the month of July. System suggests implementing a "First-come,
-                            First-served" policy or department quotas for Q3.
-                        </p>
-                        <div class="absolute -right-6 -bottom-6 opacity-5">
-                            <span class="material-symbols-outlined text-[120px]">lightbulb</span>
-                        </div>
-                    </div>
-                    <!-- History / Logs -->
-                    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
-                        <h4 class="font-label-md text-on-surface mb-4">Recent Rule Changes</h4>
-                        <div class="space-y-4">
-                            <div class="flex gap-3">
-                                <div class="w-1 h-10 bg-primary rounded-full"></div>
-                                <div>
-                                    <p class="text-label-sm font-bold">Study Leave Accrual Updated</p>
-                                    <p class="text-[11px] text-on-surface-variant">Changed by Admin • 2h ago</p>
-                                </div>
-                            </div>
-                            <div class="flex gap-3">
-                                <div class="w-1 h-10 bg-outline-variant rounded-full"></div>
-                                <div>
-                                    <p class="text-label-sm font-bold">New Holiday Added: Foundation Day</p>
-                                    <p class="text-[11px] text-on-surface-variant">System • 1d ago</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
+
+        @if (session('success'))
+            <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-body-sm">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-body-sm">
+                <ul class="list-disc list-inside space-y-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        {{-- Holidays --}}
+        <section class="mb-10 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-outline-variant">
+                <h3 class="font-headline-sm text-headline-sm text-primary">Holiday Calendar — {{ $year }}</h3>
+                <p class="text-body-sm text-on-surface-variant">
+                    A holiday marked <strong>deducted</strong> is not charged against anyone's leave, and nobody
+                    resumes work on it. Adding or changing one re-counts leave already applied for in that year,
+                    approved included, and credits the days back.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-on-surface-variant">
+                            <th class="px-6 py-4 font-label-md text-label-md">Date</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Holiday</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Category</th>
+                            <th class="px-6 py-4 font-label-md text-label-md">Deducted from leave</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        @forelse ($holidays as $holiday)
+                            <tr>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">
+                                    {{ $holiday->date->format('D, d M Y') }}
+                                </td>
+                                <td class="px-6 py-4 font-body-sm font-semibold text-primary">
+                                    {{ $holiday->name }}
+                                    @if ($holiday->note)
+                                        <span class="block text-label-sm font-normal text-on-surface-variant">{{ $holiday->note }}</span>
+                                    @endif
+                                </td>
+                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $holiday->categoryLabel() }}</td>
+                                <td class="px-6 py-4 font-body-sm">
+                                    <span
+                                        class="inline-block px-2 py-1 rounded text-label-sm {{ $holiday->deduct_from_leave ? 'bg-green-50 text-green-800' : 'bg-surface-container text-on-surface-variant' }}">
+                                        {{ $holiday->deduct_from_leave ? 'Deducted' : 'Still charged' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <button type="button" class="p-2 rounded-lg hover:bg-surface-container text-primary"
+                                            onclick="editHoliday({{ $holiday->id }}, {{ json_encode($holiday->name) }}, {{ json_encode($holiday->date->toDateString()) }}, {{ json_encode($holiday->category) }}, {{ $holiday->deduct_from_leave ? 'true' : 'false' }}, {{ json_encode($holiday->note) }})">
+                                            <span class="material-symbols-outlined">edit</span>
+                                        </button>
+                                        <form method="POST" action="{{ route('leave.holidays.destroy', $holiday) }}"
+                                            onsubmit="return confirm('Remove this holiday? Leave already applied for will be re-counted.')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="p-2 rounded-lg hover:bg-surface-container text-secondary">
+                                                <span class="material-symbols-outlined">delete</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="px-6 py-10 text-center text-body-sm text-on-surface-variant">
+                                    No holidays set for {{ $year }}.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <form id="holidayForm" method="POST" action="{{ route('leave.holidays.store') }}"
+                class="p-6 border-t border-outline-variant">
+                @csrf
+                <input type="hidden" id="holiday_method" name="_method" value="POST" />
+                <h4 id="holidayFormTitle" class="font-label-md text-label-md text-on-surface-variant mb-4">Add a holiday</h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-label-sm text-on-surface-variant">Name</label>
+                        <input id="holiday_name" name="name" type="text" required placeholder="e.g. Christmas Day"
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-label-sm text-on-surface-variant">Date</label>
+                        <input id="holiday_date" name="date" type="date" required
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-label-sm text-on-surface-variant">Category</label>
+                        <select id="holiday_category" name="category"
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container">
+                            @foreach ($categories as $category)
+                                <option value="{{ $category }}">{{ ucfirst($category) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-label-sm text-on-surface-variant">Note (optional)</label>
+                        <input id="holiday_note" name="note" type="text" maxlength="255"
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container" />
+                    </div>
+                </div>
+
+                <label class="mt-4 flex items-center gap-3 cursor-pointer">
+                    <input id="holiday_deduct" type="checkbox" name="deduct_from_leave" value="1" checked
+                        class="w-5 h-5 rounded border-outline-variant" />
+                    <span class="text-body-sm text-on-surface-variant">
+                        Deduct this holiday from every staff member's leave days
+                    </span>
+                </label>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" id="holidayCancel" class="hidden px-6 py-3 rounded-xl border border-outline-variant hover:bg-surface-container"
+                        onclick="resetHolidayForm()">Cancel</button>
+                    <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary hover:opacity-90">
+                        Save Holiday
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        {{-- Entitlements --}}
+        <section class="mb-10 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-outline-variant">
+                <h3 class="font-headline-sm text-headline-sm text-primary">Entitlements by Staff Group</h3>
+                <p class="text-body-sm text-on-surface-variant">
+                    Days per year for each leave type. These apply to balances from now on — leave already
+                    approved keeps the days it was granted.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ route('leave.entitlements.update') }}">
+                @csrf
+                @method('PUT')
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-low text-on-surface-variant">
+                                <th class="px-6 py-4 font-label-md text-label-md">Leave Type</th>
+                                @foreach ($staffGroups as $group)
+                                    <th class="px-6 py-4 font-label-md text-label-md text-center">
+                                        {{ \App\Models\LeaveGroupRule::groupLabel($group) }}
+                                        <span class="block text-label-sm font-normal">({{ $group }})</span>
+                                    </th>
+                                @endforeach
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant">
+                            @foreach ($leaveTypes as $type)
+                                <tr>
+                                    <td class="px-6 py-4 font-body-sm font-semibold text-primary">
+                                        {{ $type->name }}
+                                        @unless ($type->active)
+                                            <span class="block text-label-sm font-normal text-on-surface-variant">inactive</span>
+                                        @endunless
+                                    </td>
+                                    @foreach ($staffGroups as $group)
+                                        <td class="px-6 py-4 text-center">
+                                            <input type="number" min="0" max="365"
+                                                name="entitlements[{{ $type->id }}][{{ $group }}]"
+                                                value="{{ $type->entitlementFor($group) }}"
+                                                class="w-20 h-10 px-2 text-center rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container" />
+                                        </td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-6 border-t border-outline-variant flex justify-end">
+                    <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary hover:opacity-90">
+                        Save Entitlements
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        {{-- Counting rules --}}
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-outline-variant">
+                <h3 class="font-headline-sm text-headline-sm text-primary">How Days Are Counted</h3>
+                <p class="text-body-sm text-on-surface-variant">
+                    Whether weekends come out of a group's leave. Public holidays are never charged to any group,
+                    and nobody resumes work on a weekend or a holiday.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ route('leave.grouprules.update') }}" class="p-6">
+                @csrf
+                @method('PUT')
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    @foreach ($groupRules as $rule)
+                        <div class="p-4 rounded-xl border border-outline-variant">
+                            <h4 class="font-label-md text-primary mb-3">
+                                {{ \App\Models\LeaveGroupRule::groupLabel($rule->staff_group) }}
+                            </h4>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="rules[{{ $rule->staff_group }}][counts_weekends]" value="1"
+                                    @checked($rule->counts_weekends) class="w-5 h-5 rounded border-outline-variant" />
+                                <span class="text-body-sm text-on-surface-variant">Charge weekends against leave</span>
+                            </label>
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary hover:opacity-90">
+                        Save Counting Rules
+                    </button>
+                </div>
+            </form>
+        </section>
     </main>
+
+    <script>
+        const HOLIDAY_STORE_URL = '{{ route('leave.holidays.store') }}';
+        const HOLIDAY_BASE_URL = '{{ url('/hrleaveconfig/holidays') }}';
+
+        function editHoliday(id, name, date, category, deduct, note) {
+            document.getElementById('holidayFormTitle').textContent = 'Edit holiday';
+            document.getElementById('holiday_name').value = name;
+            document.getElementById('holiday_date').value = date;
+            document.getElementById('holiday_category').value = category;
+            document.getElementById('holiday_deduct').checked = deduct;
+            document.getElementById('holiday_note').value = note ?? '';
+
+            const form = document.getElementById('holidayForm');
+            form.action = HOLIDAY_BASE_URL + '/' + id;
+            document.getElementById('holiday_method').value = 'PUT';
+            document.getElementById('holidayCancel').classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetHolidayForm() {
+            document.getElementById('holidayFormTitle').textContent = 'Add a holiday';
+            document.getElementById('holidayForm').reset();
+            document.getElementById('holidayForm').action = HOLIDAY_STORE_URL;
+            document.getElementById('holiday_method').value = 'POST';
+            document.getElementById('holidayCancel').classList.add('hidden');
+        }
+    </script>
 @endsection

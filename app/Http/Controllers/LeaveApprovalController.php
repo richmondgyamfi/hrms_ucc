@@ -5,85 +5,71 @@ namespace App\Http\Controllers;
 use App\Models\LeaveApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
+/**
+ * Leave approval queues.
+ *
+ * A queue holds the applications whose current step names this user (or names a principal who
+ * has made them a sub-approver), rather than every application at a given stage university-wide.
+ */
 class LeaveApprovalController extends Controller
 {
-    public function hodIndex(Request $request): View
+    public function queue(Request $request): View
     {
-        $this->ensureRole($request, 'hod');
+        $user = $request->user();
 
-        $applications = LeaveApplication::with(['staff', 'leaveType'])
-            ->where('status', LeaveApplication::STATUS_PENDING_HOD)
+        $applications = LeaveApplication::with(['staff.departmentNode', 'leaveType', 'approvalSteps.approver'])
+            ->awaiting($user)
             ->latest()
             ->paginate(20);
 
-        return view('leave.hodleaveapproval', compact('applications'));
+        return view('leave.approvalqueue', compact('applications'));
     }
 
-    public function hodAction(Request $request, LeaveApplication $application): RedirectResponse
+    public function action(Request $request, LeaveApplication $application): RedirectResponse
     {
-        $this->ensureRole($request, 'hod');
-
-        abort_unless($application->isPendingHod(), 422, 'This application is not awaiting HOD approval.');
-
+        $user = $request->user();
         $data = $this->validateDecision($request);
 
-        if ($data['decision'] === 'approve') {
-            $application->approveByHod($request->user());
-            $message = 'Application approved and forwarded to HR.';
-        } else {
-            $application->rejectByHod($request->user(), $data['rejection_reason']);
-            $message = 'Application rejected.';
-        }
+        /**
+         * An approver and their sub-approver share a queue, so two people can genuinely click
+         * at the same moment. Lock the row and re-check inside the transaction, otherwise both
+         * decisions pass the check and the chain advances twice on one approval.
+         */
+        $message = DB::transaction(function () use ($application, $user, $data) {
+            $application = LeaveApplication::whereKey($application->getKey())->lockForUpdate()->firstOrFail();
 
-        return redirect()->route('leave.hodapproval')->with('success', $message);
-    }
+            abort_unless($application->isActionableBy($user), 403, 'This application is not awaiting your approval.');
 
-    public function hrIndex(Request $request): View
-    {
-        $this->ensureRole($request, 'hr');
+            if ($data['decision'] === 'reject') {
+                $application->reject($user, $data['rejection_reason']);
 
-        $applications = LeaveApplication::with(['staff', 'leaveType', 'hod'])
-            ->where('status', LeaveApplication::STATUS_PENDING_HR)
-            ->latest()
-            ->paginate(20);
+                return 'Application rejected.';
+            }
 
-        return view('leave.hrleaveapproval', compact('applications'));
-    }
+            $application->approveCurrentStage($user, $data['comment'] ?? null);
 
-    public function hrAction(Request $request, LeaveApplication $application): RedirectResponse
-    {
-        $this->ensureRole($request, 'hr');
+            $next = $application->currentStep();
 
-        abort_unless($application->isPendingHr(), 422, 'This application is not awaiting HR approval.');
+            return $next === null
+                ? 'Leave approved.'
+                : 'Application approved and forwarded to '.LeaveApplication::stageLabel($next->stage).'.';
+        });
 
-        $data = $this->validateDecision($request);
-
-        if ($data['decision'] === 'approve') {
-            $application->approveByHr($request->user());
-            $message = 'Leave approved.';
-        } else {
-            $application->rejectByHr($request->user(), $data['rejection_reason']);
-            $message = 'Application rejected.';
-        }
-
-        return redirect()->route('leave.hrleaveapproval')->with('success', $message);
+        return redirect()->route('leave.queue')->with('success', $message);
     }
 
     /**
-     * @return array{decision: string, rejection_reason: string|null}
+     * @return array{decision: string, rejection_reason: string|null, comment: string|null}
      */
     private function validateDecision(Request $request): array
     {
         return $request->validate([
             'decision' => ['required', 'in:approve,reject'],
             'rejection_reason' => ['required_if:decision,reject', 'nullable', 'string', 'max:1000'],
+            'comment' => ['nullable', 'string', 'max:1000'],
         ]);
-    }
-
-    private function ensureRole(Request $request, string $role): void
-    {
-        abort_unless($request->user()?->hasRole($role), 403);
     }
 }

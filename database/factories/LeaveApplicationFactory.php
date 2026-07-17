@@ -38,8 +38,7 @@ class LeaveApplicationFactory extends Factory
     {
         return $this->state(fn () => [
             'status' => LeaveApplication::STATUS_APPROVED,
-            'hod_acted_at' => now(),
-            'hr_acted_at' => now(),
+            'decided_at' => now(),
         ]);
     }
 
@@ -47,6 +46,7 @@ class LeaveApplicationFactory extends Factory
     {
         return $this->state(fn () => [
             'status' => LeaveApplication::STATUS_REJECTED,
+            'decided_at' => now(),
             'rejection_reason' => fake()->sentence(),
         ]);
     }

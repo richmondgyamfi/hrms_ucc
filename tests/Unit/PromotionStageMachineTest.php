@@ -2,29 +2,43 @@
 
 namespace Tests\Unit;
 
+use App\Models\ApprovalStep;
+use App\Models\Department;
 use App\Models\JobPosition;
 use App\Models\PromotionApplication;
-use App\Models\Staff;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\BuildsOrgTree;
 use Tests\TestCase;
 
 class PromotionStageMachineTest extends TestCase
 {
-    use RefreshDatabase;
+    use BuildsOrgTree, RefreshDatabase;
 
-    private function application(string $status = 'pending_hod'): PromotionApplication
+    protected function setUp(): void
     {
-        $target = JobPosition::factory()->seniorMember()->create();
-
-        return PromotionApplication::factory()->create([
-            'staff_id' => Staff::factory()->create()->id,
-            'target_job_position_id' => $target->id,
-            'status' => $status,
-        ]);
+        parent::setUp();
+        $this->seed(\Database\Seeders\RoleSeeder::class);
     }
 
-    public function test_academic_stage_helpers(): void
+    /**
+     * An application from a fully-headed academic department, with its chain snapshotted as
+     * submission would leave it.
+     */
+    private function application(string $stage = 'hod'): PromotionApplication
+    {
+        $org = $this->headedAcademicTree();
+        [, $staff] = $this->staffIn($org['tree']['department']);
+
+        return PromotionApplication::factory()
+            ->routedAtStage($stage)
+            ->create([
+                'staff_id' => $staff->id,
+                'target_job_position_id' => JobPosition::factory()->seniorMember()->create()->id,
+            ]);
+    }
+
+    public function test_academic_chain_comes_from_the_org_tree(): void
     {
         $app = $this->application();
 
@@ -36,20 +50,25 @@ class PromotionStageMachineTest extends TestCase
         $this->assertSame('dean', $app->previousStage('provost'));
     }
 
-    public function test_non_academic_stage_helpers(): void
+    public function test_non_academic_chain_stops_at_the_director(): void
     {
-        $app = PromotionApplication::factory()->nonAcademic()->create([
-            'staff_id' => Staff::factory()->create()->id,
+        $tree = $this->nonAcademicTree();
+        $this->headOf($tree['department'], 'hod');
+        $this->headOf($tree['directorate'], 'director');
+        $this->headOf($tree['registry'], 'registrar');
+        [, $staff] = $this->staffIn($tree['department']);
+
+        $app = PromotionApplication::factory()->nonAcademic()->routed()->create([
+            'staff_id' => $staff->id,
             'target_job_position_id' => JobPosition::factory()->create()->id,
         ]);
 
-        $this->assertSame(['hod', 'director', 'registrar', 'hr'], $app->stageChain());
+        $this->assertSame(['hod', 'director', 'hr'], $app->stageChain());
         $this->assertSame('director', $app->nextStage('hod'));
-        $this->assertSame('registrar', $app->nextStage('director'));
-        $this->assertSame('director', $app->previousStage('registrar'));
+        $this->assertSame('director', $app->previousStage('hr'));
     }
 
-    public function test_approval_advances_through_all_four_stages(): void
+    public function test_approval_advances_through_every_stage(): void
     {
         $app = $this->application();
         $actor = User::factory()->create();
@@ -65,49 +84,88 @@ class PromotionStageMachineTest extends TestCase
 
         $app->approveCurrentStage($actor);
         $this->assertTrue($app->fresh()->isApproved());
-        $this->assertCount(4, $app->actions);
+        $this->assertCount(4, $app->fresh()->actions);
     }
 
     public function test_final_approval_assigns_target_position_to_staff(): void
     {
-        $app = $this->application('pending_hr');
-        $actor = User::factory()->create();
+        $app = $this->application('hr');
+        $app->approveCurrentStage(User::factory()->create());
 
-        $app->approveCurrentStage($actor);
-
-        $staff = $app->staff->fresh();
-        $this->assertSame($app->target_job_position_id, $staff->currentPosition->job_position_id);
+        $this->assertSame($app->target_job_position_id, $app->staff->fresh()->currentPosition->job_position_id);
     }
 
-    public function test_reject_is_terminal(): void
+    public function test_reject_is_terminal_and_closes_the_step(): void
     {
-        $app = $this->application('pending_dean');
+        $app = $this->application('dean');
         $app->reject(User::factory()->create(), 'Insufficient publications');
 
         $this->assertTrue($app->fresh()->isRejected());
         $this->assertSame('Insufficient publications', $app->actions()->where('action', 'reject')->first()->comment);
+        $this->assertSame(
+            ApprovalStep::STATUS_REJECTED,
+            $app->approvalSteps()->where('stage', 'dean')->first()->status,
+        );
     }
 
-    public function test_return_to_applicant_then_resubmit_resumes_at_returning_stage(): void
+    public function test_return_to_applicant_takes_it_out_of_the_approvers_queue(): void
     {
-        $app = $this->application('pending_provost');
-        $approver = User::factory()->create();
-        $applicant = User::factory()->create();
+        $app = $this->application('provost');
+        $provost = $app->currentStep()->approver;
 
-        $app->returnToApplicant($approver, 'Please attach evaluation scores');
+        $app->returnToApplicant(User::factory()->create(), 'Please attach evaluation scores');
+
         $this->assertTrue($app->fresh()->isReturned());
         $this->assertSame('provost', $app->fresh()->stage_before_return);
-
-        $app->resubmit($applicant);
-        $this->assertSame('pending_provost', $app->fresh()->status);
-        $this->assertNull($app->fresh()->stage_before_return);
+        $this->assertNull($app->fresh()->currentStep(), 'A returned application must sit in nobody‘s queue.');
+        $this->assertFalse($app->fresh()->isActionableBy($provost));
     }
 
-    public function test_return_to_previous_stage_moves_one_step_back(): void
+    public function test_resubmit_resumes_at_the_returning_stage(): void
     {
-        $app = $this->application('pending_provost');
+        $app = $this->application('provost');
+        $provost = $app->currentStep()->approver;
+
+        $app->returnToApplicant(User::factory()->create(), 'Please attach evaluation scores');
+        $app->fresh()->resubmit(User::factory()->create());
+
+        $fresh = $app->fresh();
+        $this->assertSame('pending_provost', $fresh->status);
+        $this->assertNull($fresh->stage_before_return);
+        $this->assertSame('provost', $fresh->currentStep()->stage);
+        $this->assertTrue($fresh->isActionableBy($provost), 'The Provost gets it back, not the HOD.');
+    }
+
+    public function test_return_to_previous_stage_hands_it_back_to_the_earlier_approver(): void
+    {
+        $app = $this->application('provost');
+        $deanStep = $app->approvalSteps()->where('stage', 'dean')->first();
+
         $app->returnToPreviousStage(User::factory()->create(), 'Dean to re-check');
 
-        $this->assertSame('pending_dean', $app->fresh()->status);
+        $fresh = $app->fresh();
+        $this->assertSame('pending_dean', $fresh->status);
+        $this->assertSame('dean', $fresh->currentStep()->stage);
+        $this->assertTrue($fresh->isActionableBy($deanStep->approver));
+        $this->assertNull(
+            $fresh->approvalSteps()->where('stage', 'dean')->first()->acted_at,
+            'The Dean has to decide again, so their earlier decision is cleared.',
+        );
+    }
+
+    public function test_a_hods_own_promotion_is_routed_to_a_peer_hod(): void
+    {
+        $org = $this->headedAcademicTree();
+        $peerDepartment = Department::factory()->department()->under($org['tree']['faculty'])->create();
+        $peerHod = $this->headOf($peerDepartment, 'hod');
+
+        $hodStaff = $org['tree']['department']->fresh()->head;
+
+        $app = PromotionApplication::factory()->routed()->create([
+            'staff_id' => $hodStaff->id,
+            'target_job_position_id' => JobPosition::factory()->seniorMember()->create()->id,
+        ]);
+
+        $this->assertSame($peerHod->id, $app->currentStep()->approver_user_id);
     }
 }

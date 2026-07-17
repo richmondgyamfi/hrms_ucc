@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnroutableApplicationException;
+use App\Models\ApprovalStep;
 use App\Models\ContractRenewal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class StaffContractController extends Controller
@@ -13,14 +16,6 @@ class StaffContractController extends Controller
      * Contracts may be renewed once they are within this many months of expiry.
      */
     private const EXPIRY_WINDOW_MONTHS = 6;
-
-    /**
-     * @return array<int, string>
-     */
-    private function openStatuses(): array
-    {
-        return ['pending_hod', 'pending_dean', 'pending_director', 'pending_provost', 'pending_registrar', 'pending_hr', ContractRenewal::STATUS_RETURNED];
-    }
 
     private function staffOrFail(Request $request)
     {
@@ -56,15 +51,28 @@ class StaffContractController extends Controller
             'justification' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        $staff->contractRenewals()->create([
-            'contract_id' => $staff->currentContract->id,
-            'academic' => $staff->isAcademic(),
-            'requested_term_years' => $validated['requested_term_years'],
-            'justification' => $validated['justification'] ?? null,
-            'status' => ContractRenewal::statusForStage('hod'),
-        ]);
+        try {
+            $renewal = DB::transaction(function () use ($staff, $validated) {
+                $renewal = $staff->contractRenewals()->create([
+                    'contract_id' => $staff->currentContract->id,
+                    'academic' => $staff->isAcademic(),
+                    'requested_term_years' => $validated['requested_term_years'],
+                    'justification' => $validated['justification'] ?? null,
+                    'status' => ContractRenewal::statusForStage('hod'),
+                ]);
 
-        return redirect()->route('staff.contractrenewal')->with('success', 'Renewal application submitted. Awaiting HOD endorsement.');
+                $renewal->buildApprovalChain($staff);
+
+                return $renewal;
+            });
+        } catch (UnroutableApplicationException $e) {
+            return back()->withInput()->withErrors(['requested_term_years' => $e->userMessage()]);
+        }
+
+        $stage = ApprovalStep::stageLabel($renewal->currentStep()?->stage ?? '');
+
+        return redirect()->route('staff.contractrenewal')
+            ->with('success', "Renewal application submitted. Awaiting {$stage} endorsement.");
     }
 
     public function resubmit(Request $request, ContractRenewal $renewal): RedirectResponse
@@ -106,8 +114,12 @@ class StaffContractController extends Controller
             return 'You can only apply within '.self::EXPIRY_WINDOW_MONTHS.' months of your contract expiry ('.$contract->end_date->format('Y-m-d').').';
         }
 
-        if ($staff->contractRenewals()->whereIn('status', $this->openStatuses())->exists()) {
+        if ($staff->contractRenewals()->open()->exists()) {
             return 'You already have a renewal application in progress.';
+        }
+
+        if ($staff->department_id === null) {
+            return 'Your staff profile is not attached to a department, so a renewal cannot be routed for approval. Please contact HR.';
         }
 
         return null;

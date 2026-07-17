@@ -35,6 +35,8 @@ class AddStaffTest extends TestCase
     {
         Mail::fake();
 
+        $unit = \App\Models\Department::factory()->department()->create(['name' => 'HR']);
+
         $response = $this->post('/staffmanagement', [
             'staff_no' => 'STAFF001',
             'username' => 'janedoe',
@@ -43,7 +45,7 @@ class AddStaffTest extends TestCase
             'lname' => 'Doe',
             'email' => 'jane@example.com',
             'phone' => '+254700000000',
-            'department' => 'HR',
+            'department_id' => $unit->id,
             'position' => 'Officer',
             'employment_type' => 'Permanent',
             'hire_date' => '2025-01-15',
@@ -69,6 +71,7 @@ class AddStaffTest extends TestCase
             'staff_no' => 'STAFF001',
             'fname' => 'Jane',
             'lname' => 'Doe',
+            'department_id' => $unit->id,
             'department' => 'HR',
             'position' => 'Officer',
             'employment_type' => 'Permanent',
@@ -150,11 +153,13 @@ class AddStaffTest extends TestCase
             'status' => 'Active',
         ]);
 
+        $finance = \App\Models\Department::factory()->department()->create(['name' => 'Finance']);
+
         $response = $this->put("/staffmanagement/{$staff->id}", [
             'fname' => 'New',
             'lname' => 'Name',
             'email' => 'new@example.com',
-            'department' => 'Finance',
+            'department_id' => $finance->id,
             'status' => 'Retired',
         ]);
 
@@ -162,6 +167,7 @@ class AddStaffTest extends TestCase
 
         $this->assertDatabaseHas('staff', [
             'id' => $staff->id,
+            'department_id' => $finance->id,
             'department' => 'Finance',
             'status' => 'Retired',
         ]);

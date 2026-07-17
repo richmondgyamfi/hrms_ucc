@@ -19,7 +19,17 @@ class PromotionAssessorController extends Controller
     {
         $user = $request->user();
 
-        abort_unless($user?->hasRole('provost') || $user?->hasRole('hr'), 403);
+        /**
+         * Assessors are assigned by whoever the application is currently with, provided that
+         * stage is senior enough — a role check alone would let any Provost in the university
+         * assign assessors to an application that is nothing to do with them.
+         */
+        abort_unless($user !== null && $application->isActionableBy($user), 403);
+        abort_unless(
+            in_array($application->currentStep()?->stage, ['provost', 'registrar', 'hr'], true),
+            403,
+            'Assessors are assigned from the Provost stage onwards.',
+        );
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],

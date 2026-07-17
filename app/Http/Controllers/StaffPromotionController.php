@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\UnroutableApplicationException;
+use App\Models\ApprovalStep;
 use App\Models\JobPosition;
 use App\Models\PromotionApplication;
 use App\Services\PromotionEligibilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class StaffPromotionController extends Controller
@@ -47,7 +50,7 @@ class StaffPromotionController extends Controller
             return back()->withInput()->withErrors(['target_job_position_id' => 'The target rank must differ from your current rank.']);
         }
 
-        if ($staff->promotionApplications()->whereIn('status', $this->openStatuses())->exists()) {
+        if ($staff->promotionApplications()->open()->exists()) {
             return back()->withInput()->withErrors(['target_job_position_id' => 'You already have a promotion application in progress.']);
         }
 
@@ -63,17 +66,30 @@ class StaffPromotionController extends Controller
             $documentPath = $request->file('document')->store('promotion_documents', 'public');
         }
 
-        $staff->promotionApplications()->create([
-            'academic' => $staff->isAcademic(),
-            'current_job_position_id' => $current?->id,
-            'target_job_position_id' => $target->id,
-            'justification' => $validated['justification'] ?? null,
-            'document_path' => $documentPath,
-            'years_in_rank' => $evaluation['years_in_rank'] ?? 0,
-            'status' => PromotionApplication::statusForStage('hod'),
-        ]);
+        try {
+            $application = DB::transaction(function () use ($staff, $current, $target, $validated, $documentPath, $evaluation) {
+                $application = $staff->promotionApplications()->create([
+                    'academic' => $staff->isAcademic(),
+                    'current_job_position_id' => $current?->id,
+                    'target_job_position_id' => $target->id,
+                    'justification' => $validated['justification'] ?? null,
+                    'document_path' => $documentPath,
+                    'years_in_rank' => $evaluation['years_in_rank'] ?? 0,
+                    'status' => PromotionApplication::statusForStage('hod'),
+                ]);
 
-        return redirect()->route('staff.promotiontracking')->with('success', 'Promotion application submitted. Awaiting HOD approval.');
+                $application->buildApprovalChain($staff);
+
+                return $application;
+            });
+        } catch (UnroutableApplicationException $e) {
+            return back()->withInput()->withErrors(['target_job_position_id' => $e->userMessage()]);
+        }
+
+        $stage = ApprovalStep::stageLabel($application->currentStep()?->stage ?? '');
+
+        return redirect()->route('staff.promotiontracking')
+            ->with('success', "Promotion application submitted. Awaiting {$stage} approval.");
     }
 
     public function resubmit(Request $request, PromotionApplication $application): RedirectResponse
@@ -114,21 +130,5 @@ class StaffPromotionController extends Controller
             ->get();
 
         return view('staff.promotiontracking', compact('staff', 'applications'));
-    }
-
-    /**
-     * Statuses that represent an application still moving through the workflow.
-     *
-     * @return array<int, string>
-     */
-    private function openStatuses(): array
-    {
-        return [
-            'pending_hod',
-            'pending_dean',
-            'pending_provost',
-            'pending_hr',
-            PromotionApplication::STATUS_RETURNED,
-        ];
     }
 }

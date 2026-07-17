@@ -111,71 +111,88 @@ Route::middleware('auth')->group(function () {
     Route::post('/clearance/item/{item}/flag', [\App\Http\Controllers\ClearanceUnitController::class, 'flag'])->name('clearance.item.flag');
 });
 Route::middleware('auth')->group(function () {
-    Route::get('/contract/queue/{stage}', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])
-        ->whereIn('stage', \App\Models\ContractRenewal::ALL_STAGES)
-        ->name('contract.queue');
+    /**
+     * One personal queue per approver: the stage a user acts at is decided by the applicant's
+     * place in the org tree, so it is no longer a property of the URL. The per-stage paths are
+     * kept as aliases so existing links and the sidenav keep resolving.
+     */
+    Route::get('/contractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.queue');
     Route::post('/contract/{renewal}/action', [\App\Http\Controllers\ContractApprovalController::class, 'action'])
         ->name('contract.action');
 
-    // Fixed-path stage queues for navigation links.
-    Route::get('/hodcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->defaults('stage', 'hod')->name('contract.hodapproval');
-    Route::get('/deancontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->defaults('stage', 'dean')->name('contract.deanapproval');
-    Route::get('/directorcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->defaults('stage', 'director')->name('contract.directorapproval');
-    Route::get('/provostcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->defaults('stage', 'provost')->name('contract.provostapproval');
-    Route::get('/registrarcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->defaults('stage', 'registrar')->name('contract.registrarapproval');
-    Route::get('/hrcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->defaults('stage', 'hr')->name('contract.contractapproval');
+    Route::get('/hodcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.hodapproval');
+    Route::get('/deancontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.deanapproval');
+    Route::get('/directorcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.directorapproval');
+    Route::get('/provostcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.provostapproval');
+    Route::get('/registrarcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.registrarapproval');
+    Route::get('/hrcontractapproval', [\App\Http\Controllers\ContractApprovalController::class, 'queue'])->name('contract.contractapproval');
 });
 Route::view('/contractmanagement', 'contract/contractmanagement')->name('contract.contractmanagement');
 Route::middleware('auth')->group(function () {
-    Route::get('/hodleaveapproval', [\App\Http\Controllers\LeaveApprovalController::class, 'hodIndex'])->name('leave.hodapproval');
-    Route::post('/leave/{application}/hod', [\App\Http\Controllers\LeaveApprovalController::class, 'hodAction'])->name('leave.hod.action');
+    /**
+     * One personal queue per approver: the stage a user acts at is decided by the applicant's
+     * place in the org tree, so it is no longer a property of the URL. The per-stage paths are
+     * kept as aliases so existing links and the sidenav keep resolving.
+     */
+    Route::get('/leaveapproval', [\App\Http\Controllers\LeaveApprovalController::class, 'queue'])->name('leave.queue');
+    Route::post('/leave/{application}/action', [\App\Http\Controllers\LeaveApprovalController::class, 'action'])->name('leave.action');
 
-    Route::get('/hrleaveapproval', [\App\Http\Controllers\LeaveApprovalController::class, 'hrIndex'])->name('leave.hrleaveapproval');
-    Route::post('/leave/{application}/hr', [\App\Http\Controllers\LeaveApprovalController::class, 'hrAction'])->name('leave.hr.action');
+    Route::get('/hodleaveapproval', [\App\Http\Controllers\LeaveApprovalController::class, 'queue'])->name('leave.hodapproval');
+    Route::get('/hrleaveapproval', [\App\Http\Controllers\LeaveApprovalController::class, 'queue'])->name('leave.hrleaveapproval');
 });
 Route::view('/managementleaveapproval', 'leave/leaveapproval')->name('leave.leaveapproval');
-Route::view('/hrleaveconfig', 'leave/leaveconfig')->name('leave.leaveconfig');
+
+Route::middleware('auth')->group(function () {
+    // HR leave configuration: holiday calendar, per-group entitlements, counting rules.
+    Route::get('/hrleaveconfig', [\App\Http\Controllers\LeaveConfigController::class, 'index'])->name('leave.leaveconfig');
+    Route::post('/hrleaveconfig/holidays', [\App\Http\Controllers\LeaveConfigController::class, 'storeHoliday'])->name('leave.holidays.store');
+    Route::put('/hrleaveconfig/holidays/{holiday}', [\App\Http\Controllers\LeaveConfigController::class, 'updateHoliday'])->name('leave.holidays.update');
+    Route::delete('/hrleaveconfig/holidays/{holiday}', [\App\Http\Controllers\LeaveConfigController::class, 'destroyHoliday'])->name('leave.holidays.destroy');
+    Route::put('/hrleaveconfig/entitlements', [\App\Http\Controllers\LeaveConfigController::class, 'updateEntitlements'])->name('leave.entitlements.update');
+    Route::put('/hrleaveconfig/grouprules', [\App\Http\Controllers\LeaveConfigController::class, 'updateGroupRules'])->name('leave.grouprules.update');
+
+    // Balance adjustments: HR carry-overs, and HOD notices for excess days.
+    Route::get('/leaveadjustments', [\App\Http\Controllers\LeaveAdjustmentController::class, 'index'])->name('leave.adjustments');
+    Route::post('/leaveadjustments/carryover', [\App\Http\Controllers\LeaveAdjustmentController::class, 'storeCarryOver'])->name('leave.adjustments.carryover');
+    Route::post('/leaveadjustments/excess', [\App\Http\Controllers\LeaveAdjustmentController::class, 'storeExcessNotice'])->name('leave.adjustments.excess');
+    Route::post('/leaveadjustments/{adjustment}/decide', [\App\Http\Controllers\LeaveAdjustmentController::class, 'decide'])->name('leave.adjustments.decide');
+});
 Route::view('/claimsform', 'parttimeclaim/claimsform')->name('parttimeclaim.claimsform');
 Route::middleware('auth')->group(function () {
-    Route::get('/claim/queue/{stage}', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])
-        ->whereIn('stage', \App\Models\PartTimeClaim::STAGES)
-        ->name('claim.queue');
+    /**
+     * One personal queue per approver: the stage a user acts at is decided by the claimant's
+     * place in the org tree, so it is no longer a property of the URL. The per-stage paths are
+     * kept as aliases so existing links and the sidenav keep resolving.
+     */
+    Route::get('/claimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('claim.queue');
     Route::post('/claim/{claim}/action', [\App\Http\Controllers\ClaimApprovalController::class, 'action'])
         ->name('claim.action');
 
-    // Fixed-path stage queues (navigation links).
-    Route::get('/hodclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])
-        ->defaults('stage', 'hod')->name('parttimeclaim.hodclaimapproval');
-    Route::get('/deanclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])
-        ->defaults('stage', 'dean')->name('parttimeclaim.deanclaimapproval');
-    Route::get('/provostclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])
-        ->defaults('stage', 'provost')->name('parttimeclaim.provostclaimapproval');
-    Route::get('/financeclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])
-        ->defaults('stage', 'finance')->name('parttimeclaim.financeclaimapproval');
+    Route::get('/hodclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('parttimeclaim.hodclaimapproval');
+    Route::get('/deanclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('parttimeclaim.deanclaimapproval');
+    Route::get('/provostclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('parttimeclaim.provostclaimapproval');
+    Route::get('/financeclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('parttimeclaim.financeclaimapproval');
 });
 Route::view('/staffprofile', 'profile/staffprofile')->name('profile.staffprofile');
 Route::middleware('auth')->group(function () {
-    Route::get('/promotion/queue/{stage}', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->whereIn('stage', \App\Models\PromotionApplication::ALL_STAGES)
+    /**
+     * One personal queue per approver: the stage a user acts at is decided by the applicant's
+     * place in the org tree, so it is no longer a property of the URL. The per-stage paths are
+     * kept as aliases so existing links and the sidenav keep resolving.
+     */
+    Route::get('/promotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
         ->name('promotion.queue');
     Route::post('/promotion/{application}/action', [\App\Http\Controllers\PromotionApprovalController::class, 'action'])
         ->name('promotion.action');
     Route::post('/promotion/{application}/assessors', [\App\Http\Controllers\PromotionAssessorController::class, 'store'])
         ->name('promotion.assessors.store');
 
-    // Per-stage queue entry points (fixed paths for navigation links).
-    Route::get('/hodpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->defaults('stage', 'hod')->name('promotion.hodapproval');
-    Route::get('/deanpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->defaults('stage', 'dean')->name('promotion.deanapproval');
-    Route::get('/directorpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->defaults('stage', 'director')->name('promotion.directorapproval');
-    Route::get('/provostpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->defaults('stage', 'provost')->name('promotion.provostapproval');
-    Route::get('/registrarpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->defaults('stage', 'registrar')->name('promotion.registrarapproval');
-    Route::get('/hrpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])
-        ->defaults('stage', 'hr')->name('promotion.hrpromotionapproval');
+    Route::get('/hodpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])->name('promotion.hodapproval');
+    Route::get('/deanpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])->name('promotion.deanapproval');
+    Route::get('/directorpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])->name('promotion.directorapproval');
+    Route::get('/provostpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])->name('promotion.provostapproval');
+    Route::get('/registrarpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])->name('promotion.registrarapproval');
+    Route::get('/hrpromotionapproval', [\App\Http\Controllers\PromotionApprovalController::class, 'queue'])->name('promotion.hrpromotionapproval');
 });
 Route::view('/promotionmanagement', 'promotion/promotionmanagement')->name('promotion.promotionmanagement');
 
@@ -200,33 +217,50 @@ Route::middleware('auth')->group(function () {
     Route::post('/servicerequest/handle/{serviceRequest}/comment', [\App\Http\Controllers\ServiceRequestHandlerController::class, 'comment'])->name('services.ticket.handle.comment');
 });
 Route::middleware('auth')->group(function () {
-    Route::get('/studyleave/{phase}/queue/{stage}', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])
+    /**
+     * The phase stays in the URL — an intention and a formal application are different things
+     * to review. The stage does not: it is decided by the applicant's place in the org tree,
+     * so each approver has one personal queue per phase. The per-stage paths are kept as
+     * aliases so existing links and the sidenav keep resolving.
+     */
+    Route::get('/studyleave/{phase}/queue', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])
         ->whereIn('phase', ['intention', 'application'])
-        ->whereIn('stage', ['hod', 'dean', 'director', 'provost', 'hr'])
         ->name('studyleave.queue');
     Route::post('/studyleave/{phase}/{record}/action', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'action'])
         ->whereIn('phase', ['intention', 'application'])
         ->name('studyleave.action');
 
-    // Fixed-path stage queues for navigation links.
-    Route::get('/hodstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->defaults('stage', 'hod')->name('studyleave.hodstudyintention');
-    Route::get('/deanstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->defaults('stage', 'dean')->name('studyleave.deanstudyintention');
-    Route::get('/directorstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->defaults('stage', 'director')->name('studyleave.directorstudyintention');
-    Route::get('/hrstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->defaults('stage', 'hr')->name('studyleave.hrstudyintention');
-    Route::get('/managementstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->defaults('stage', 'provost')->name('studyleave.studyintention');
+    // Navigation entry points.
+    Route::get('/studyintentionqueue', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->name('studyleave.intentions');
+    Route::get('/studyleavequeue', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->name('studyleave.applications');
 
-    Route::get('/hodstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->defaults('stage', 'hod')->name('studyleave.hodstudyleave');
-    Route::get('/deanstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->defaults('stage', 'dean')->name('studyleave.deanstudyleave');
-    Route::get('/directorstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->defaults('stage', 'director')->name('studyleave.directorstudyleave');
-    Route::get('/hrstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->defaults('stage', 'hr')->name('studyleave.hrstudyleave');
-    Route::get('/managementstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->defaults('stage', 'provost')->name('studyleave.studyleave');
+    // Legacy per-stage paths, kept resolving.
+    Route::get('/hodstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->name('studyleave.hodstudyintention');
+    Route::get('/deanstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->name('studyleave.deanstudyintention');
+    Route::get('/directorstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->name('studyleave.directorstudyintention');
+    Route::get('/hrstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->name('studyleave.hrstudyintention');
+    Route::get('/managementstudyintention', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'intention')->name('studyleave.studyintention');
+
+    Route::get('/hodstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->name('studyleave.hodstudyleave');
+    Route::get('/deanstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->name('studyleave.deanstudyleave');
+    Route::get('/directorstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->name('studyleave.directorstudyleave');
+    Route::get('/hrstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->name('studyleave.hrstudyleave');
+    Route::get('/managementstudyleave', [\App\Http\Controllers\StudyLeaveApprovalController::class, 'queue'])->defaults('phase', 'application')->name('studyleave.studyleave');
 });
 Route::middleware('auth')->group(function () {
     Route::get('/wardapproval', [\App\Http\Controllers\WardVerificationController::class, 'queue'])->name('wardregistration.wardapproval');
     Route::post('/wardapproval/{ward}/verify', [\App\Http\Controllers\WardVerificationController::class, 'verify'])->name('wardregistration.verify');
     Route::post('/wardapproval/{ward}/reject', [\App\Http\Controllers\WardVerificationController::class, 'reject'])->name('wardregistration.reject');
 });
-Route::view('/hrsetapprovers', 'admin/hrsetapprovers')->name('admin.hrsetapprovers');
+Route::middleware('auth')->group(function () {
+    Route::get('/hrsetapprovers', [\App\Http\Controllers\ApproverAdminController::class, 'index'])->name('admin.hrsetapprovers');
+    Route::post('/hrsetapprovers/rules', [\App\Http\Controllers\ApproverAdminController::class, 'storeRule'])->name('admin.approverrules.store');
+    Route::post('/hrsetapprovers/rules/{rule}/toggle', [\App\Http\Controllers\ApproverAdminController::class, 'toggleRule'])->name('admin.approverrules.toggle');
+    Route::delete('/hrsetapprovers/rules/{rule}', [\App\Http\Controllers\ApproverAdminController::class, 'destroyRule'])->name('admin.approverrules.destroy');
+    Route::post('/hrsetapprovers/delegates', [\App\Http\Controllers\ApproverAdminController::class, 'storeDelegate'])->name('admin.approverdelegates.store');
+    Route::post('/hrsetapprovers/delegates/{delegate}/toggle', [\App\Http\Controllers\ApproverAdminController::class, 'toggleDelegate'])->name('admin.approverdelegates.toggle');
+    Route::delete('/hrsetapprovers/delegates/{delegate}', [\App\Http\Controllers\ApproverAdminController::class, 'destroyDelegate'])->name('admin.approverdelegates.destroy');
+});
 Route::view('/hrsettings', 'admin/hrsettings')->name('admin.hrsettings');
 Route::view('/settings', 'admin/settings')->name('admin.settings');
 Route::get('/jobmanagement', [\App\Http\Controllers\JobPositionController::class, 'index'])->name('admin.jobmanagement');

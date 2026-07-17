@@ -2,25 +2,41 @@
 
 namespace Tests\Feature;
 
+use App\Models\Department;
 use App\Models\JobPosition;
 use App\Models\PromotionApplication;
 use App\Models\Staff;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Tests\Concerns\BuildsOrgTree;
 use Tests\TestCase;
 
 class PromotionApplyTest extends TestCase
 {
-    use RefreshDatabase;
+    use BuildsOrgTree, RefreshDatabase;
+
+    /** @var array{college: Department, faculty: Department, department: Department} */
+    private array $tree;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(\Database\Seeders\RoleSeeder::class);
+
+        // The chain is derived from the tree, so an applicant needs a unit with a head.
+        $org = $this->headedAcademicTree();
+        $this->tree = $org['tree'];
+    }
 
     /**
      * @return array{0: User, 1: Staff}
      */
     private function staffWithRank(int $yearsAgo, int $rankYears = 3): array
     {
-        $user = User::factory()->create(['role' => 'staff']);
-        $staff = Staff::factory()->create(['user_id' => $user->id]);
+        [$user, $staff] = $this->staffIn($this->tree['department']);
+
+        // Assigned after placement so the backdated start date is what counts towards the rank.
         $current = JobPosition::factory()->seniorMember()->create(['rank_years' => $rankYears, 'title' => 'Lecturer']);
         $staff->assignPosition($current, Carbon::now()->subYears($yearsAgo));
 

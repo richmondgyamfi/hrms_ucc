@@ -1,24 +1,12 @@
 @extends('layouts.app')
 
-@php
-    $stageLabels = [
-        'hod' => 'HOD',
-        'dean' => 'Dean',
-        'director' => 'Director',
-        'provost' => 'Provost',
-        'registrar' => 'Registrar',
-        'hr' => 'HR',
-    ];
-    $stageLabel = $stageLabels[$stage] ?? ucfirst($stage);
-@endphp
-
-@section('title', $stageLabel . ' Contract Renewal Approval')
+@section('title', 'Contract Renewal Approval')
 
 @section('content')
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
         <div class="mb-8">
-            <h1 class="font-headline-lg text-headline-lg text-primary">{{ $stageLabel }} Contract Renewal Approval</h1>
-            <p class="text-body-md text-on-surface-variant">Renewal applications awaiting {{ $stageLabel }} action.</p>
+            <h1 class="font-headline-lg text-headline-lg text-primary">Contract Renewal Approval</h1>
+            <p class="text-body-md text-on-surface-variant">Renewal applications awaiting your decision.</p>
         </div>
 
         @if (session('success'))
@@ -39,6 +27,8 @@
 
         <div class="space-y-6">
             @forelse ($renewals as $renewal)
+                {{-- Read the eager-loaded steps; currentStep() would re-query per row. --}}
+                @php($step = $renewal->approvalSteps->firstWhere('status', \App\Models\ApprovalStep::STATUS_PENDING))
                 <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                         <div>
@@ -46,6 +36,13 @@
                                 {{ $renewal->staff->fname }} {{ $renewal->staff->lname }}
                                 <span class="text-label-md text-on-surface-variant">({{ $renewal->staff->staff_no }})</span>
                             </h3>
+                            <p class="text-label-sm text-on-surface-variant">
+                                {{ $renewal->staff->departmentNode?->name ?? '—' }} · you are acting as
+                                <span class="font-semibold">{{ \App\Models\ApprovalStep::stageLabel($step?->stage ?? '') }}</span>
+                                @if ($step && $step->approver_user_id && $step->approver_user_id !== auth()->id())
+                                    (sub-approver for {{ $step->approver?->name }})
+                                @endif
+                            </p>
                             <p class="text-body-sm text-on-surface-variant">
                                 {{ $renewal->academic ? 'Academic route' : 'Non-academic route' }}
                                 · Requested {{ $renewal->requested_term_years }} year(s)
