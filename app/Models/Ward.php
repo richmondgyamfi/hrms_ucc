@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,8 +19,21 @@ class Ward extends Model
 
     public const STATUS_REJECTED = 'rejected';
 
+    public const RELATIONSHIP_SPOUSE = 'spouse';
+
+    public const RELATIONSHIP_CHILD = 'child';
+
+    public const RELATIONSHIP_WARD = 'legal_ward';
+
+    public const RELATIONSHIP_PARENT = 'parent';
+
     /** @var array<int, string> */
-    public const RELATIONSHIPS = ['child', 'spouse', 'legal_ward', 'parent'];
+    public const RELATIONSHIPS = [
+        self::RELATIONSHIP_CHILD,
+        self::RELATIONSHIP_SPOUSE,
+        self::RELATIONSHIP_WARD,
+        self::RELATIONSHIP_PARENT,
+    ];
 
     /** @var array<int, string> */
     public const GENDERS = ['male', 'female', 'other'];
@@ -27,6 +41,7 @@ class Ward extends Model
     protected $fillable = [
         'staff_id',
         'full_name',
+        'dependant_no',
         'date_of_birth',
         'relationship',
         'gender',
@@ -36,6 +51,8 @@ class Ward extends Model
         'verified_by',
         'verified_at',
         'rejection_reason',
+        'deceased_on',
+        'deceased_recorded_by',
     ];
 
     protected function casts(): array
@@ -43,6 +60,7 @@ class Ward extends Model
         return [
             'date_of_birth' => 'date',
             'verified_at' => 'datetime',
+            'deceased_on' => 'date',
         ];
     }
 
@@ -71,6 +89,45 @@ class Ward extends Model
         return $this->status === self::STATUS_REJECTED;
     }
 
+    public function isDeceased(): bool
+    {
+        return $this->deceased_on !== null;
+    }
+
+    public function deceasedRecordedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'deceased_recorded_by');
+    }
+
+    /**
+     * Whether a chit may be printed for this dependant: their registration has been verified and
+     * they are still living.
+     */
+    public function canPrintChit(): bool
+    {
+        return $this->isVerified() && ! $this->isDeceased();
+    }
+
+    /**
+     * Record a death. The dependant keeps their number and history, but stops counting towards
+     * the caps, so the staff member may register a replacement.
+     */
+    public function markDeceased(User $recorder, string $date): void
+    {
+        $this->update([
+            'deceased_on' => $date,
+            'deceased_recorded_by' => $recorder->id,
+        ]);
+    }
+
+    /**
+     * Dependants that count towards a cap: registered, not rejected, and still living.
+     */
+    public function scopeCounted(Builder $query): Builder
+    {
+        return $query->where('status', '!=', self::STATUS_REJECTED)->whereNull('deceased_on');
+    }
+
     public function getAgeAttribute(): int
     {
         return (int) $this->date_of_birth->diffInYears(Carbon::now());
@@ -83,6 +140,10 @@ class Ward extends Model
 
     public function statusLabel(): string
     {
+        if ($this->isDeceased()) {
+            return 'Deceased';
+        }
+
         return match ($this->status) {
             self::STATUS_PENDING => 'Pending verification',
             self::STATUS_VERIFIED => 'Verified (benefit-eligible)',
@@ -101,10 +162,15 @@ class Ward extends Model
         ]);
     }
 
+    /**
+     * A rejected registration is not a dependant, so it releases its number for the next one
+     * rather than leaving a mistyped attempt holding "A" forever.
+     */
     public function reject(User $verifier, string $reason): void
     {
         $this->update([
             'status' => self::STATUS_REJECTED,
+            'dependant_no' => null,
             'verified_by' => $verifier->id,
             'verified_at' => now(),
             'rejection_reason' => $reason,

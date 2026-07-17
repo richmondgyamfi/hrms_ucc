@@ -23,10 +23,16 @@
                 <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
                         <div>
-                            <h3 class="font-headline-sm text-headline-sm text-primary">{{ $ward->full_name }}</h3>
+                            <h3 class="font-headline-sm text-headline-sm text-primary">
+                                {{ $ward->full_name }}
+                                <span class="font-label-md text-on-surface-variant">({{ $ward->dependant_no }})</span>
+                            </h3>
                             <p class="text-body-sm text-on-surface-variant">
                                 {{ $ward->relationshipLabel() }} · Age {{ $ward->age }} · {{ ucfirst($ward->gender) }} ·
-                                Staff: {{ $ward->staff->fname }} {{ $ward->staff->lname }} ({{ $ward->staff->staff_no }})
+                                Staff:
+                                <a href="{{ route('wardregistration.register', $ward->staff) }}" class="text-primary hover:underline">
+                                    {{ $ward->staff->fname }} {{ $ward->staff->lname }} ({{ $ward->staff->staff_no }})
+                                </a>
                             </p>
                             @if ($ward->health_notes)<p class="text-body-sm text-on-surface-variant mt-1">Health: {{ $ward->health_notes }}</p>@endif
                         </div>

@@ -1,14 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Ward Registration')
+@section('title', 'Register a Dependant')
 
 @section('content')
     <main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-full md:max-w-[calc(1440px-256px)] mx-auto">
         <div class="max-w-2xl mx-auto">
             <div class="mb-8">
-                <h1 class="font-headline-lg text-headline-lg text-primary">Ward Registration Form</h1>
-                <p class="text-body-md text-on-surface-variant mt-2">Register a dependent for institutional benefit eligibility.</p>
+                <h1 class="font-headline-lg text-headline-lg text-primary">Register a Dependant</h1>
+                <p class="text-body-md text-on-surface-variant mt-2">
+                    Register your spouse, a child or a ward. Once HR verifies them they are given a dependant
+                    number and you can print their chit.
+                </p>
             </div>
+
+            @include('wardregistration.partials.allowance', ['remaining' => $remaining])
 
             @if ($errors->any())
                 <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-body-sm">
@@ -43,15 +48,31 @@
                     </div>
                     <div class="space-y-2">
                         <label class="font-label-md text-label-md text-on-surface-variant">Relationship</label>
+                        @php
+                            $options = [
+                                \App\Models\Ward::RELATIONSHIP_CHILD => 'Biological Child',
+                                \App\Models\Ward::RELATIONSHIP_SPOUSE => 'Spouse',
+                                \App\Models\Ward::RELATIONSHIP_WARD => 'Legal Ward',
+                                \App\Models\Ward::RELATIONSHIP_PARENT => 'Parent',
+                            ];
+                        @endphp
                         <select name="relationship" required
                             class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container">
                             <option value="">Select relationship</option>
-                            <option value="child">Child</option>
-                            <option value="spouse">Spouse</option>
-                            <option value="legal_ward">Legal Ward</option>
-                            <option value="parent">Parent</option>
+                            @foreach ($options as $value => $label)
+                                {{-- A capped relationship with no slots left is shown but not selectable. --}}
+                                @php
+                                    $exhausted = array_key_exists($value, $remaining) && $remaining[$value] === 0;
+                                @endphp
+                                <option value="{{ $value }}" @selected(old('relationship') === $value) @disabled($exhausted)>
+                                    {{ $label }}@if ($exhausted) — no slots left @endif
+                                </option>
+                            @endforeach
                         </select>
-                        <p class="text-label-sm text-on-surface-variant">Note: a Legal Ward should include guardianship proof; children's education benefit may have an age limit.</p>
+                        <p class="text-label-sm text-on-surface-variant">
+                            A legal ward should include guardianship proof. A parent may be registered without
+                            using a child or ward slot.
+                        </p>
                     </div>
                     <div class="space-y-2">
                         <label class="font-label-md text-label-md text-on-surface-variant">Special Health Requirements (optional)</label>
