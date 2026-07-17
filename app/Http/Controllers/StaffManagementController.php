@@ -8,6 +8,7 @@ use App\Models\JobPosition;
 use App\Models\Role;
 use App\Models\Staff;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,40 +20,110 @@ use Illuminate\View\View;
 
 class StaffManagementController extends Controller
 {
+    /**
+     * Columns the list may be sorted by, mapped to the label shown in the header.
+     *
+     * @var array<string, string>
+     */
+    private const SORTABLE = [
+        'staff_no' => 'Staff No',
+        'fname' => 'Name',
+        'department' => 'Unit',
+        'position' => 'Position',
+        'employment_type' => 'Employment',
+        'hire_date' => 'Hire Date',
+        'status' => 'Status',
+    ];
+
+    /** @var array<int, string> */
+    private const STATUSES = ['Active', 'Inactive', 'Retired', 'Resigned', 'Dead'];
+
     public function index(Request $request): View
     {
-        $query = Staff::query();
-
         $search = trim((string) $request->query('search', ''));
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('staff_no', 'like', "%{$search}%")
-                    ->orWhere('fname', 'like', "%{$search}%")
-                    ->orWhere('lname', 'like', "%{$search}%")
-                    ->orWhereRaw("concat(fname,' ',lname) like ?", ["%{$search}%"])
-                    ->orWhere('department', 'like', "%{$search}%")
-                    ->orWhere('position', 'like', "%{$search}%");
-            });
-        }
+        $status = (string) $request->query('status', '');
+        $departmentId = (string) $request->query('department_id', '');
 
-        $sort = (string) $request->query('sort', 'fname');
-        $dir = (string) $request->query('dir', 'asc');
-        if (! in_array($dir, ['asc', 'desc'], true)) {
-            $dir = 'asc';
-        }
-        if (in_array($sort, ['staff_no', 'fname', 'lname', 'department', 'position', 'status'], true)) {
-            $query->orderBy($sort, $dir);
-        } else {
-            $query->orderBy('fname', 'asc');
-        }
+        $query = Staff::query()
+            ->when($search !== '', fn ($q) => $q->where(fn ($match) => $this->applySearch($match, $search)))
+            ->when(in_array($status, self::STATUSES, true), fn ($q) => $q->where('status', $status))
+            ->when($departmentId !== '', fn ($q) => $q->where('department_id', $departmentId));
+
+        [$sort, $dir] = $this->sortFrom($request);
+
+        // fname alone would split people sharing a first name; lname keeps the order stable.
+        $query->orderBy($sort, $dir)->when($sort === 'fname', fn ($q) => $q->orderBy('lname', $dir));
 
         $staff = $query->with(['currentPosition.jobPosition', 'departmentNode'])->paginate(15)->withQueryString();
 
-        $roles = Role::active()->orderBy('name')->get();
-        $jobPositions = JobPosition::orderBy('title')->get();
-        $departments = Department::orderBy('level')->orderBy('name')->get();
+        return view('admin.staffmanagement', [
+            'staff' => $staff,
+            'search' => $search,
+            'status' => $status,
+            'departmentId' => $departmentId,
+            'sort' => $sort,
+            'dir' => $dir,
+            'sortable' => self::SORTABLE,
+            'statuses' => self::STATUSES,
+            'filtering' => $search !== '' || $status !== '' || $departmentId !== '',
+            'roles' => Role::active()->orderBy('name')->get(),
+            'jobPositions' => JobPosition::orderBy('title')->get(),
+            'departments' => Department::orderBy('level')->orderBy('name')->get(),
+        ]);
+    }
 
-        return view('admin.staffmanagement', compact('staff', 'search', 'roles', 'jobPositions', 'departments'));
+    /**
+     * Match the term against anything HR would reasonably type: staff number, either name or
+     * both together, email, position, and the unit — both the linked one and the legacy text.
+     */
+    private function applySearch(Builder $query, string $search): void
+    {
+        $like = $this->likeTerm($search);
+
+        $query->whereRaw($this->likeClause('staff_no'), [$like])
+            ->orWhereRaw($this->likeClause('fname'), [$like])
+            ->orWhereRaw($this->likeClause('lname'), [$like])
+            ->orWhereRaw($this->likeClause("concat(fname,' ',lname)"), [$like])
+            ->orWhereRaw($this->likeClause('email'), [$like])
+            ->orWhereRaw($this->likeClause('position'), [$like])
+            ->orWhereRaw($this->likeClause('department'), [$like])
+            ->orWhereHas(
+                'departmentNode',
+                fn (Builder $unit) => $unit->whereRaw($this->likeClause('name'), [$like]),
+            );
+    }
+
+    /**
+     * Wrap the term for a LIKE, with its wildcards neutralised so a search for "ada_l" means
+     * that literally rather than "ada" + any character + "l".
+     */
+    private function likeTerm(string $search): string
+    {
+        return '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
+    }
+
+    /**
+     * A LIKE with an explicit ESCAPE. Needed because MySQL treats a backslash as an escape by
+     * default and SQLite does not, so relying on that default matches in production and quietly
+     * fails in the tests. "!" carries no meaning in a SQL string literal on either.
+     */
+    private function likeClause(string $column): string
+    {
+        return "{$column} like ? escape '!'";
+    }
+
+    /**
+     * @return array{0: string, 1: string}
+     */
+    private function sortFrom(Request $request): array
+    {
+        $sort = (string) $request->query('sort', 'fname');
+        $dir = (string) $request->query('dir', 'asc');
+
+        return [
+            array_key_exists($sort, self::SORTABLE) ? $sort : 'fname',
+            in_array($dir, ['asc', 'desc'], true) ? $dir : 'asc',
+        ];
     }
 
     public function store(Request $request): RedirectResponse
