@@ -10,7 +10,7 @@ class JobPositionController extends Controller
 {
     public function index()
     {
-        $jobs = JobPosition::orderBy('title')->paginate(25);
+        $jobs = JobPosition::orderBy('title')->where('is_active', 'true')->paginate(25);
 
         return view('admin.jobmanagement', compact('jobs'));
     }
@@ -21,7 +21,7 @@ class JobPositionController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'type' => ['required', 'in:ACADEMIC,NON-ACADEMIC'],
             'staff_group' => ['required', 'in:JS,SS,SM'],
-            'unit_id' => ['nullable', 'integer', 'min:1'],
+            // 'unit_id' => ['nullable', 'integer', 'min:1'],
             'rank_years' => ['nullable', 'integer', 'min:0'],
         ]);
 
@@ -32,7 +32,7 @@ class JobPositionController extends Controller
                 'staff_group' => $validated['staff_group'],
             ],
             [
-                'unit_id' => $validated['unit_id'] ?? null,
+                // 'unit_id' => $validated['unit_id'] ?? null,
                 'rank_years' => $validated['rank_years'] ?? null,
             ]
         );
@@ -46,7 +46,7 @@ class JobPositionController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'type' => ['required', 'in:ACADEMIC,NON-ACADEMIC'],
             'staff_group' => ['required', 'in:JS,SS,SM'],
-            'unit_id' => ['nullable', 'integer', 'min:1'],
+            // 'unit_id' => ['nullable', 'integer', 'min:1'],
             'rank_years' => ['nullable', 'integer', 'min:0'],
         ]);
 
@@ -57,7 +57,11 @@ class JobPositionController extends Controller
 
     public function destroy(JobPosition $job_position)
     {
-        $job_position->delete();
+        // change is active to false
+        $job_position->update([
+            'is_active' => false,
+        ]);
+        // $job_position->delete();
 
         return Redirect::route('admin.jobmanagement')->with('success', 'Job deleted successfully.');
     }

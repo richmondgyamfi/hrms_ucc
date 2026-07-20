@@ -13,8 +13,9 @@ return new class extends Migration
             $table->string('title');
             $table->enum('type', ['ACADEMIC', 'NON-ACADEMIC']);
             $table->enum('staff_group', ['JS', 'SS', 'SM']);
-            $table->unsignedBigInteger('unit_id')->nullable();
+            // $table->unsignedBigInteger('unit_id')->nullable();
             $table->unsignedInteger('rank_years')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
 
             // Friendly uniqueness to avoid accidental duplicates

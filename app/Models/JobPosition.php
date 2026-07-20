@@ -17,8 +17,9 @@ class JobPosition extends Model
         'title',
         'type',
         'staff_group',
-        'unit_id',
+        // 'unit_id',
         'rank_years',
+        'is_active',
     ];
 
     public function staffPositions(): HasMany

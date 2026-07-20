@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
     {
         // Admin user
         $admin = User::updateOrCreate(
-            ['email' => 'admin@ucc.edu.gh'],
+            ['email' => 'richmond.nketia@ucc.edu.gh'],
             [
                 'name' => 'UCC Admin',
                 'password' => Hash::make('Password@123'),
@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
 
         // Staff user
         $staff = User::updateOrCreate(
-            ['email' => 'staff@ucc.edu.gh'],
+            ['email' => 'rnketia25@gmail.com'],
             [
                 'name' => 'UCC Staff',
                 'password' => Hash::make('Password@123'),

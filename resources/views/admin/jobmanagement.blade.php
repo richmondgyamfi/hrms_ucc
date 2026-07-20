@@ -34,7 +34,7 @@
                             <th class="px-6 py-4 font-label-md text-label-md">Title</th>
                             <th class="px-6 py-4 font-label-md text-label-md">Type</th>
                             <th class="px-6 py-4 font-label-md text-label-md">Staff Group</th>
-                            <th class="px-6 py-4 font-label-md text-label-md">Unit</th>
+                            {{-- <th class="px-6 py-4 font-label-md text-label-md">Unit</th> --}}
                             <th class="px-6 py-4 font-label-md text-label-md text-right">Actions</th>
 
                         </tr>
@@ -45,7 +45,7 @@
                                 <td class="px-6 py-4 font-body-sm font-semibold text-primary">{{ $job->title }}</td>
                                 <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $job->type }}</td>
                                 <td class="px-6 py-4 font-body-sm">{{ $job->staff_group }}</td>
-                                <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $job->unit_id ?? '-' }}</td>
+                                {{-- <td class="px-6 py-4 font-body-sm text-on-surface-variant">{{ $job->unit_id ?? '-' }}</td> --}}
                                 <td class="px-6 py-4 text-right">
                                     <div class="inline-flex items-center gap-2">
                                         <button class="p-2 rounded-lg hover:bg-surface-container text-primary"
@@ -128,13 +128,13 @@
                             </select>
                         </div>
 
-                        <div class="space-y-2">
+                        {{-- <div class="space-y-2">
                             <label class="font-label-md text-label-md text-on-surface-variant">Unit ID</label>
                             <input id="job_unit_id" name="unit_id"
                                 class="w-full h-12 px-4 rounded border border-outline-variant focus:ring-2 focus:ring-tertiary-container focus:border-primary outline-none"
                                 type="number" placeholder="e.g. 12" />
 
-                        </div>
+                        </div> --}}
 
                         <div class="space-y-2">
                             <label class="font-label-md text-label-md text-on-surface-variant">Rank Years</label>
@@ -149,8 +149,8 @@
                         <button type="button"
                             class="px-6 py-3 rounded-xl border border-outline-variant hover:bg-surface-container"
                             onclick="closeJobModal()">Cancel</button>
-                        <button type="submit"
-                            class="px-8 py-3 rounded-xl bg-primary text-on-primary hover:opacity-90">Save Job</button>
+                        <button type="submit" class="px-8 py-3 rounded-xl bg-primary text-on-primary hover:opacity-90">Save
+                            Job</button>
                     </div>
                 </form>
             </div>
@@ -164,7 +164,7 @@
             document.getElementById('job_title').value = '';
             document.getElementById('job_type').value = 'ACADEMIC';
             document.getElementById('job_staff_group').value = 'SS';
-            document.getElementById('job_unit_id').value = '';
+            // document.getElementById('job_unit_id').value = '';
             document.getElementById('job_rank_years').value = '';
 
             const form = document.getElementById('jobForm');
@@ -173,13 +173,13 @@
             document.getElementById('jobModal').classList.remove('hidden');
         }
 
-        function openEditModal(id, title, type, staffGroup, unitId, rankYears) {
+        function openEditModal(id, title, type, staffGroup, rankYears) {
             document.getElementById('jobModalTitle').textContent = 'Edit Job';
             document.getElementById('job_id').value = id;
             document.getElementById('job_title').value = title;
             document.getElementById('job_type').value = type;
             document.getElementById('job_staff_group').value = staffGroup;
-            document.getElementById('job_unit_id').value = unitId ?? '';
+            // document.getElementById('job_unit_id').value = unitId ?? '';
             document.getElementById('job_rank_years').value = rankYears ?? '';
 
             const form = document.getElementById('jobForm');
