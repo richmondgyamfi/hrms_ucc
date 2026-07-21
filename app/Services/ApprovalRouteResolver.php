@@ -24,6 +24,14 @@ class ApprovalRouteResolver
     public const STAGE_HR = 'hr';
 
     /**
+     * Stages held by a university-wide officer rather than the head of a node. They are not
+     * found by walking the applicant's ancestry, so a module names them as trailing stages.
+     *
+     * @var array<int, string>
+     */
+    public const UNIVERSITY_WIDE_STAGES = [self::STAGE_HR, 'provc', 'finance'];
+
+    /**
      * Node types whose head is not part of the default chain.
      *
      * @var array<int, string>
@@ -33,11 +41,12 @@ class ApprovalRouteResolver
     /**
      * The resolved chain for a staff member's application.
      *
+     * @param  array<int, string>  $terminalStages  university-wide stages closing the chain, in order
      * @return array<int, array{stage: string, approver_user_id: int|null, department_id: int|null}>
      *
      * @throws UnroutableApplicationException
      */
-    public function resolve(Staff $staff, string $module, string $terminalStage = self::STAGE_HR): array
+    public function resolve(Staff $staff, string $module, array $terminalStages = [self::STAGE_HR]): array
     {
         $node = $staff->departmentNode;
 
@@ -48,11 +57,13 @@ class ApprovalRouteResolver
         $chain = $this->deriveFromTree($staff, $node);
 
         /**
-         * The terminal stage joins the chain before rules are applied, so that a rule naming
-         * that stage (replacing the HR approver, say) acts on it rather than appending a
-         * second copy of it.
+         * The terminal stages join the chain before rules are applied, so that a rule naming one
+         * of them (replacing the HR approver, say) acts on it rather than appending a second
+         * copy of it.
          */
-        $chain[] = $this->terminalStep($terminalStage);
+        foreach ($terminalStages as $stage) {
+            $chain[] = $this->terminalStep($stage);
+        }
 
         $chain = $this->applyRouteRules($chain, $module, $node, $staff);
 
@@ -227,14 +238,21 @@ class ApprovalRouteResolver
     }
 
     /**
-     * The index just before the terminal stage, which is where a step with nowhere else to go
-     * belongs — the terminal stage must stay last.
+     * Where a step with nowhere else to go belongs: after the heads drawn from the org tree but
+     * before the university-wide stages that close the chain. Those must stay last — an inserted
+     * approver has to be seen before Finance authorises payment, not after.
      *
      * @param  array<int, array{stage: string, approver_user_id: int|null, department_id: int|null}>  $chain
      */
     private function beforeTerminal(array $chain): int
     {
-        return max(0, count($chain) - 1);
+        $index = count($chain);
+
+        while ($index > 0 && in_array($chain[$index - 1]['stage'], self::UNIVERSITY_WIDE_STAGES, true)) {
+            $index--;
+        }
+
+        return $index;
     }
 
     /**

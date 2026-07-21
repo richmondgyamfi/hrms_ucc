@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * Consuming models must provide:
  *   - routingModule(): string  — the module key HR's route rules are scoped by
  *   - staff()                  — the applicant
- * and may override terminalStage() when the chain does not end at HR.
+ * and may override terminalStages() when the chain does not simply end at HR.
  */
 trait RoutedApproval
 {
@@ -30,11 +30,15 @@ trait RoutedApproval
     }
 
     /**
-     * The stage every chain in this module ends on.
+     * The university-wide stages closing every chain in this module, in order. These are held by
+     * officers rather than by the head of a node, so they cannot be found in the applicant's
+     * ancestry and are named here instead.
+     *
+     * @return array<int, string>
      */
-    public function terminalStage(): string
+    public function terminalStages(): array
     {
-        return ApprovalRouteResolver::STAGE_HR;
+        return [ApprovalRouteResolver::STAGE_HR];
     }
 
     /**
@@ -50,7 +54,7 @@ trait RoutedApproval
         $chain = app(ApprovalRouteResolver::class)->resolve(
             $applicant,
             $this->routingModule(),
-            $this->terminalStage(),
+            $this->terminalStages(),
         );
 
         $this->approvalSteps()->delete();

@@ -100,7 +100,7 @@ class ClaimSubmissionTest extends TestCase
         ]);
 
         $claim = PartTimeClaim::where('staff_id', $staff->id)->firstOrFail();
-        $this->assertSame(['hod', 'dean', 'provost', 'finance'], $claim->stageChain());
+        $this->assertSame(['hod', 'dean', 'provost', 'provc', 'finance'], $claim->stageChain());
         $this->assertSame('hod', $claim->currentStep()->stage);
     }
 

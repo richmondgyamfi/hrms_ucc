@@ -10,9 +10,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * A part-time teaching claim. The chain is resolved from the claimant's place in the org tree
- * at submission (see RoutedApproval), and ends at Finance rather than HR, because it is Finance
- * approval that authorises payment.
+ * A part-time teaching claim. The heads are resolved from the claimant's place in the org tree
+ * at submission (see RoutedApproval); the Pro-Vice-Chancellor and Finance then close every chain,
+ * since neither heads a node and so neither can be found in the claimant's ancestry.
+ *
+ * Academic:     HOD -> Dean -> Provost -> Pro-VC -> Finance
+ * Non-academic: HOD -> Director        -> Pro-VC -> Finance
  */
 class PartTimeClaim extends Model
 {
@@ -21,6 +24,9 @@ class PartTimeClaim extends Model
         RoutedApproval::approveCurrentStage insteadof ApprovalWorkflow;
         RoutedApproval::reject insteadof ApprovalWorkflow;
     }
+
+    /** The Pro-Vice-Chancellor, who clears a claim for payment. */
+    public const STAGE_PROVC = 'provc';
 
     /** The stage that authorises payment, and so the stage every claim chain ends on. */
     public const STAGE_FINANCE = 'finance';
@@ -79,11 +85,14 @@ class PartTimeClaim extends Model
     }
 
     /**
-     * Claims end at Finance, not HR: it is Finance approval that authorises payment.
+     * A claim clears the Pro-Vice-Chancellor before Finance, and never reaches HR: it is Finance
+     * approval that authorises payment, so Finance closes the chain.
+     *
+     * @return array<int, string>
      */
-    public function terminalStage(): string
+    public function terminalStages(): array
     {
-        return self::STAGE_FINANCE;
+        return [self::STAGE_PROVC, self::STAGE_FINANCE];
     }
 
     public function isPaid(): bool

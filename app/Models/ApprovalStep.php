@@ -72,6 +72,7 @@ class ApprovalStep extends Model
             'provost' => 'Provost',
             'director' => 'Director',
             'registrar' => 'Registrar',
+            'provc' => 'Pro-VC',
             'hr' => 'HR',
             'finance' => 'Finance',
             default => ucfirst($stage),

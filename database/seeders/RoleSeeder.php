@@ -19,6 +19,7 @@ class RoleSeeder extends Seeder
         ['name' => 'Dean', 'slug' => 'dean'],
         ['name' => 'Director', 'slug' => 'director'],
         ['name' => 'Provost', 'slug' => 'provost'],
+        ['name' => 'Pro-Vice-Chancellor', 'slug' => 'provc'],
         ['name' => 'Registrar', 'slug' => 'registrar'],
         ['name' => 'Management', 'slug' => 'management'],
         ['name' => 'Finance', 'slug' => 'finance'],
