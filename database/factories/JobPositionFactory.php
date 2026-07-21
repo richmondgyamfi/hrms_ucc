@@ -15,7 +15,7 @@ class JobPositionFactory extends Factory
             'title' => fake()->unique()->jobTitle(),
             'type' => fake()->randomElement(['ACADEMIC', 'NON-ACADEMIC']),
             'staff_group' => fake()->randomElement(['JS', 'SS', 'SM']),
-            'unit_id' => null,
+            // unit_id was dropped from the table; writing it here fails every insert.
             'rank_years' => fake()->numberBetween(0, 5),
         ];
     }
