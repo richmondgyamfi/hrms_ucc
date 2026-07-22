@@ -14,6 +14,7 @@
                 <p class="text-body-md text-on-surface-variant">Manage and verify ward registrations to determine
                     institutional benefit eligibility.</p>
             </div>
+<<<<<<< HEAD
             <div class="grid grid-cols-12 gap-gutter items-start">
                 <!-- Main Queue - Bento Grid Layout -->
                 <div class="col-span-12 lg:col-span-8 space-y-6">
@@ -53,6 +54,27 @@
                                     (Today)</p>
                                 <p class="text-headline-sm font-headline-sm text-secondary">15</p>
                             </div>
+=======
+        @endif
+
+        <div class="space-y-4">
+            @forelse ($wards as $ward)
+                <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm text-primary">
+                                {{ $ward->full_name }}
+                                <span class="font-label-md text-on-surface-variant">({{ $ward->dependant_no }})</span>
+                            </h3>
+                            <p class="text-body-sm text-on-surface-variant">
+                                {{ $ward->relationshipLabel() }} · Age {{ $ward->age }} · {{ ucfirst($ward->gender) }} ·
+                                Staff:
+                                <a href="{{ route('wardregistration.register', $ward->staff) }}" class="text-primary hover:underline">
+                                    {{ $ward->staff->fname }} {{ $ward->staff->lname }} ({{ $ward->staff->staff_no }})
+                                </a>
+                            </p>
+                            @if ($ward->health_notes)<p class="text-body-sm text-on-surface-variant mt-1">Health: {{ $ward->health_notes }}</p>@endif
+>>>>>>> fb770b2 (Give dependants numbers and chits, and build the real staff profile)
                         </div>
                     </div>
                     <!-- Verification List Container -->

@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/staff/wardregistrationapplication', [\App\Http\Controllers\StaffWardController::class, 'create'])->name('staff.wardregistrationapplication');
     Route::post('/staff/wardregistrationapplication', [\App\Http\Controllers\StaffWardController::class, 'store'])->name('staff.wardregistrationapplication.store');
     Route::get('/staff/wardregistrationlist', [\App\Http\Controllers\StaffWardController::class, 'index'])->name('staff.wardregistrationlist');
+    Route::get('/staff/ward/{ward}/chit', [\App\Http\Controllers\StaffWardController::class, 'chit'])->name('staff.ward.chit');
     Route::delete('/staff/ward/{ward}', [\App\Http\Controllers\StaffWardController::class, 'destroy'])->name('staff.ward.destroy');
 });
 Route::middleware('auth')->group(function () {
@@ -209,7 +210,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/provostclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('parttimeclaim.provostclaimapproval');
     Route::get('/financeclaimapproval', [\App\Http\Controllers\ClaimApprovalController::class, 'queue'])->name('parttimeclaim.financeclaimapproval');
 });
-Route::view('/staffprofile', 'profile/staffprofile')->name('profile.staffprofile');
+Route::middleware('auth')->group(function () {
+    // Behind auth: the profile carries dependants and health notes, not just a name and a photo.
+    Route::get('/staffprofile', [\App\Http\Controllers\StaffProfileController::class, 'show'])->name('profile.staffprofile');
+});
 Route::middleware('auth')->group(function () {
     /**
      * One personal queue per approver: the stage a user acts at is decided by the applicant's
@@ -291,6 +295,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/wardapproval', [\App\Http\Controllers\WardVerificationController::class, 'queue'])->name('wardregistration.wardapproval');
     Route::post('/wardapproval/{ward}/verify', [\App\Http\Controllers\WardVerificationController::class, 'verify'])->name('wardregistration.verify');
     Route::post('/wardapproval/{ward}/reject', [\App\Http\Controllers\WardVerificationController::class, 'reject'])->name('wardregistration.reject');
+    Route::post('/wardapproval/{ward}/deceased', [\App\Http\Controllers\WardVerificationController::class, 'markDeceased'])->name('wardregistration.deceased');
+    Route::get('/wardapproval/{ward}/chit', [\App\Http\Controllers\WardVerificationController::class, 'chit'])->name('wardregistration.chit');
+    Route::get('/wardregister/{staff}', [\App\Http\Controllers\WardVerificationController::class, 'register'])->name('wardregistration.register');
 });
 Route::middleware('auth')->group(function () {
     Route::get('/hrsetapprovers', [\App\Http\Controllers\ApproverAdminController::class, 'index'])->name('admin.hrsetapprovers');

@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
+<<<<<<< HEAD
 @section('title', 'Study Leave Application')
+=======
+@section('title', 'Register a Dependant')
+>>>>>>> fb770b2 (Give dependants numbers and chits, and build the real staff profile)
 
 @section('content')
     <!-- Main Content Area -->
@@ -9,6 +13,7 @@
         <div class="max-w-[1000px] mx-auto">
             <!-- Breadcrumb & Header -->
             <div class="mb-8">
+<<<<<<< HEAD
                 <nav class="flex items-center gap-2 text-label-sm font-label-sm text-outline mb-2">
                     <span>Staff Records</span>
                     <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
@@ -49,6 +54,20 @@
                             3</div>
                         <span class="font-label-md text-label-md text-outline">Review &amp; Submit</span>
                     </div>
+=======
+                <h1 class="font-headline-lg text-headline-lg text-primary">Register a Dependant</h1>
+                <p class="text-body-md text-on-surface-variant mt-2">
+                    Register your spouse, a child or a ward. Once HR verifies them they are given a dependant
+                    number and you can print their chit.
+                </p>
+            </div>
+
+            @include('wardregistration.partials.allowance', ['remaining' => $remaining])
+
+            @if ($errors->any())
+                <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-body-sm">
+                    <ul class="list-disc list-inside space-y-1">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+>>>>>>> fb770b2 (Give dependants numbers and chits, and build the real staff profile)
                 </div>
             </div>
             <!-- Form Content (Asymmetric Grid Layout) -->
@@ -119,6 +138,7 @@
                                     placeholder="List any chronic conditions or allergies..." rows="3"></textarea>
                             </div>
                         </div>
+<<<<<<< HEAD
                     </section>
                 </div>
                 <!-- Right: Document Upload & Status -->
@@ -214,6 +234,55 @@
                         Review Application</button>
                 </div>
             </div>
+=======
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Relationship</label>
+                        @php
+                            $options = [
+                                \App\Models\Ward::RELATIONSHIP_CHILD => 'Biological Child',
+                                \App\Models\Ward::RELATIONSHIP_SPOUSE => 'Spouse',
+                                \App\Models\Ward::RELATIONSHIP_WARD => 'Legal Ward',
+                                \App\Models\Ward::RELATIONSHIP_PARENT => 'Parent',
+                            ];
+                        @endphp
+                        <select name="relationship" required
+                            class="w-full h-12 px-4 rounded border border-outline-variant outline-none focus:ring-2 focus:ring-tertiary-container">
+                            <option value="">Select relationship</option>
+                            @foreach ($options as $value => $label)
+                                {{-- A capped relationship with no slots left is shown but not selectable. --}}
+                                @php
+                                    $exhausted = array_key_exists($value, $remaining) && $remaining[$value] === 0;
+                                @endphp
+                                <option value="{{ $value }}" @selected(old('relationship') === $value) @disabled($exhausted)>
+                                    {{ $label }}@if ($exhausted) — no slots left @endif
+                                </option>
+                            @endforeach
+                        </select>
+                        <p class="text-label-sm text-on-surface-variant">
+                            A legal ward should include guardianship proof. A parent may be registered without
+                            using a child or ward slot.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Special Health Requirements (optional)</label>
+                        <textarea name="health_notes" rows="3"
+                            class="w-full px-4 py-2 rounded border border-outline-variant outline-none">{{ old('health_notes') }}</textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Supporting Document (birth certificate / guardianship proof)</label>
+                        <input name="document" type="file" accept=".pdf,.jpg,.jpeg,.png"
+                            class="w-full h-12 px-2 rounded border border-outline-variant outline-none" />
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="{{ route('staff.wardregistrationlist') }}"
+                            class="px-6 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container">Cancel</a>
+                        <button type="submit"
+                            class="px-8 py-2.5 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90">Submit for Verification</button>
+                    </div>
+                </form>
+            </section>
+>>>>>>> fb770b2 (Give dependants numbers and chits, and build the real staff profile)
         </div>
     </main>
 @endsection
