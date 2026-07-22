@@ -24,7 +24,7 @@ class ApproverAdminController extends Controller
      *
      * @var array<int, string>
      */
-    private const STAGES = ['hod', 'dean', 'provost', 'director', 'registrar', 'hr', 'finance'];
+    private const STAGES = ['hod', 'dean', 'provost', 'director', 'registrar', 'provc', 'hr', 'finance'];
 
     public function index(Request $request): View
     {

@@ -84,7 +84,7 @@
                     ['label' => 'Leave Approval', 'route' => 'leave.queue', 'icon' => 'event_available', 'roles' => ['management', 'hod', 'dean', 'director', 'provost', 'registrar']],
                     ['label' => 'Appraisal (Supervisor)', 'route' => 'appraisal.staffappraisal', 'icon' => 'assessment', 'roles' => ['hod']],
                     ['label' => 'Clearance', 'route' => 'clearance.clearanceapproval', 'icon' => 'verified_user', 'roles' => ['management', 'hod', 'finance', 'it', 'library', 'estate']],
-                    ['label' => 'Claim Approval', 'route' => 'claim.queue', 'icon' => 'money', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
+                    ['label' => 'Claim Approval', 'route' => 'claim.queue', 'icon' => 'money', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'provc', 'management']],
                     ['label' => 'Promotion Approval', 'route' => 'promotion.queue', 'icon' => 'trending_up', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
                     ['label' => 'Contract Approval', 'route' => 'contract.queue', 'icon' => 'description', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
                     ['label' => 'Study Leave', 'route' => 'studyleave.applications', 'icon' => 'school', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],

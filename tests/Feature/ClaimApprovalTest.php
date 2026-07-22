@@ -45,15 +45,17 @@ class ClaimApprovalTest extends TestCase
             ->create(['staff_id' => $staff->id, 'total_amount' => 1600]);
     }
 
-    public function test_full_chain_hod_dean_provost_finance_pays(): void
+    public function test_full_chain_hod_dean_provost_provc_finance_pays(): void
     {
         $claim = $this->claim('hod');
+        $provc = $this->userWithRole('provc');
         $finance = $this->userWithRole('finance');
 
         $walk = [
             [$this->hod, 'pending_dean'],
             [$this->dean, 'pending_provost'],
-            [$this->provost, 'pending_finance'],
+            [$this->provost, 'pending_provc'],
+            [$provc, 'pending_finance'],
             [$finance, PartTimeClaim::STATUS_PAID],
         ];
 
@@ -87,11 +89,60 @@ class ClaimApprovalTest extends TestCase
             ->assertForbidden();
 
         $this->actingAs($director)->post(route('claim.action', $claim), ['decision' => 'approve']);
+        $this->assertSame('pending_provc', $claim->fresh()->status, 'A non-academic claim clears the Pro-VC too.');
+
+        $this->actingAs($this->userWithRole('provc'))
+            ->post(route('claim.action', $claim), ['decision' => 'approve']);
         $this->assertSame('pending_finance', $claim->fresh()->status);
 
         $this->actingAs($this->userWithRole('finance'))
             ->post(route('claim.action', $claim), ['decision' => 'approve']);
         $this->assertTrue($claim->fresh()->isPaid());
+    }
+
+    public function test_the_provc_clears_a_claim_before_finance_can_pay_it(): void
+    {
+        $claim = $this->claim('provc');
+
+        // Finance cannot reach past the Pro-VC to authorise payment early.
+        $this->actingAs($this->userWithRole('finance'))
+            ->post(route('claim.action', $claim), ['decision' => 'approve'])
+            ->assertForbidden();
+        $this->assertFalse($claim->fresh()->isPaid());
+
+        $this->actingAs($this->userWithRole('provc'))
+            ->post(route('claim.action', $claim), ['decision' => 'approve']);
+
+        $fresh = $claim->fresh();
+        $this->assertSame('pending_finance', $fresh->status);
+        $this->assertFalse($fresh->isPaid(), 'Clearing the Pro-VC stage is not payment.');
+    }
+
+    public function test_the_provc_can_reject_a_claim_outright(): void
+    {
+        $claim = $this->claim('provc');
+
+        $this->actingAs($this->userWithRole('provc'))
+            ->post(route('claim.action', $claim), ['decision' => 'reject', 'comment' => 'Outside budget']);
+
+        $this->assertTrue($claim->fresh()->isRejected());
+        $this->assertNull($claim->fresh()->paid_at);
+    }
+
+    public function test_a_provc_cannot_act_on_another_modules_application(): void
+    {
+        // The role is new, so confirm it grants nothing beyond claims.
+        $tree = $this->tree;
+        [, $staff] = $this->staffIn($tree['department']);
+        $leave = \App\Models\LeaveApplication::factory()->create([
+            'staff_id' => $staff->id,
+            'leave_type_id' => \App\Models\LeaveType::factory()->create()->id,
+        ]);
+        $leave->buildApprovalChain();
+
+        $this->actingAs($this->userWithRole('provc'))
+            ->post(route('leave.action', $leave), ['decision' => 'approve'])
+            ->assertForbidden();
     }
 
     public function test_an_approver_from_another_department_cannot_action(): void
@@ -180,6 +231,55 @@ class ClaimApprovalTest extends TestCase
 
         $this->actingAs($pinnedDean)->post(route('claim.action', $claim), ['decision' => 'approve']);
         $this->assertSame('pending_provost', $claim->fresh()->status);
+    }
+
+    public function test_an_inserted_approver_lands_before_the_provc_not_between_it_and_finance(): void
+    {
+        // The anchor is absent from a non-academic chain, so the rule has nowhere obvious to go.
+        $tree = $this->nonAcademicTree();
+        $this->headOf($tree['department'], 'hod');
+        $this->headOf($tree['directorate'], 'director');
+        [, $staff] = $this->staffIn($tree['department']);
+
+        ApprovalRouteRule::factory()
+            ->forModule(ApprovalRouteRule::MODULE_CLAIM)
+            ->forDepartment($tree['department'])
+            ->insertingAfter('registrar', 'dean')
+            ->create();
+
+        $claim = PartTimeClaim::factory()->routed()->create(['staff_id' => $staff->id]);
+
+        $this->assertSame(
+            ['hod', 'director', 'registrar', 'provc', 'finance'],
+            $claim->stageChain(),
+            'Finance must stay last so payment is never authorised before an approver has seen it.',
+        );
+    }
+
+    public function test_hr_can_pin_a_particular_provc(): void
+    {
+        $namedProvc = $this->userWithRole('provc');
+        ApprovalRouteRule::factory()
+            ->forModule(ApprovalRouteRule::MODULE_CLAIM)
+            ->forDepartment($this->tree['department'])
+            ->replacing('provc', $namedProvc)
+            ->create();
+
+        $claim = $this->claim('provc');
+
+        $this->assertSame(
+            ['hod', 'dean', 'provost', 'provc', 'finance'],
+            $claim->stageChain(),
+            'Pinning an approver must not duplicate the stage.',
+        );
+
+        // Another Pro-VC no longer qualifies, because the step now names someone.
+        $this->actingAs($this->userWithRole('provc'))
+            ->post(route('claim.action', $claim), ['decision' => 'approve'])
+            ->assertForbidden();
+
+        $this->actingAs($namedProvc)->post(route('claim.action', $claim), ['decision' => 'approve']);
+        $this->assertSame('pending_finance', $claim->fresh()->status);
     }
 
     public function test_reject_requires_comment_and_is_terminal(): void
