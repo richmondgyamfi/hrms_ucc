@@ -27,6 +27,7 @@
                 ['label' => 'Ward Registration List', 'route' => 'staff.wardregistrationlist', 'icon' => 'home_work'],
             ],
             'HR' => [
+<<<<<<< HEAD
                 ['label' => 'HR Dashboard', 'route' => 'hr.dashboard', 'icon' => 'dashboard'],
                 ['label' => 'Circulars', 'route' => 'circular.circular', 'icon' => 'campaign'],
                 ['label' => 'Appraisal', 'route' => 'appraisal.hrstaffappraisal', 'icon' => 'assessment'],
@@ -54,6 +55,42 @@
                 ['label' => 'Study Leave', 'route' => 'studyleave.studyleave', 'icon' => 'school'],
                 ['label' => 'Study Leave Intension', 'route' => 'studyleave.studyintention', 'icon' => 'school'],
                 ['label' => 'Ward Approval', 'route' => 'wardregistration.wardapproval', 'icon' => 'home_work'],
+=======
+                'roles' => ['hr', 'dapqa'],
+                'items' => [
+                    ['label' => 'HR Dashboard', 'route' => 'hr.dashboard', 'icon' => 'dashboard', 'roles' => ['hr']],
+                    ['label' => 'Circulars', 'route' => 'circular.circular', 'icon' => 'campaign', 'roles' => ['hr']],
+                    ['label' => 'Appraisal', 'route' => 'appraisal.hrstaffappraisal', 'icon' => 'assessment', 'roles' => ['hr', 'dapqa']],
+                    ['label' => 'Clearance', 'route' => 'clearance.hrclearance', 'icon' => 'verified_user', 'roles' => ['hr', 'hod', 'finance', 'it', 'library', 'estate']],
+                    ['label' => 'Contracts', 'route' => 'contract.queue', 'icon' => 'description', 'roles' => ['hr']],
+                    ['label' => 'Leave Approval', 'route' => 'leave.queue', 'icon' => 'event_available', 'roles' => ['hr']],
+                    ['label' => 'Leave Config', 'route' => 'leave.leaveconfig', 'icon' => 'tune', 'roles' => ['hr']],
+                    ['label' => 'Leave Adjustments', 'route' => 'leave.adjustments', 'icon' => 'swap_vert', 'roles' => ['hr']],
+                    ['label' => 'Claims', 'route' => 'claim.queue', 'icon' => 'payments', 'roles' => ['hr', 'finance']],
+                    ['label' => 'Promotion', 'route' => 'promotion.queue', 'icon' => 'trending_up', 'roles' => ['hr']],
+                    ['label' => 'Study Leave', 'route' => 'studyleave.applications', 'icon' => 'school', 'roles' => ['hr']],
+                    ['label' => 'Study Intention', 'route' => 'studyleave.intentions', 'icon' => 'school', 'roles' => ['hr']],
+                    ['label' => 'Ward Verification', 'route' => 'wardregistration.wardapproval', 'icon' => 'home_work', 'roles' => ['hr']],
+                    ['label' => 'Add Staff', 'route' => 'admin.staffmanagement', 'icon' => 'person', 'roles' => ['hr']],
+                    ['label' => 'Reports', 'route' => 'reports.report', 'icon' => 'analytics', 'roles' => ['hr', 'management']],
+                    ['label' => 'Approvers', 'route' => 'admin.hrsetapprovers', 'icon' => 'manage_accounts', 'roles' => ['hr']],
+                    ['label' => 'HR Settings', 'route' => 'admin.hrsettings', 'icon' => 'settings', 'roles' => ['hr']],
+                ],
+            ],
+            'Management' => [
+                'roles' => ['management'],
+                'items' => [
+                    ['label' => 'Management Dashboard', 'route' => 'management.dashboard', 'icon' => 'dashboard', 'roles' => ['management']],
+                    ['label' => 'Leave Approval', 'route' => 'leave.queue', 'icon' => 'event_available', 'roles' => ['management', 'hod', 'dean', 'director', 'provost', 'registrar']],
+                    ['label' => 'Appraisal (Supervisor)', 'route' => 'appraisal.staffappraisal', 'icon' => 'assessment', 'roles' => ['hod']],
+                    ['label' => 'Clearance', 'route' => 'clearance.clearanceapproval', 'icon' => 'verified_user', 'roles' => ['management', 'hod', 'finance', 'it', 'library', 'estate']],
+                    ['label' => 'Claim Approval', 'route' => 'claim.queue', 'icon' => 'money', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
+                    ['label' => 'Promotion Approval', 'route' => 'promotion.queue', 'icon' => 'trending_up', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
+                    ['label' => 'Contract Approval', 'route' => 'contract.queue', 'icon' => 'description', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
+                    ['label' => 'Study Leave', 'route' => 'studyleave.applications', 'icon' => 'school', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
+                    ['label' => 'Study Leave Intension', 'route' => 'studyleave.intentions', 'icon' => 'school', 'roles' => ['hod', 'dean', 'director', 'provost', 'registrar', 'management']],
+                ],
+>>>>>>> 3e3741e (Route approvals through the org tree and let HR configure leave)
             ],
             'Administration' => [
                 ['label' => 'Settings', 'route' => 'admin.settings', 'icon' => 'settings'],

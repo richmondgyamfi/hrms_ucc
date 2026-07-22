@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -28,5 +29,17 @@ class StaffFactory extends Factory
             'employment_type' => fake()->randomElement(['Permanent', 'Contract', 'Part-time']),
             'hire_date' => fake()->date(),
         ];
+    }
+
+    /**
+     * Place the staff member on a node of the org tree. Approval chains are derived from this,
+     * so any test that submits an application for approval needs it.
+     */
+    public function inDepartment(Department $department): static
+    {
+        return $this->state(fn () => [
+            'department_id' => $department->id,
+            'department' => $department->name,
+        ]);
     }
 }
