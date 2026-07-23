@@ -21,3 +21,7 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Real production DB dumps — real PII, never commit
+/database/dumps/
+*.sql.gz
