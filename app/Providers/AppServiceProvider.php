@@ -15,7 +15,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->afterResolving('hash', function ($manager) {
+            $manager->extend('legacy', fn () => new \App\Auth\LegacyHasher);
+        });
     }
 
     /**

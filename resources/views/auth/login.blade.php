@@ -198,14 +198,18 @@
                 <div>
                     <label
                         class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider"
-                        for="email">Email Address</label>
+                        for="username">Staff Number</label>
                     <div class="relative">
                         <span
-                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">badge</span>
                         <input
                             class="w-full pl-10 pr-4 py-3 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/20 font-body-md text-body-md transition-all placeholder:text-outline"
-                            id="email" name="email" placeholder="name@ucc.edu.gh" required="" type="email" />
+                            id="username" name="username" value="{{ old('username') }}" placeholder="e.g. 12345"
+                            required autofocus type="text" />
                     </div>
+                    @error('username')
+                        <p class="mt-2 font-body-sm text-body-sm text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
                 <!-- Password Field -->
                 <div>

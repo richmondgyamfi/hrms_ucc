@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Keep accounts still on plaintext/MD5 on the change-password screen until upgraded.
+        $middleware->appendToGroup('web', \App\Http\Middleware\ForcePasswordReset::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

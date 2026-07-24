@@ -20,6 +20,13 @@ Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
+// Legacy-schema surface (auth rebuild). The rest of the app is migrated onto it in later stages.
+Route::middleware('auth')->group(function () {
+    Route::get('/home', [\App\Http\Controllers\LegacyHomeController::class, 'index'])->name('legacy.home');
+    Route::get('/password/change', [\App\Http\Controllers\Auth\ChangePasswordController::class, 'show'])->name('password.change');
+    Route::post('/password/change', [\App\Http\Controllers\Auth\ChangePasswordController::class, 'update'])->name('password.change.update');
+});
+
 Route::get('/password-reset/{token}', [\App\Http\Controllers\Auth\PasswordResetController::class, 'reset'])->name('password.reset');
 Route::post('/password-recovery', [PasswordRecoveryController::class, 'sendResetLinkEmail'])->name('password.recovery.send');
 Route::post('/password-reset', [PasswordResetController::class, 'reset'])->name('password.reset.confirm');
