@@ -24,6 +24,10 @@
                 <a href="{{ route('legacy.home') }}" class="{{ $nav('legacy.home', request()->routeIs('legacy.home')) }}">
                     <span class="material-symbols-outlined text-[20px]">home</span> Home
                 </a>
+                <a href="{{ route('legacy.profile') }}"
+                    class="{{ $nav('legacy.profile', request()->routeIs('legacy.profile')) }}">
+                    <span class="material-symbols-outlined text-[20px]">badge</span> My Profile
+                </a>
                 @if ($me->isHrStaff())
                     <a href="{{ route('legacy.staff.index') }}"
                         class="{{ $nav('legacy.staff.index', request()->routeIs('legacy.staff.*')) }}">
