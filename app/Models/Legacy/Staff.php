@@ -91,4 +91,12 @@ class Staff extends LegacyModel
     {
         return (int) $this->flag_delete === 1;
     }
+
+    /**
+     * Staff not soft-deleted in the legacy sense (flag_delete).
+     */
+    public function scopeNotDeleted(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        return $query->where(fn ($q) => $q->whereNull('flag_delete')->orWhere('flag_delete', '!=', 1));
+    }
 }

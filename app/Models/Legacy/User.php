@@ -50,9 +50,66 @@ class User extends LegacyModel implements AuthenticatableContract, CanResetPassw
             ->all();
     }
 
+    // Legacy privilege codes (user_roles table).
+    public const ROLE_HR_ENQUIRIES = '01';
+
+    public const ROLE_HR_DATA_CLERK = '02';
+
+    public const ROLE_UNIT_STAFF = '03';
+
+    public const ROLE_UNIT_HEAD = '04';
+
+    public const ROLE_HR_REGISTRAR = '05';
+
+    public const ROLE_HR_DIRECTOR = '06';
+
+    public const ROLE_HR_ADMIN = '07';
+
+    public const ROLE_SUPER_ADMIN = '08';
+
+    /**
+     * The codes that grant HR back-office access, super admin included.
+     *
+     * @var array<int, string>
+     */
+    public const HR_ROLES = [
+        self::ROLE_HR_ENQUIRIES,
+        self::ROLE_HR_DATA_CLERK,
+        self::ROLE_HR_REGISTRAR,
+        self::ROLE_HR_DIRECTOR,
+        self::ROLE_HR_ADMIN,
+        self::ROLE_SUPER_ADMIN,
+    ];
+
     public function hasRoleCode(string $code): bool
     {
         return in_array($code, $this->roleCodes(), true);
+    }
+
+    /**
+     * @param  array<int, string>  $codes
+     */
+    public function hasAnyRoleCode(array $codes): bool
+    {
+        return array_intersect($codes, $this->roleCodes()) !== [];
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRoleCode(self::ROLE_SUPER_ADMIN);
+    }
+
+    /**
+     * HR back-office access (any HR tier, or super admin).
+     */
+    public function isHrStaff(): bool
+    {
+        return $this->hasAnyRoleCode(self::HR_ROLES);
+    }
+
+    public function isUnitHead(): bool
+    {
+        return $this->hasRoleCode(self::ROLE_UNIT_HEAD);
     }
 
     /**

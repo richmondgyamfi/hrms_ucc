@@ -25,6 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [\App\Http\Controllers\LegacyHomeController::class, 'index'])->name('legacy.home');
     Route::get('/password/change', [\App\Http\Controllers\Auth\ChangePasswordController::class, 'show'])->name('password.change');
     Route::post('/password/change', [\App\Http\Controllers\Auth\ChangePasswordController::class, 'update'])->name('password.change.update');
+
+    Route::get('/directory', [\App\Http\Controllers\Legacy\StaffDirectoryController::class, 'index'])->name('legacy.staff.index');
+    Route::get('/directory/{staff}', [\App\Http\Controllers\Legacy\StaffDirectoryController::class, 'show'])->name('legacy.staff.show');
 });
 
 Route::get('/password-reset/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
