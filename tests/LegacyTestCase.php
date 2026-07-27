@@ -63,7 +63,9 @@ abstract class LegacyTestCase extends TestCase
     }
 
     /**
-     * Build the legacy schema in the test database once per process.
+     * Build the legacy schema in the test database once per process. `migrate` only applies
+     * pending migrations, so this is cheap after the first run and picks up new ones (e.g. the
+     * password-reset tokens table) without a manual rebuild.
      */
     private function ensureSchema(): void
     {
@@ -72,18 +74,16 @@ abstract class LegacyTestCase extends TestCase
         }
 
         try {
-            $hasStaff = Schema::connection('legacy')->hasTable('staff');
+            Schema::connection('legacy')->hasTable('migrations');
         } catch (PDOException $e) {
             $this->markTestSkipped('Legacy MySQL server not reachable: '.$e->getMessage());
         }
 
-        if (! $hasStaff) {
-            Artisan::call('migrate', [
-                '--path' => 'database/migrations/legacy',
-                '--database' => 'legacy',
-                '--force' => true,
-            ]);
-        }
+        Artisan::call('migrate', [
+            '--path' => 'database/migrations/legacy',
+            '--database' => 'legacy',
+            '--force' => true,
+        ]);
 
         self::$schemaReady = true;
     }

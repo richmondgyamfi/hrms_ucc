@@ -2,32 +2,45 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Auth\PasswordResetService;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\View\View;
 
+/**
+ * Completes a self-service reset from the emailed link. The new password is written as bcrypt,
+ * which also clears the forced-reset state for a previously plaintext or MD5 account.
+ */
 class PasswordResetController extends Controller
 {
-    public function reset(Request $request)
+    public function __construct(private readonly PasswordResetService $resets) {}
+
+    public function edit(Request $request, string $token): View
+    {
+        return view('auth.passwordreset', [
+            'token' => $token,
+            'username' => (string) $request->query('username', ''),
+        ]);
+    }
+
+    public function reset(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'email' => ['required', 'email'],
+            'username' => ['required', 'string'],
             'token' => ['required', 'string'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ]);
 
-        $status = Password::reset(
-            $validated,
-            function ($user, string $password) {
-                $user->password = $password;
-                $user->save();
-            }
-        );
+        $ok = $this->resets->reset($validated['username'], $validated['token'], $validated['password']);
 
-        if ($status === Password::PASSWORD_RESET) {
-            return redirect()->route('home')->with('status', __($status));
+        if (! $ok) {
+            return back()
+                ->withErrors(['username' => 'This reset link is invalid or has expired. Please request a new one.'])
+                ->withInput($request->only('username'));
         }
 
-        return back()->withErrors(['email' => __($status)])->withInput();
+        return redirect()->route('login')->with('status', 'Your password has been reset. You can now sign in.');
     }
 }

@@ -187,10 +187,20 @@
                 <p class="font-body-md text-body-md text-on-surface-variant px-4">Please choose a strong password to
                     secure your institutional account.</p>
             </div>
+            @if ($errors->any())
+                <div class="mb-4 p-4 rounded-lg bg-red-50 border border-red-200 text-red-800 text-body-sm">
+                    <ul class="list-disc list-inside space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
             <form class="space-y-6" id="reset-password-form" method="POST"
                 action="{{ route('password.reset.confirm') }}">
                 @csrf
-                <input type="hidden" name="token" value="{{ request()->route('token') }}" />
+                <input type="hidden" name="token" value="{{ $token }}" />
+                <input type="hidden" name="username" value="{{ $username }}" />
                 <!-- New Password Field -->
                 <div class="space-y-2">
                     <label class="block font-label-md text-label-md text-on-surface" for="new-password">New
@@ -198,8 +208,8 @@
                     <div class="relative">
                         <input
                             class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-tertiary focus:border-primary transition-all outline-none"
-                            id="new-password" oninput="checkPasswordStrength(this.value)" placeholder="••••••••"
-                            type="password" />
+                            id="new-password" name="password" oninput="checkPasswordStrength(this.value)"
+                            placeholder="••••••••" required type="password" />
                         <button
                             class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary p-1"
                             onclick="toggleVisibility('new-password')" type="button">
@@ -247,7 +257,8 @@
                     <div class="relative">
                         <input
                             class="w-full h-12 px-4 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-tertiary focus:border-primary transition-all outline-none"
-                            id="confirm-password" placeholder="••••••••" type="password" />
+                            id="confirm-password" name="password_confirmation" placeholder="••••••••" required
+                            type="password" />
                         <button
                             class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary p-1"
                             onclick="toggleVisibility('confirm-password')" type="button">
@@ -256,7 +267,6 @@
                     </div>
                 </div>
 
-                <input type="hidden" name="email" value="{{ old('email', request()->query('email')) }}" />
                 <button
                     class="w-full h-12 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                     type="submit">

@@ -188,24 +188,34 @@
                 <!-- STEP 1: Email Input -->
                 <div class="step-transition active-step space-y-6" id="step-1">
                     <p class="font-body-md text-body-md text-on-surface-variant">
-                        Enter your institutional email address. We'll send a secure link to reset your administrative
-                        credentials.
+                        Enter your staff number. If it has an email on file, we'll send a secure link to reset your
+                        password.
                     </p>
-                    <div class="space-y-2">
-                        <label class="block font-label-md text-label-md text-on-surface" for="email">Institutional
-                            Email</label>
-                        <div class="relative">
-                            <span
-                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
-                            <input
-                                class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-tertiary-fixed focus:border-primary transition-all font-body-md text-body-md"
-                                id="email" name="email" placeholder="admin.name@university.edu" type="email"
-                                required />
+
+                    @if (session('status'))
+                        <div class="p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-body-sm">
+                            {{ session('status') }}
                         </div>
-                    </div>
-                    <form method="POST" action="{{ route('password.recovery.send') }}" class="w-full"
+                    @endif
+
+                    <form method="POST" action="{{ route('password.recovery.send') }}" class="w-full space-y-4"
                         id="recovery-form">
                         @csrf
+                        <div class="space-y-2">
+                            <label class="block font-label-md text-label-md text-on-surface" for="username">Staff
+                                Number</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">badge</span>
+                                <input
+                                    class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-tertiary-fixed focus:border-primary transition-all font-body-md text-body-md"
+                                    id="username" name="username" value="{{ old('username') }}" placeholder="e.g. 12345"
+                                    required autofocus type="text" />
+                            </div>
+                            @error('username')
+                                <p class="font-body-sm text-body-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
                         <button
                             class="w-full py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2"
                             type="submit">

@@ -27,8 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/password/change', [\App\Http\Controllers\Auth\ChangePasswordController::class, 'update'])->name('password.change.update');
 });
 
-Route::get('/password-reset/{token}', [\App\Http\Controllers\Auth\PasswordResetController::class, 'reset'])->name('password.reset');
-Route::post('/password-recovery', [PasswordRecoveryController::class, 'sendResetLinkEmail'])->name('password.recovery.send');
+Route::get('/password-reset/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+Route::post('/password-recovery', [PasswordRecoveryController::class, 'sendResetLink'])->name('password.recovery.send');
 Route::post('/password-reset', [PasswordResetController::class, 'reset'])->name('password.reset.confirm');
 Route::middleware('auth')->get('/staff/dashboard', [\App\Http\Controllers\DashboardController::class, 'staff'])->name('staff.dashboard');
 Route::middleware('auth')->group(function () {
